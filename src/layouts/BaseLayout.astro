@@ -24,6 +24,7 @@ import {
   footerContact,
   footerTags,
   copyright,
+  webCredit,
   MENU_LABEL,
   TOP_LABEL,
 } from '../data/site';
@@ -85,7 +86,7 @@ const canonical = new URL(path, Astro.site).href;
       <slot />
     </main>
 
-    <SiteFooter contact={footerContact} tags={footerTags} copyright={copyright} />
+    <SiteFooter contact={footerContact} tags={footerTags} copyright={copyright} credit={webCredit} />
 
     <BackToTop label={TOP_LABEL} />
   </body>

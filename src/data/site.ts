@@ -51,5 +51,14 @@ export const footerTags = [
   '#onlinecoach',
 ];
 
-/** The first year is derived at build time (D14). The photo credit is fixed text. */
-export const copyright = `©${new Date().getFullYear()} | Carbon neutral hosting | Cover image ©2024 Nina Swart`;
+/**
+ * The first year is derived at build time (D14). The photo credit is fixed
+ * text. The line ends with the web services credit (D39), whose name is the
+ * link below; the live site's hosting claim is gone (D40).
+ */
+export const copyright = `©${new Date().getFullYear()} | Cover image ©2024 Nina Swart | web services `;
+
+export const webCredit = {
+  name: 'Joel Marks',
+  href: 'https://www.linkedin.com/in/joelbmarks/',
+};

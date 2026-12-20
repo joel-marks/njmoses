@@ -138,10 +138,27 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
+## The footer
+
+### 16. A web services credit
+
+**What changes:** The last line of every page ends with "| web services Joel Marks". "Joel Marks" links to Joel's LinkedIn profile, which opens in a new tab.
+
+**Why:** Joel asked for the credit.
+
+**Approved / Revert:** ______________________
+
+### 17. "Carbon neutral hosting" removed
+
+**What changes:** The phrase goes from the last line of every page.
+
+**Why:** Joel asked for it to be removed. It described the current host.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
-- **"Carbon neutral hosting"** in the footer describes the current host. Should it stay after the move?
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
 - **Two links lead to error pages:** nxtwell.com in the Unlocking Wellness article, and the health24 link on "Useful links".

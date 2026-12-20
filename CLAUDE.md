@@ -77,6 +77,11 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D37. Redirect after sending.** ss_homepage has no redirect, so `<contact-form>` (in `ContactForm.astro`) listens for `osf:success`, resets the form and opens `/success/`. `osf.js` keeps its interface on, for the error messages; its success dialog and panel are hidden in `osf.css` while the element is defined. Without JavaScript the form posts to OpenSendForm, which shows its own confirmation page.
 - **D38. All three fields are required** *(scoped exception to rule 4)*. The live form requires none.
 
+### Footer
+
+- **D39. Web services credit** *(scoped exception to rule 1)*. Joel, 2026-12-20: footer credit, linked to Joel's LinkedIn. The copyright line ends " | web services Joel Marks", with "Joel Marks" linking to https://www.linkedin.com/in/joelbmarks/ in a new tab. The link is `--color-on-footer`, underlined on hover.
+- **D40. "Carbon neutral hosting" removed** *(scoped exception to rule 1)*. Joel, 2026-12-20: the phrase and its separator come out of the copyright line.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

@@ -66,6 +66,8 @@ const SKIPPED = ALL.filter((p) => !hasSource(p.route));
 const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
 const ARCHIVES = ['category-coaching', 'author-njmoses'];
 
+const YEAR = new Date().getFullYear();
+
 /**
  * Strings present on exactly one side, each with the decision that put it
  * there. `pages` limits an entry to those pages; without it, it applies
@@ -75,6 +77,10 @@ const ARCHIVES = ['category-coaching', 'author-njmoses'];
 const EXPECTED = {
   /** In the build, not on the live site. */
   added: [
+    // The footer's last line without the hosting claim (D40) and with the web
+    // services credit, whose name is a link and so its own text node (D39).
+    { text: `©${YEAR} | Cover image ©2024 Nina Swart | web services`, count: 1 },
+    { text: 'Joel Marks', count: 1 },
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
     // The archives' heading for screen readers (D36).
@@ -85,6 +91,8 @@ const EXPECTED = {
   ],
   /** On the live site, not in the build. */
   removed: [
+    // The footer's last line as the live site has it (D39, D40).
+    { text: `©${YEAR} | Carbon neutral hosting | Cover image ©2024 Nina Swart`, count: 1 },
     // Hidden label of Divi's mobile menu (D19).
     { text: 'Select Page', count: 1 },
     // Letters of the icon font above the four steps (D19, D27).
