@@ -28,7 +28,8 @@ for (const { slug, url } of pages) {
 
     page.on('response', async (res) => {
       const ct = res.headers()['content-type'] || '';
-      if (ct.includes('text/css')) cssUrls.add(res.url());
+      // Main frame only: embedded players bring stylesheets of their own.
+      if (ct.includes('text/css') && res.frame() === page.mainFrame()) cssUrls.add(res.url());
     });
 
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });

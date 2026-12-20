@@ -61,13 +61,14 @@ const EXPECTED = {
 };
 
 /**
- * Rule 1's one permitted content change: the year on a copyright line. Any
- * line carrying "©" or "Copyright" has its year replaced with the current one
- * on both sides, so the rest of the line is still compared exactly.
+ * Rule 1's one permitted content change: the footer copyright year. In a line
+ * carrying "©" or "Copyright", the first year is replaced with the current one
+ * on both sides, so the rest of the line is still compared exactly. Only the
+ * first: a later year on the same line (a photo credit, say) must not change.
  */
 function currentYear(text) {
   if (!/©|copyright/i.test(text)) return text;
-  return text.replace(/\b(19|20)\d{2}\b/g, String(new Date().getFullYear()));
+  return text.replace(/(?<!\d)(19|20)\d{2}(?!\d)/, String(new Date().getFullYear()));
 }
 
 function normalise(text) {

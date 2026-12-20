@@ -134,5 +134,6 @@ await writeFile(path.join(root, 'docs/inventory.raw.json'), JSON.stringify({
   external: Object.fromEntries([...external].map(([k, v]) => [k, [...v]])),
 }, null, 1) + '\n');
 await writeFile(path.join(root, 'scripts/pages.json'),
-  JSON.stringify(rows.map((r) => ({ slug: r.slug, url: r.url })), null, 1) + '\n');
+  // Broken links stay in the inventory but are not pages to capture or verify.
+  JSON.stringify(rows.filter((r) => !(r.status >= 400)).map((r) => ({ slug: r.slug, url: r.url })), null, 1) + '\n');
 console.log(`\n${rows.length} pages: crawl-only ${rows.filter(r=>!r.inSitemap).length}, sitemap-only ${rows.filter(r=>!r.inCrawl).length}, both ${rows.filter(r=>r.inCrawl&&r.inSitemap).length}`);
