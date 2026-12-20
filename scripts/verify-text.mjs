@@ -20,11 +20,15 @@
  * paragraph (or list item), which also catches a space lost or gained next to a
  * link or bold word; and by browser title.
  *
+ * Only pages with a source file in src/pages are checked; the rest are listed as
+ * skipped.
+ *
  * Differences are expected only where a decision in CLAUDE.md put them there,
  * and each is declared in EXPECTED below with the decision that justifies it,
  * plus the copyright year (rule 1's one permitted content change).
  * Anything else is a failure.
  */
+import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { decode, load, walk } from './lib/text-walk.mjs';
@@ -32,18 +36,32 @@ import { decode, load, walk } from './lib/text-walk.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 
 /**
- * Reference slug → built page. Derived from scripts/pages.json (written by
- * `npm run discover`): the built page for `/a/b/` is `dist/a/b/index.html`.
- * Pages that are deliberately not rebuilt can be listed in SKIP.
+ * Every live page (scripts/pages.json, written by `npm run discover`), with the
+ * built file for it: `/a/b/` is `dist/a/b/index.html`.
  */
-// Empty until a decision in CLAUDE.md says a page is not rebuilt.
-const SKIP = new Set([]);
-const PAGES = JSON.parse(await readFile(path.join(root, 'scripts/pages.json'), 'utf8'))
-  .filter((p) => !SKIP.has(p.slug))
-  .map((p) => ({
-    slug: p.slug,
-    dist: path.posix.join(new URL(p.url).pathname.replace(/^\//, ''), 'index.html'),
-  }));
+const ALL = JSON.parse(await readFile(path.join(root, 'scripts/pages.json'), 'utf8')).map((p) => {
+  const route = new URL(p.url).pathname.replace(/^\/|\/$/g, '');
+  return { slug: p.slug, route, dist: path.posix.join(route, 'index.html') };
+});
+
+/**
+ * Does the project have a source file for this page? Either a file of its own
+ * in src/pages/, or a post in the collection plus the route that renders it.
+ * Asking the source, not dist/, means a page that exists but failed to build
+ * is an error rather than a skip.
+ */
+function hasSource(route) {
+  const src = (...p) => existsSync(path.join(root, 'src', ...p));
+  if (route === '') return src('pages/index.astro');
+  return (
+    src('pages', `${route}.astro`) ||
+    src('pages', route, 'index.astro') ||
+    (src('pages/[post].astro') && src('content/blog', `${route}.md`))
+  );
+}
+
+const PAGES = ALL.filter((p) => hasSource(p.route));
+const SKIPPED = ALL.filter((p) => !hasSource(p.route));
 
 /**
  * Strings present on exactly one side, each with the decision that put it
@@ -52,12 +70,21 @@ const PAGES = JSON.parse(await readFile(path.join(root, 'scripts/pages.json'), '
  * listed here is a real failure.
  */
 const EXPECTED = {
-  // Both lists start empty: each entry needs a decision in CLAUDE.md, and none
-  // has been made for this site yet.
   /** In the build, not on the live site. */
-  added: [],
+  added: [
+    // The keyboard skip link (D10).
+    { text: 'Skip to content', count: 1 },
+  ],
   /** On the live site, not in the build. */
-  removed: [],
+  removed: [
+    // Hidden label of Divi's mobile menu (D19).
+    { text: 'Select Page', count: 1 },
+    // Letters of the icon font above the four steps (D19, D27).
+    { text: 'v', count: 1, pages: ['home'] },
+    { text: 'w', count: 1, pages: ['home'] },
+    { text: '\u{e102}', count: 1, pages: ['home'] },
+    { text: 'l', count: 1, pages: ['home'] },
+  ],
 };
 
 /**
@@ -135,6 +162,11 @@ function withoutDeclared(list, declared, slug) {
 }
 
 for (const { slug, dist } of PAGES) {
+  if (!existsSync(path.join(distDir, dist))) {
+    failures += 1;
+    console.log(`✗ ${slug}\n    has a source file but was not built: dist/${dist}`);
+    continue;
+  }
   const live = await parsePage(path.join(root, 'reference/html', `${slug}.html`));
   const built = await parsePage(path.join(distDir, dist));
   const problems = [];
@@ -171,9 +203,19 @@ for (const { slug, dist } of PAGES) {
 // The reference also checked here that its author archive redirects. That is
 // specific to that site; add redirect checks if a decision here creates one.
 
+for (const { slug } of SKIPPED) console.log(`- ${slug.slice(0, 60).padEnd(60)} skipped: not built yet`);
+
+if (PAGES.length === 0) {
+  console.error('\nNothing to check: no live page has a source file in src/pages.');
+  process.exit(1);
+}
+
 if (failures) {
   console.error(`\n${failures} page(s) differ from the live site.`);
   process.exit(1);
 }
 
-console.log(`\nAll ${PAGES.length} pages match the live site's text.`);
+console.log(
+  `\n${PAGES.length} of ${ALL.length} pages checked, all match the live site's text.` +
+    (SKIPPED.length ? ` ${SKIPPED.length} skipped.` : ''),
+);
