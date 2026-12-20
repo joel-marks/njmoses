@@ -1,0 +1,297 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/span[1]/#text",
+  "text": "Select Page"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/h1[1]/#text",
+  "text": "Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "by"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[1]/a[1]/#text",
+  "text": "Nicolette Moses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[2]/#text",
+  "text": "Nov 19, 2024"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/a[1]/#text",
+  "text": "Coaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[3]/a[1]/#text",
+  "text": "0 comments"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[1]/#text",
+  "text": "The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job stressors. For those within this sector, the lack of mental health resources and structured support can lead to a range of wellness issues —from mental and emotional strain to substance abuse and deteriorating relationships. Drawing from 30 years of firsthand experience, I see an urgent need for spaces where these individuals can debrief and find non-judgmental support before, during, and after any creative process."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[2]/#text",
+  "text": "The film “"
+ },
+ {
+  "tag": "em",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[2]/a[1]/em[1]/#text",
+  "text": "I Am Ruth"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[2]/#text",
+  "text": "” sheds light on the mental toll that social media addiction takes, particularly on young people. In her BAFTA 2023 acceptance speech, Kate Winslet emphasized the role of art in raising awareness around social issues. With this in mind, the question remains: do we provide enough support for the people behind the scenes, as well as those in front of the camera, who bring these stories to life? How are they coping with the pressures, both mentally and physically, that come with this level of exposure and dedication?"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[3]/strong[1]/#text",
+  "text": "The Hidden Impact of Stress and Mental Health Challenges in Entertainment"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[4]/#text",
+  "text": "Research increasingly points to the relationship between social media and mental health concerns, highlighting a rise in anxiety, depression, and low self-worth among young people and creatives alike. High-profile figures like the late Liam Payne bring to the forefront the often unseen struggles of fame. Such issues are exacerbated by the lack of mental health support, especially in industries like entertainment where rigorous schedules, criticism, and a perfectionist culture can intensify stress."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[5]/#text",
+  "text": "In these environments, stress can quickly become unmanageable and impact physical, mental, and emotional health. The widespread acceptance of extreme stress as a “norm” within the industry can lead to burnout, physical harm, and relationship breakdowns. While some may dismiss it as part of the job, my experience tells me otherwise—this is a problem that needs addressing."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[6]/strong[1]/#text",
+  "text": "The Role of Coaching Conversations in Supporting Wellness"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[7]/#text",
+  "text": "Coaching offers a solution that can help tackle these wellness challenges head-on. By facilitating coaching conversations, it is possible to provide a safe, empathetic environment that encourages industry professionals to explore various aspects of their well-being. Coaching can address a broad range of needs, including:"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[1]/li[1]/strong[1]/#text",
+  "text": "Physical, mental, and emotional health"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[1]/li[1]/#text",
+  "text": "– Finding ways to support overall well-being, avoiding burnout and physical harm."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[2]/li[1]/strong[1]/#text",
+  "text": "Substance abuse and recovery"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[2]/li[1]/#text",
+  "text": "– Addressing patterns that may arise from prolonged stress and unaddressed trauma."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[3]/li[1]/strong[1]/#text",
+  "text": "Time management and planning"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[3]/li[1]/#text",
+  "text": "– Building skills to manage heavy workloads without sacrificing personal well-being."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[4]/li[1]/strong[1]/#text",
+  "text": "Relationship and communication skills"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[4]/li[1]/#text",
+  "text": "– Improving interactions with peers, directors, and team members, ensuring healthy, constructive environments."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[5]/li[1]/strong[1]/#text",
+  "text": "Boundaries and resilience"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[5]/li[1]/#text",
+  "text": "– Teaching strategies to set and respect personal limits, enhancing resilience against industry pressures."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[6]/li[1]/strong[1]/#text",
+  "text": "Self-confidence and professional security"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[6]/li[1]/#text",
+  "text": "– Building a foundation of self-assuredness to combat industry insecurities and imposter syndrome."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[8]/#text",
+  "text": "By bringing awareness to these wellness issues, coaching can serve as a valuable tool for self-care and professional growth. Awareness is the first step toward change, and with the right support, industry professionals can cultivate resilience, manage stress, and ultimately thrive in their careers."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[9]/#text",
+  "text": "Author: Nicolette Moses | Also posted on"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[9]/a[1]/#text",
+  "text": "nxtwell.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[9]/#text",
+  "text": "| Image credit, Unspash."
+ },
+ {
+  "tag": "label",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/label[1]/#text",
+  "text": "Search"
+ },
+ {
+  "tag": "button",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/button[1]/#text",
+  "text": "Search"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/ul[1]/li[1]/a[1]/#text",
+  "text": "Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/ul[1]/li[2]/a[1]/#text",
+  "text": "Useful links"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Nicolette J Moses Consulting (Pty) Ltd"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+27 83 256 1104 (ZA - WhatsApp)"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+44 79 4959 6409 (UK)"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "njmoses@njmoses.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#njmoses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#thinkingpartner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#integralcoaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#lifecoach"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#onlinecoach"
+ },
+ {
+  "tag": "div",
+  "path": "div[1]/div[1]/footer[1]/div[2]/div[1]/div[1]/#text",
+  "text": "©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart"
+ }
+]

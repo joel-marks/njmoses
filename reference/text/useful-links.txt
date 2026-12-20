@@ -1,0 +1,41 @@
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+span      	Select Page
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+h1        	Useful links
+p         	by
+a         	Nicolette Moses
+p         	|
+span      	Nov 19, 2024
+p         	|
+a         	Coaching
+p         	|
+a         	0 comments
+p         	Here are some links to external sites that you might find helpful.
+a         	A Conversation with Nicolette Moses
+a         	The 7 types of rest that every person needs
+a         	https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109
+a         	https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social&utm_campaign=hbr&utm_source=linkedin&tpcc=orgsocial_edit
+a         	https://www.fionafewell.com
+li        	– Parenting Guru
+label     	Search
+button    	Search
+a         	Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching
+a         	Useful links
+p         	Nicolette J Moses Consulting (Pty) Ltd
+strong    	+27 83 256 1104 (ZA - WhatsApp)
+strong    	+44 79 4959 6409 (UK)
+p         	njmoses@njmoses.com
+p         	#njmoses
+p         	#thinkingpartner
+p         	#integralcoaching
+p         	#lifecoach
+p         	#onlinecoach
+div       	©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart

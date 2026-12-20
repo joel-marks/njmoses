@@ -1,0 +1,25 @@
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+span      	Select Page
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+h1        	Success
+p         	Thanks for using the contact form. You’ve submitted your message and I’ll get back to you shortly.
+p         	Until then, why not have a look at some of my articles!
+a         	Articles
+p         	Nicolette J Moses Consulting (Pty) Ltd
+strong    	+27 83 256 1104 (ZA - WhatsApp)
+strong    	+44 79 4959 6409 (UK)
+p         	njmoses@njmoses.com
+p         	#njmoses
+p         	#thinkingpartner
+p         	#integralcoaching
+p         	#lifecoach
+p         	#onlinecoach
+div       	©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart
