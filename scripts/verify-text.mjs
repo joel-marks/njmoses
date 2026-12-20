@@ -63,6 +63,9 @@ function hasSource(route) {
 const PAGES = ALL.filter((p) => hasSource(p.route));
 const SKIPPED = ALL.filter((p) => !hasSource(p.route));
 
+const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
+const ARCHIVES = ['category-coaching', 'author-njmoses'];
+
 /**
  * Strings present on exactly one side, each with the decision that put it
  * there. `pages` limits an entry to those pages; without it, it applies
@@ -74,6 +77,11 @@ const EXPECTED = {
   added: [
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
+    // The archives' heading for screen readers (D36).
+    { text: 'Coaching', count: 1, pages: ['category-coaching'] },
+    { text: 'Nicolette Moses', count: 1, pages: ['author-njmoses'] },
+    // The link card's site name, which the live page shows inside an iframe (D31).
+    { text: 'Sarafina Magazine', count: 1, pages: ['useful-links'] },
   ],
   /** On the live site, not in the build. */
   removed: [
@@ -90,6 +98,12 @@ const EXPECTED = {
     { text: 'Un-static Forms', count: 1, pages: ['contact'] },
     { text: ')', count: 1, pages: ['contact'] },
     { text: '(Powered by Un-static Forms)', count: 1, pages: ['contact'] },
+    // Comments and the separator before them (D28), and the meta line as a whole.
+    { text: '0 comments', count: 1, pages: POSTS },
+    { text: '|', count: 1, pages: POSTS },
+    { text: 'by Nicolette Moses | Nov 19, 2024 | Coaching | 0 comments', count: 1, pages: POSTS },
+    // The search box's label and button (D28).
+    { text: 'Search', count: 2, pages: [...POSTS, ...ARCHIVES] },
   ],
 };
 
@@ -191,7 +205,7 @@ for (const { slug, dist } of PAGES) {
   // text rather than in an identical element.
   const liveBlocks = live.blocks.map(currentYear);
   for (const t of withoutDeclared(liveBlocks, EXPECTED.removed, slug))
-    if (!currentYear(built.running).includes(t)) problems.push(`spacing   : ${JSON.stringify(t)}`);
+    if (!built.running.includes(t)) problems.push(`spacing   : ${JSON.stringify(t)}`);
 
   if (live.title !== built.title)
     problems.push(`title     : ${JSON.stringify(live.title)} → ${JSON.stringify(built.title)}`);
