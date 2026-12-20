@@ -1,0 +1,108 @@
+---
+/**
+ * Document shell: head, fonts, chrome, page slot.
+ *
+ * `<title>` strings are the live site's own; the site name in metadata is
+ * always "NJMoses Coaching" (CLAUDE.md D5).
+ */
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import tokens from '../styles/tokens.css?raw';
+import { readToken } from '../lib/tokens.mjs';
+
+import logo from '../assets/images/NJMoses-logo.png';
+
+import StickyHeader from '../components/chrome/StickyHeader.astro';
+import SiteHeader from '../components/chrome/SiteHeader.astro';
+import SiteFooter from '../components/chrome/SiteFooter.astro';
+import BackToTop from '../components/chrome/BackToTop.astro';
+
+import {
+  SITE_NAME,
+  SITE_LOCALE,
+  navItems,
+  footerContact,
+  footerTags,
+  copyright,
+  MENU_LABEL,
+  TOP_LABEL,
+} from '../data/site';
+
+interface Props {
+  /** Full <title>, exactly as the live page has it. */
+  title: string;
+  description?: string;
+  /** Canonical path, with leading and trailing slashes. */
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+
+const canonical = new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={SITE_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+
+    {/* The "N" of the logo; the live site has no icon (D6, D32). */}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={readToken(tokens, '--color-accent')} />
+
+    <Font cssVariable="--font-heading-face" preload={[{ weight: 500, subset: 'latin' }]} />
+    <Font cssVariable="--font-body-face" preload={[{ weight: 400, subset: 'latin' }]} />
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <StickyHeader>
+      <SiteHeader
+        logo={logo}
+        logoAlt={SITE_NAME}
+        nav={navItems}
+        currentPath={path}
+        menuLabel={MENU_LABEL}
+      />
+    </StickyHeader>
+
+    <main id="main" class="scroll-mt-[var(--anchor-offset)]">
+      <slot />
+    </main>
+
+    <SiteFooter contact={footerContact} tags={footerTags} copyright={copyright} />
+
+    <BackToTop label={TOP_LABEL} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 12px 24px;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+/**
+ * The nav list, shared by the desktop bar and the mobile panel.
+ *
+ * Active state is an exact path match and nothing else (CLAUDE.md D8). No item
+ * on this site links to an on-page anchor, so there is no scroll-spy (D20).
+ * Styling is driven entirely by `[aria-current]` below.
+ */
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+  layout: 'bar' | 'panel';
+}
+
+const { items, currentPath, layout } = Astro.props;
+
+/** Path part of an href, normalised to a trailing slash. */
+function pathOf(href: string): string {
+  const [path] = href.split('#');
+  if (!path) return currentPath;
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+const isActive = (href: string) => !href.includes('#') && pathOf(href) === currentPath;
+---
+
+<ul
+  class:list={[
+    'nav-list',
+    layout === 'bar' ? 'nav-list--bar' : 'nav-list--panel',
+    'm-0 list-none p-0',
+    layout === 'bar'
+      ? 'flex items-center gap-x-[var(--space-nav-x)]'
+      : 'flex flex-col',
+  ]}
+>
+  {
+    items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'nav-link',
+            'whitespace-nowrap font-body text-nav font-semibold',
+            layout === 'bar'
+              ? 'block py-4'
+              : 'flex min-h-[var(--size-tap)] items-center border-b border-border',
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* Underline always present, token-thickness, transparent until active (D8).
+   * Colour and underline share one transition, skipped under reduced motion
+   * via the token. */
+  .nav-link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: var(--size-nav-underline);
+    text-underline-offset: var(--space-nav-underline-offset);
+    color: var(--color-fg);
+    transition:
+      color var(--duration-chrome) var(--ease-chrome),
+      text-decoration-color var(--duration-chrome) var(--ease-chrome);
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-link[aria-current] {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+</style>

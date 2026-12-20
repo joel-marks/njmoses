@@ -1,0 +1,83 @@
+---
+/**
+ * The sticky chrome shell (CLAUDE.md D7, D9, D10, D17).
+ *
+ * The shell keeps the header's full height in the page at all times. Only the
+ * white bar inside it shrinks once the page is scrolled, so the content under
+ * it never moves. The strip that this uncovers lets clicks through.
+ *
+ * Publishes the shrunk bar's measured height as `--nav-h`, for every anchor's
+ * `scroll-margin-top` (D10). At the top of the page the token's own value
+ * stands, because an anchor always lands with the bar shrunk.
+ */
+---
+
+<site-header>
+  <div data-nav>
+    <slot />
+  </div>
+</site-header>
+
+<style>
+  site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: block;
+    width: 100%;
+    height: var(--size-header);
+    pointer-events: none;
+  }
+
+  [data-nav] {
+    height: var(--size-header);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-nav);
+    pointer-events: auto;
+    transition:
+      height var(--duration-chrome) var(--ease-chrome),
+      box-shadow var(--duration-chrome) var(--ease-chrome);
+  }
+
+  site-header.is-scrolled [data-nav] {
+    height: var(--size-header-compact);
+    box-shadow: var(--shadow-nav-scrolled);
+  }
+</style>
+
+<script>
+  class SiteHeaderElement extends HTMLElement {
+    connectedCallback() {
+      const nav = this.querySelector<HTMLElement>('[data-nav]');
+      if (!nav) return;
+
+      const measure = () => {
+        if (!this.classList.contains('is-scrolled')) return;
+        document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+      };
+      new ResizeObserver(measure).observe(nav);
+
+      let queued = false;
+      const update = () => {
+        queued = false;
+        this.classList.toggle('is-scrolled', window.scrollY > 0);
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(update);
+        },
+        { passive: true },
+      );
+
+      update();
+    }
+  }
+
+  if (!customElements.get('site-header')) {
+    customElements.define('site-header', SiteHeaderElement);
+  }
+</script>
