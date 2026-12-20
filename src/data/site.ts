@@ -21,6 +21,8 @@ export const OPENSENDFORM_URL = 'https://app.opensendform.com';
 
 export const CONTACT_PATH = '/contact/';
 export const SUCCESS_PATH = '/success/';
+export const CATEGORY_PATH = '/category/coaching/';
+export const AUTHOR_PATH = '/author/njmoses/';
 
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },

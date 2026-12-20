@@ -67,6 +67,7 @@
   --leading-steps: 1.6;
   --leading-loose: 1.87;
   --leading-list: 1.44;
+  --leading-reading: 1.6; /* Post copy (D30). */
 
   /* Colour. `brand` is the client's purple, kept where no small text sits on
    * it. `accent` is the slightly darker purple the live site already uses for
@@ -125,6 +126,12 @@
   --width-wide: calc(1080px + 2 * var(--space-page-x));
   --width-default: calc(1080px + 2 * var(--space-page-x));
   --width-form: 648px;
+  /* Posts and archives: the sidebar and the space inside its dividing rule. */
+  --width-sidebar: 224px;
+  --space-sidebar-pad: 22px;
+  /* The short separator in a post, and the link cards. */
+  --width-rule-short: 100px;
+  --width-link-card: 600px;
   /* Contact form: label column, gap between fields, and the drop that lines a
    * label up with the text in its field. */
   --width-label: 113px;

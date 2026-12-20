@@ -1,0 +1,19 @@
+---
+/** A video player, 16:9. Nothing loads until it is scrolled near (D31). */
+interface Props {
+  src: string;
+  title: string;
+  class?: string;
+}
+
+const { src, title, class: className } = Astro.props;
+---
+
+<iframe
+  src={src}
+  title={title}
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen
+  class:list={['block aspect-video w-full border-0', className]}></iframe>
