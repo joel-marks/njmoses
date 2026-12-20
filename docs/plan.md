@@ -212,7 +212,7 @@ Rebuilt with OpenSendForm, reusing the reference's `ContactForm`.
 
 **Joel supplies or sets up:**
 
-1. A new OpenSendForm form for this client, and its public key (`osf_…`). It goes in `OPENSENDFORM_FORM_ID` in `src/data/site.ts`.
+1. Done: a new OpenSendForm form for this client, and its public key, in `OPENSENDFORM_FORM_ID` in `src/data/site.ts`. The snippet has `email` and `message` only; the rebuilt form also sends `name`.
 2. The delivery address. The site suggests `njmoses@njmoses.com`.
 3. Allowed origins: `https://njmoses.com`, plus a localhost address if local testing is wanted.
 4. Turnstile switched on for that form, with njmoses.com as an allowed hostname.
@@ -318,7 +318,7 @@ Answered 2026-12-20. The decisions are in CLAUDE.md; this is the index.
 | Q2 Site name in metadata | "NJMoses Coaching" | D5 |
 | Q3 Search and comments | Dropped | D28 |
 | Q4 Sticky header on phones | Yes, shrinking to 54px | D33 |
-| Q5 OpenSendForm | Joel supplies the form ID later. Placeholder: `OPENSENDFORM_FORM_ID` in `src/data/site.ts` | D18 |
+| Q5 OpenSendForm | Supplied by Joel on 2026-12-20: [form-snippet.html](form-snippet.html), and `OPENSENDFORM_FORM_ID` in `src/data/site.ts` | D18 |
 | Q6 "(Powered by Un-static Forms)" | Removed | D29 |
 | Q7 Tell the client that the form has never worked | Yes, now | none; Joel tells her |
 | Q8 Originals of the images | All four are saved in `src/assets/images/`. Ask the client for a larger hero photo | none |

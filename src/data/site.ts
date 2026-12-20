@@ -11,10 +11,11 @@ export const SITE_NAME = 'NJMoses Coaching';
 export const SITE_LOCALE = 'en-GB';
 
 /**
- * PLACEHOLDER. The public key of this site's OpenSendForm form. Joel supplies
- * it; this is the only place it goes (CLAUDE.md D18). Not a secret.
+ * The public key of this site's OpenSendForm form, from docs/form-snippet.html.
+ * This is the only place the code has it (CLAUDE.md D18). Not a secret: it is
+ * in the page's HTML.
  */
-export const OPENSENDFORM_FORM_ID = 'REPLACE_WITH_OPENSENDFORM_FORM_ID';
+export const OPENSENDFORM_FORM_ID = 'osf_c8f09d4ba93f0e2d499a4c46930be4cf';
 
 export const CONTACT_PATH = '/contact/';
 
