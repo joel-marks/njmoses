@@ -1,0 +1,117 @@
+---
+/**
+ * Home.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Row from '../components/layout/Row.astro';
+import Prose from '../components/content/Prose.astro';
+import HeroImage from '../components/content/HeroImage.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import TextImageSection from '../components/content/TextImageSection.astro';
+import FeatureItem from '../components/content/FeatureItem.astro';
+import Button from '../components/content/Button.astro';
+import TestimonialCard from '../components/cards/TestimonialCard.astro';
+
+import { images } from '../data/images';
+import { CONTACT_PATH } from '../data/site';
+
+const offers = [
+  {
+    heading: 'One-on-one',
+    text: 'I practice Integral Coaching through one-on-one coaching in person and online.',
+  },
+  {
+    heading: 'Develop your life potential',
+    text: 'My coaching is devised as a way to develop the full potential of individuals both personally and professionally. I provide support and encouragement, ensure a non-judgemental, confidential and safe space where clients feel heard.',
+  },
+  {
+    heading: 'Create a better you',
+    text: 'I believe in helping my clients find their own solutions and provide them with tools to see issues in a different perspective. With support, encouragement and exploration, we can bring about positive change in our lives and consequently in the lives of those around us.',
+  },
+  {
+    heading: 'Start your Journey',
+    text: 'Through this integral and holistic approach, client and coach co-create the coaching journey to lead clients to a more fulfilling life.',
+  },
+];
+---
+
+<BaseLayout title="NJMoses Coaching | Coaching and Integral Leadership" path="/">
+  <HeroImage title="How Can I help you?" image={images.hero.src} />
+
+  <Section background="accent">
+    <div class="flex flex-col gap-y-[calc(var(--space-row-y)+var(--space-title-gap))]">
+      {
+        offers.map((offer) => (
+          <Row cols={[36.7, 57.8]}>
+            <SectionHeading color="on-accent">{offer.heading}</SectionHeading>
+            <p>{offer.text}</p>
+          </Row>
+        ))
+      }
+    </div>
+  </Section>
+
+  <TextImageSection image={images.portrait.src} imageAlt={images.portrait.alt}>
+    <p class="text-4xl">
+      “Throughout my career in the creative sector spanning twenty-five years, I have been a manager, mentor, facilitator, teacher and confidante, Now it’s time to share that experience through Integral Coaching”
+    </p>
+  </TextImageSection>
+
+  <Section roomyTop>
+    <div class="grid grid-cols-1 gap-x-[var(--space-col-x)] gap-y-[var(--space-row-y)] md:grid-cols-2 lg:grid-cols-4">
+      <FeatureItem title="Interview">
+        An interview is the beginning of everything. From both sides. It’s important that we understand each other, in full confidentiality from the start.
+      </FeatureItem>
+      <FeatureItem title="Sessions">
+        We decide together at the beginning of each consultation what we will cover, checking back on the previous session to see where we left off and set goals for every session.
+      </FeatureItem>
+      <FeatureItem title="Plan">
+        We make a plan, at the start, during, and at the end of the agreed consulting sessions.<br />A plan is important as a referral point in every step forward.
+      </FeatureItem>
+      <FeatureItem title="Re-check">
+        When the consultation comes to its natural end point, we agree to check back, after a period of time to see if everything is working out.
+      </FeatureItem>
+    </div>
+    <Button href={CONTACT_PATH} size="lg" align="center" class="mt-[calc(var(--space-row-y)+var(--space-title-gap))]">Let's start</Button>
+  </Section>
+
+  <Section background="accent" padding="band">
+    <TestimonialCard
+      quote="“I have worked with Nicolette for more than 25 years. She is mature, compassionate, dedicated, to the point and sincere — a celebrated coach.”"
+      attribution="— Cas le Hane, Owner of Meeting Directors international MDi"
+    />
+  </Section>
+
+  <Section background="subtle">
+    <SectionHeading color="alt" class="mb-10">Hello, let me introduce my work</SectionHeading>
+    <Prose>
+      <p>
+        If your car breaks down, you call a mechanic; when you are ill, you see a doctor; but what do you do if your life is no longer on track in the way you had envisaged? That is when a coach can help.
+      </p>
+      <p>
+        My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals and dreams.
+      </p>
+      <p>
+        I work with clients to regain control of their confidence, relationships, careers, and even their lives. Coaching can help transform people’s wellbeing. Happier, more balanced, and fulfilled individuals thrive within the family, workplace, and as members of society.
+      </p>
+    </Prose>
+  </Section>
+
+  <Section>
+    <Image
+      src={images.badges.src}
+      alt={images.badges.alt}
+      widths={[450, 900, images.badges.src.width]}
+      sizes="(min-width: 563px) 450px, 80vw"
+      class="w-[var(--width-badges)]"
+    />
+  </Section>
+
+  <Section background="dark" padding="band">
+    <SectionHeading size="2xl" color="on-accent" class="mb-3">Call +27 83 256 1104</SectionHeading>
+    <p class="mb-10 text-xl"><em>or drop me a line using the contact form</em></p>
+    <Button href={CONTACT_PATH}>Get in touch</Button>
+  </Section>
+</BaseLayout>

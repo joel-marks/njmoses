@@ -1,0 +1,50 @@
+---
+/**
+ * Rounded portrait on the left, text on the right, in the live site's 1/4 and
+ * 3/4 columns. Below 981px the portrait sits centred above the text.
+ */
+import { Image } from 'astro:assets';
+import Section, { type Background } from '../layout/Section.astro';
+import Row from '../layout/Row.astro';
+import Col from '../layout/Col.astro';
+
+interface Props {
+  image: ImageMetadata;
+  imageAlt: string;
+  background?: Background;
+}
+
+const { image, imageAlt, background = 'dark' } = Astro.props;
+---
+
+<Section background={background} padding="band">
+  <Row cols={[20.875, 73.625]}>
+    <Col>
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[183, 366, 480, image.width]}
+        sizes="(min-width: 981px) 183px, 61vw"
+        class="portrait"
+      />
+    </Col>
+    <Col>
+      <slot />
+    </Col>
+  </Row>
+</Section>
+
+<style>
+  .portrait {
+    width: var(--width-portrait-sm);
+    margin-inline: auto;
+    border-radius: var(--radius-portrait);
+    box-shadow: var(--shadow-portrait);
+  }
+
+  @media (min-width: 981px) {
+    .portrait {
+      width: var(--width-portrait);
+    }
+  }
+</style>

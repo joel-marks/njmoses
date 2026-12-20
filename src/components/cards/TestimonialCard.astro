@@ -1,0 +1,19 @@
+---
+/**
+ * A testimonial: the home page's large quote on the purple band.
+ * A plain variant for /testimonials/ is added with that page (docs/plan.md).
+ */
+interface Props {
+  quote: string;
+  attribution: string;
+}
+
+const { quote, attribution } = Astro.props;
+---
+
+<figure class="m-0">
+  <blockquote class="m-0">
+    <p class="m-0 text-4xl">{quote}</p>
+  </blockquote>
+  <figcaption class="mt-[var(--space-module)] text-body">{attribution}</figcaption>
+</figure>

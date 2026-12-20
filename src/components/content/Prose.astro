@@ -1,0 +1,26 @@
+---
+/**
+ * Wraps body copy so page files can stay plain HTML: paragraph spacing comes
+ * from here rather than from classes sprinkled through the copy. Takes its
+ * colour from the section it sits in.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose-block text-body', className]}>
+  <slot />
+</div>
+
+<style>
+  .prose-block :global(p) {
+    margin-block-end: var(--space-paragraph);
+  }
+
+  .prose-block :global(> :last-child) {
+    margin-block-end: 0;
+  }
+</style>

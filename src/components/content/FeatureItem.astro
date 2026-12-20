@@ -1,0 +1,19 @@
+---
+/**
+ * A short line, a bold title and text (slot). The line stands in for the live
+ * site's icon-font glyph (CLAUDE.md D27) and is decorative.
+ */
+interface Props {
+  title: string;
+  headingLevel?: 2 | 3 | 4;
+}
+
+const { title, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3';
+---
+
+<div>
+  <div class="mb-[var(--space-module)] h-[var(--size-marker-h)] w-[var(--size-marker-w)] bg-marker" aria-hidden="true"></div>
+  <Heading class="mb-[var(--space-module)] font-body text-lg font-bold text-fg">{title}</Heading>
+  <p class="leading-[var(--leading-steps)]"><slot /></p>
+</div>
