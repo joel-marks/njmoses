@@ -1,19 +1,34 @@
 ---
 /**
- * A testimonial: the home page's large quote on the purple band.
- * A plain variant for /testimonials/ is added with that page (docs/plan.md).
+ * A testimonial, in two flavours:
+ *
+ * `band`  the home page's large quote on the purple band.
+ * `plain` /testimonials/: the text with its live line breaks, then a bold name.
+ *         No quote mark is added.
  */
 interface Props {
-  quote: string;
+  /** One string per line of the live text. */
+  quote: string | string[];
   attribution: string;
+  variant?: 'band' | 'plain';
+  /** A paragraph gap before the name, which some live testimonials have. */
+  spaced?: boolean;
 }
 
-const { quote, attribution } = Astro.props;
+const { quote, attribution, variant = 'band', spaced = false } = Astro.props;
+const lines = Array.isArray(quote) ? quote : [quote];
+const plain = variant === 'plain';
 ---
 
-<figure class="m-0">
+<figure class:list={['m-0', plain && 'leading-[var(--leading-loose)]']}>
   <blockquote class="m-0">
-    <p class="m-0 text-4xl">{quote}</p>
+    <p class:list={['m-0', !plain && 'text-4xl']}>
+      {lines.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}
+    </p>
   </blockquote>
-  <figcaption class="mt-[var(--space-module)] text-body">{attribution}</figcaption>
+  <figcaption
+    class:list={['text-body', !plain && 'mt-[var(--space-module)]', plain && 'leading-[inherit]', spaced && 'mt-[var(--space-paragraph)]']}
+  >
+    {plain ? <strong>{attribution}</strong> : attribution}
+  </figcaption>
 </figure>
