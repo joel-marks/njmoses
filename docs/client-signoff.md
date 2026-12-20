@@ -2,7 +2,7 @@
 
 A plain-English list of where the new website will look or behave differently from the current njmoses.com. Every other word is copied exactly, including typos, which are listed in ISSUES.md.
 
-**Draft, 2026-12-20.** Nothing is built yet. Entries marked *proposed* wait for Joel's answer to a question in plan.md. The list is completed during the build, and then goes to Nicolette.
+**Draft, 2026-12-20.** Joel has agreed every item below for the build. The home page is built; the other pages follow. The list goes to Nicolette when the site is complete.
 
 ## Wording
 
@@ -16,7 +16,7 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
-### 2. "(Powered by Un-static Forms)" removed (*proposed*, Q6)
+### 2. "(Powered by Un-static Forms)" removed
 
 **What changes:** The line under the contact form goes, with its link.
 
@@ -24,7 +24,7 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
-### 3. Search box and "0 comments" removed (*proposed*, Q3)
+### 3. Search box and comments removed
 
 **What changes:** The search box beside your articles goes, and so does "0 comments" under their titles. The list of articles stays.
 
@@ -50,33 +50,49 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
-### 6. Slightly darker text and colours (*partly proposed*, Q10)
+### 6. Slightly darker purple, text and links
 
-**What changes:** Grey text, blue links and the copyright line are a little darker. So is the purple behind white text.
+**What changes:** The purple of the bands and buttons is a little darker: it is the purple your menu already uses for the current page. Grey text, blue links and the copyright line are a little darker too.
 
 **Why:** Some of it is hard to read for people with low vision, and falls short of the accessibility guideline (WCAG AA).
 
 **Approved / Revert:** ______________________
 
-### 7. Icons above the four steps on the home page (*proposed*, Q11)
+### 7. Icons above the four steps on the home page
 
-**What changes:** The four grey icons are replaced by a simple line.
+**What changes:** The four grey icons (speech bubbles, puzzle piece and pencil) are replaced by a short grey line.
 
 **Why:** They come from an icon font that belongs to the old theme.
 
 **Approved / Revert:** ______________________
 
+### 8. Narrower text in articles
+
+**What changes:** The lines of text in your articles are shorter, with more space between them. Titles and the list beside the article stay where they are.
+
+**Why:** Long, tightly spaced lines are tiring to read.
+
+**Approved / Revert:** ______________________
+
+### 9. Small changes of position on the home page
+
+**What changes:** The large quote beside your portrait lines up with the rest of the page, so its lines break in different places. Two short paragraphs in the purple band, and the footer, line up with the text around them. Gaps between some sections are slightly smaller.
+
+**Why:** They were a few millimetres out of line.
+
+**Approved / Revert:** ______________________
+
 ## Getting around
 
-### 8. The menu stays on screen on phones (*proposed*, Q4)
+### 10. The menu stays on screen on phones
 
-**What changes:** The header stays at the top as you scroll, a little smaller. On a computer it already does. The current page is also underlined in the menu.
+**What changes:** The header stays at the top as you scroll, a little smaller. On a computer it already does. On every screen, the current page is also underlined in the menu, and the menu button turns into a cross while the menu is open.
 
 **Why:** The menu is always within reach.
 
 **Approved / Revert:** ______________________
 
-### 9. New "back to top" button
+### 11. New "back to top" button
 
 **What changes:** A round purple button at the bottom right replaces the grey tab at the edge.
 
@@ -84,17 +100,19 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
-### 10. Links instead of embedded content on "Useful links" (*proposed*, Q15)
+### 12. Simple links for two items on "Useful links"
 
-**What changes:** The Sarafina Magazine preview and the YouTube video become links that open the article and the video.
+**What changes:** The Sarafina Magazine preview, with its photo and extract, becomes a plain card that links to the article. The TED article gets the same card; today only its link shows. The YouTube video still plays on the page.
 
-**Why:** The page loads faster, and nothing is sent to other companies before a visitor clicks.
+**Why:** The page loads faster and does not depend on those two sites.
+
+**Worth knowing:** The video comes from YouTube's privacy-enhanced address, and only loads when a visitor scrolls near it.
 
 **Approved / Revert:** ______________________
 
 ## Images
 
-### 11. Descriptions added to images
+### 13. Descriptions added to images
 
 **What changes:** Your portrait and the badges get a short description for screen readers. See alt-text-review.md.
 
@@ -102,9 +120,9 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
-### 12. A website icon (*proposed*, Q16)
+### 14. A website icon
 
-**What changes:** Browser tabs show a small icon taken from your logo.
+**What changes:** Browser tabs show the "N" from your logo, in white on purple.
 
 **Why:** The current site has none.
 

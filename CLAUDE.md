@@ -15,7 +15,7 @@
 - No JS framework. Any interactivity is a small vanilla custom element.
 - npm. No new runtime dependencies without asking. Dev-only tooling for capture and verification (Playwright, an HTML parser) is allowed.
 - Hosting: GitHub Pages via GitHub Actions (the official Astro deploy workflow, `withastro/action`, as in the reference's `.github/workflows/deploy.yml`), custom domain njmoses.com (this site's own domain, `public/CNAME`), no base path. Do not change repo Pages settings or DNS; Joel does that.
-- Forms: decided in planning. No secret belongs in this repo.
+- Forms: OpenSendForm (D18). No secret belongs in this repo.
 
 ## Rules
 1. Text must be identical to the live site: wording, punctuation, capitalisation, curly quotes, dashes, line breaks. Extract it verbatim from the rendered HTML. Never correct or paraphrase. The only permitted change is updating the footer copyright year to the current year.
@@ -47,18 +47,30 @@ The numbering is this site's own; the matching reference decision is in square b
 
 ### Specific to this site
 
-Settled in planning, 2026-12-20. Anything that still needs Joel's answer is in docs/plan.md, "Questions for Joel", and is not decided here.
+Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's questions, given the same day.
 
 - **D15. One `<h1>` per page.** On the home page "How Can I help you?" stays the `<h1>` and the other five become `<h2>`, styled as they look now. Structural only; no text changes.
 - **D16. All ten pages are rebuilt at their live URLs**, including `/success/`, `/category/coaching/` and `/author/njmoses/`. The two archives share one layout.
 - **D17. Shrinking header.** The header goes from 80px to 54px once scrolled, as on the live site. The sticky shell keeps a fixed height in the page, so nothing shifts (D7). `--nav-h` is the shrunk height.
-- **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped.
+- **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped. The form ID is `OPENSENDFORM_FORM_ID` in `src/data/site.ts`, a placeholder until Joel supplies it, and is set nowhere else.
 - **D19. Icon-font glyphs are not text.** The letters `v`, `w`, `l` and similar in the live HTML draw icons. They are not reproduced as text, and neither is the hidden "Select Page" label.
 - **D20. No scroll-spy.** No nav item links to an on-page anchor.
 - **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
 - **D22. Excerpts are stored, not generated.** "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
 - **D23. Page language** is `en-GB`, as on the reference. The live site says `en-US`.
-- **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
+- **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. It checks every page that has a source file in `src/pages` (or a post in the collection) and lists the others as skipped; every built page must pass. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
+- **D25. Font weights.** Cinzel 500; Inter 400, 600 and 700. Inter 500 is not loaded: no visible text uses it.
+- **D26. Darker purple** *(scoped exception to rule 4, under D4)*. Bands and buttons that carry small white text use `--color-accent`, the purple the live site has for the current menu item, instead of `--color-brand`.
+- **D27. Step icons.** The four icon-font glyphs above the home page steps become a short grey CSS line, decorative. No icon library.
+- **D28. Search and comments removed** *(scoped exception to rule 1)*. The search box, "0 comments" and the separator before it are not rebuilt.
+- **D29. "(Powered by Un-static Forms)" removed** *(scoped exception to rule 1)*. The new form does not use that service, and the link is broken.
+- **D30. Reading measure** *(scoped exception to rule 4)*. Post body text is limited to `--measure-reading` (60ch) with line height 1.6. Titles and sidebar stay where they are.
+- **D31. Embeds.** Sarafina Magazine and TED become static link cards. The YouTube video stays an iframe, from `www.youtube-nocookie.com`, with `loading="lazy"` and a `title`, because that is closer to the live page.
+- **D32. Favicon.** The "N" from the logo artwork, in white on `--color-accent`, made by `npm run make-favicon`. The manifest is built by `src/pages/site.webmanifest.ts`, so its colours come from `tokens.css`.
+- **D33. Sticky header on phones** *(scoped exception to rule 4)*. D7 and D17 apply at every width, although the live header scrolls away below 981px.
+- **D34. Hero overlay unchanged.** The live gradient and text shadow stay as they are.
+- **D35. Headings in posts.** Every heading keeps Cinzel. The two bold lines that act as headings in the Unlocking Wellness post become real headings and keep their look.
+- **D36. Hidden archive headings.** The category and author pages get an `<h1>` for screen readers only: "Coaching" and "Nicolette Moses".
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
@@ -69,7 +81,7 @@ Settled in planning, 2026-12-20. Anything that still needs Joel's answer is in d
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used
 - MISSING-MEDIA.md: images that could not be retrieved
-- docs/plan.md: capture notes, component plan, URL map, build order and questions for Joel
+- docs/plan.md: capture notes, component plan, URL map, build order and Joel's answers
 - docs/design-tokens.md: token values and the live values they come from
 - docs/alt-text-review.md and docs/client-signoff.md: for the client; drafted in planning, completed during the build
 - reference/: captured HTML, CSS, screenshots and text of the live site

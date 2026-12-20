@@ -11,5 +11,5 @@ Written 2026-12-20 under CLAUDE.md D3. Alt text describes an image to people usi
 | `ICF.png` | home | Certified Integral Coach, New Ventures West, through 2020. ICF Member, International Coaching Federation. ICF ACC, Associate Certified Coach. | empty |
 | `4785d0b3-c6e3-455c-9e54-08d43100300f.jpg` | home, behind the title | empty (decorative) | a background with no description |
 
-- The artwork of the logo reads "N J Moses Consulting". The proposed text keeps the live wording (plan.md Q2).
+- The artwork of the logo reads "N J Moses Consulting". The proposed text keeps the live wording (CLAUDE.md D5).
 - The badge text repeats what the badges say, including "through 2020".
