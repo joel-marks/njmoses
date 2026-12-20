@@ -2,7 +2,7 @@
 
 A plain-English list of where the new website will look or behave differently from the current njmoses.com. Every other word is copied exactly, including typos, which are listed in ISSUES.md.
 
-**Draft, 2026-12-20.** Joel has agreed every item below for the build. The home, Contact and Success pages are built; the other pages follow. The list goes to Nicolette when the site is complete.
+**Draft, 2026-12-20.** Joel has agreed every item below for the build. All ten pages are built. The list goes to Nicolette after Joel has tested the site.
 
 ## Wording
 
@@ -125,6 +125,16 @@ A plain-English list of where the new website will look or behave differently fr
 **What changes:** Browser tabs show the "N" from your logo, in white on purple.
 
 **Why:** The current site has none.
+
+**Approved / Revert:** ______________________
+
+## The list beside your articles
+
+### 15. A clearer font for the article titles at the side
+
+**What changes:** The short list of article titles beside your articles uses the same font as the rest of the site.
+
+**Why:** It is in a very thin font from your computer's system today, which is hard to read and differs from one device to another.
 
 **Approved / Revert:** ______________________
 

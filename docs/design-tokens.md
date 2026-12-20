@@ -103,6 +103,10 @@ The longest words fit the 312px column at 390px: "Transformative" in Cinzel is 8
 | Space between stacked modules 30px | `--space-module` | 30px |
 | Button padding | `--space-button-x`, `--space-button-y` | 1.1em, 0.42em |
 | Post text, 817px wide | `--measure-reading` | 60ch (D30) |
+| Post line height, 1.2 | `--leading-reading` | 1.6 (D30) |
+| Sidebar, and the space inside its rule | `--width-sidebar`, `--space-sidebar-pad` | 224px, 22px |
+| Short separator in a post | `--width-rule-short` | 100px |
+| Embed card, 600px | `--width-link-card` | 600px |
 | Step icons, 49px | `--size-marker-w`, `--size-marker-h` | 48 × 3px line (D27) |
 | Contact form 60% | `--width-form` | 648px |
 | Form label column, 113px of the 648px | `--width-label` | 113px, from 981px |

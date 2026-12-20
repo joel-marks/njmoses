@@ -185,7 +185,7 @@ The other icons come from Divi's own font, not Font Awesome:
 
 ## Embeds
 
-All on `/useful-links/` (D31). The two articles become a `LinkCard`: an ordinary outlined link with no script, iframe or third-party request. The video stays an iframe.
+All on `/useful-links/` (D31). The two articles become a `LinkCard`: an ordinary outlined link with no script, iframe or third-party request. In the post each is a plain Markdown link on its own line; `src/lib/link-cards.mjs` turns those two addresses into cards, styled in `Prose.astro`, so there is no `LinkCard.astro`. The video stays an iframe.
 
 | Embed | On the live page | Rebuilt as | Address |
 | --- | --- | --- | --- |
