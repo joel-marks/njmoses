@@ -1,0 +1,108 @@
+[
+ {
+  "url": "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/NJMoses-logo.png",
+  "raw": [
+   "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/NJMoses-logo.png"
+  ],
+  "pages": [
+   "articles",
+   "author-njmoses",
+   "category-coaching",
+   "contact",
+   "home",
+   "profile",
+   "success",
+   "testimonials",
+   "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching",
+   "useful-links"
+  ],
+  "how": [
+   "img[src]"
+  ]
+ },
+ {
+  "url": "https://njmoses.com/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif",
+  "raw": [
+   "https://njmoses.com/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif"
+  ],
+  "pages": [
+   "articles",
+   "author-njmoses",
+   "category-coaching",
+   "contact",
+   "home",
+   "profile",
+   "success",
+   "testimonials",
+   "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching",
+   "useful-links"
+  ],
+  "how": [
+   "<style>"
+  ]
+ },
+ {
+  "url": "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/WhatsApp-Image-2024-09-04-at-09.40.34.jpeg",
+  "raw": [
+   "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/WhatsApp-Image-2024-09-04-at-09.40.34.jpeg"
+  ],
+  "pages": [
+   "home"
+  ],
+  "how": [
+   "img[src]"
+  ]
+ },
+ {
+  "url": "https://njmoses.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-09-04-at-09.40.34.jpeg",
+  "raw": [
+   "https://njmoses.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-09-04-at-09.40.34.jpeg",
+   "https://njmoses.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-09-04-at-09.40.34-480x422.jpeg"
+  ],
+  "pages": [
+   "home"
+  ],
+  "how": [
+   "img[srcset]"
+  ]
+ },
+ {
+  "url": "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/ICF.png",
+  "raw": [
+   "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/11/ICF.png"
+  ],
+  "pages": [
+   "home"
+  ],
+  "how": [
+   "img[src]"
+  ]
+ },
+ {
+  "url": "https://njmoses.com/wp-content/uploads/2024/11/ICF.png",
+  "raw": [
+   "https://njmoses.com/wp-content/uploads/2024/11/ICF.png",
+   "https://njmoses.com/wp-content/uploads/2024/11/ICF-1280x432.png",
+   "https://njmoses.com/wp-content/uploads/2024/11/ICF-980x331.png",
+   "https://njmoses.com/wp-content/uploads/2024/11/ICF-480x162.png"
+  ],
+  "pages": [
+   "home"
+  ],
+  "how": [
+   "img[srcset]"
+  ]
+ },
+ {
+  "url": "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/12/4785d0b3-c6e3-455c-9e54-08d43100300f.jpg",
+  "raw": [
+   "https://njmoses.com.joelmarks.se/wp-content/uploads/2024/12/4785d0b3-c6e3-455c-9e54-08d43100300f.jpg"
+  ],
+  "pages": [
+   "css:et-core-unified-deferred-13.min.css"
+  ],
+  "how": [
+   "stylesheet url()"
+  ]
+ }
+]
