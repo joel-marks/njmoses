@@ -9,13 +9,24 @@ import Row from '../components/layout/Row.astro';
 import Col from '../components/layout/Col.astro';
 import Prose from '../components/content/Prose.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import { images } from '../data/images';
 ---
 
 <BaseLayout title="Profile | NJMoses Coaching" path="/profile/">
   <Section>
     <SectionHeading level={1} size="3xl" class="mb-[var(--space-row-y)]">Profile</SectionHeading>
     <Row cols={[36.7, 57.8]}>
-      <SectionHeading size="xl" class="mb-[var(--space-title-gap)] lg:mb-0">NICOLETTE J. MOSES; ACC™ INTERGRAL COACH®</SectionHeading>
+      <div>
+        <SectionHeading size="xl" class="mb-[var(--space-title-gap)] lg:mb-[var(--space-title-gap)]">NICOLETTE J. MOSES; ACC™ INTERGRAL COACH®</SectionHeading>
+        <Image
+          src={images.portrait.src}
+          alt={images.portrait.alt}
+          widths={[390, 658]}
+          sizes="(min-width: 981px) 400px, 90vw"
+          class="portrait"
+        />
+      </div>
       <Col>
         <Prose class="profile">
       <div class="group">
@@ -77,6 +88,14 @@ import SectionHeading from '../components/content/SectionHeading.astro';
 </BaseLayout>
 
 <style>
+  .portrait {
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    border-radius: var(--radius-portrait);
+    box-shadow: var(--shadow-portrait);
+  }
+
   /* The gap the live blank paragraph made: its own line and margin. */
   .group + .group {
     margin-block-start: calc(2 * var(--space-paragraph) + 1lh);
