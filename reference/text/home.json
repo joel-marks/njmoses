@@ -1,0 +1,272 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/span[1]/#text",
+  "text": "Select Page"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "How Can I help you?"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "One-on-one"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "I practice Integral Coaching through one-on-one coaching in person and online."
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Develop your life potential"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "My coaching is devised as a way to develop the full potential of individuals both personally and professionally. I provide support and encouragement, ensure a non-judgemental, confidential and safe space where clients feel heard."
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Create a better you"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "I believe in helping my clients find their own solutions and provide them with tools to see issues in a different perspective. With support, encouragement and exploration, we can bring about positive change in our lives and consequently in the lives of those around us."
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[4]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Start your Journey"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[4]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Through this integral and holistic approach, client and coach co-create the coaching journey to lead clients to a more fulfilling life."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "“Throughout my career in the creative sector spanning twenty-five years, I have been a manager, mentor, facilitator, teacher and confidante, Now it’s time to share that experience through Integral Coaching”"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/span[1]/span[1]/#text",
+  "text": "v"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Interview"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[3]/div[1]/p[1]/#text",
+  "text": "An interview is the beginning of everything. From both sides. It’s important that we understand each other, in full confidentiality from the start."
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/span[1]/span[1]/#text",
+  "text": "w"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Sessions"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[3]/div[1]/p[1]/#text",
+  "text": "We decide together at the beginning of each consultation what we will cover, checking back on the previous session to see where we left off and set goals for every session."
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[3]/div[1]/span[1]/span[1]/#text",
+  "text": ""
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[3]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Plan"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[3]/div[3]/div[1]/p[1]/#text",
+  "text": "We make a plan, at the start, during, and at the end of the agreed consulting sessions."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[3]/div[3]/div[1]/p[1]/#text",
+  "text": "A plan is important as a referral point in every step forward."
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[4]/div[1]/span[1]/span[1]/#text",
+  "text": "l"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[4]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Re-check"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[4]/div[3]/div[1]/p[1]/#text",
+  "text": "When the consultation comes to its natural end point, we agree to check back, after a period of time to see if everything is working out."
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/a[1]/#text",
+  "text": "Let's start"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "“I have worked with Nicolette for more than 25 years. She is mature, compassionate, dedicated, to the point and sincere — a celebrated coach.”"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[5]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "— Cas le Hane, Owner of Meeting Directors international MDi"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Hello, let me introduce my work"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "If your car breaks down, you call a mechanic; when you are ill, you see a doctor; but what do you do if your life is no longer on track in the way you had envisaged? That is when a coach can help."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]/div[2]/div[1]/p[2]/#text",
+  "text": "My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals and dreams."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]/div[2]/div[1]/p[3]/#text",
+  "text": "I work with clients to regain control of their confidence, relationships, careers, and even their lives. Coaching can help transform people’s wellbeing. Happier, more balanced, and fulfilled individuals thrive within the family, workplace, and as members of society."
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "Call +27 83 256 1104"
+ },
+ {
+  "tag": "em",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/p[1]/em[1]/#text",
+  "text": "or drop me a line using the contact form"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[3]/a[1]/#text",
+  "text": "Get in touch"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Nicolette J Moses Consulting (Pty) Ltd"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+27 83 256 1104 (ZA - WhatsApp)"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+44 79 4959 6409 (UK)"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "njmoses@njmoses.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#njmoses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#thinkingpartner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#integralcoaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#lifecoach"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#onlinecoach"
+ },
+ {
+  "tag": "div",
+  "path": "div[1]/div[1]/footer[1]/div[2]/div[1]/div[1]/#text",
+  "text": "©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart"
+ }
+]

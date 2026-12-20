@@ -1,0 +1,28 @@
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+span      	Select Page
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+h1        	Articles
+a         	Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching
+span      	Nov 19, 2024
+p         	The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job...
+a         	Useful links
+span      	Nov 19, 2024
+p         	Some useful links to resources from around the internet.
+p         	Nicolette J Moses Consulting (Pty) Ltd
+strong    	+27 83 256 1104 (ZA - WhatsApp)
+strong    	+44 79 4959 6409 (UK)
+p         	njmoses@njmoses.com
+p         	#njmoses
+p         	#thinkingpartner
+p         	#integralcoaching
+p         	#lifecoach
+p         	#onlinecoach
+div       	©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart

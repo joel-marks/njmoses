@@ -1,0 +1,207 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/span[1]/#text",
+  "text": "Select Page"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/h1[1]/#text",
+  "text": "Useful links"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "by"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[1]/a[1]/#text",
+  "text": "Nicolette Moses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[2]/#text",
+  "text": "Nov 19, 2024"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/a[1]/#text",
+  "text": "Coaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/#text",
+  "text": "|"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/p[1]/span[3]/a[1]/#text",
+  "text": "0 comments"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/p[1]/#text",
+  "text": "Here are some links to external sites that you might find helpful."
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/figure[1]/div[1]/div[1]/blockquote[1]/a[1]/#text",
+  "text": "A Conversation with Nicolette Moses"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/figure[2]/div[1]/div[1]/blockquote[1]/a[1]/#text",
+  "text": "The 7 types of rest that every person needs"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[1]/li[1]/a[1]/#text",
+  "text": "https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[2]/li[1]/a[1]/#text",
+  "text": "https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social&utm_campaign=hbr&utm_source=linkedin&tpcc=orgsocial_edit"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[3]/li[1]/a[1]/#text",
+  "text": "https://www.fionafewell.com"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/article[1]/div[2]/ul[3]/li[1]/#text",
+  "text": "– Parenting Guru"
+ },
+ {
+  "tag": "label",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/label[1]/#text",
+  "text": "Search"
+ },
+ {
+  "tag": "button",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/button[1]/#text",
+  "text": "Search"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/ul[1]/li[1]/a[1]/#text",
+  "text": "Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/ul[1]/li[2]/a[1]/#text",
+  "text": "Useful links"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Nicolette J Moses Consulting (Pty) Ltd"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+27 83 256 1104 (ZA - WhatsApp)"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+44 79 4959 6409 (UK)"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "njmoses@njmoses.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#njmoses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#thinkingpartner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#integralcoaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#lifecoach"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#onlinecoach"
+ },
+ {
+  "tag": "div",
+  "path": "div[1]/div[1]/footer[1]/div[2]/div[1]/div[1]/#text",
+  "text": "©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart"
+ }
+]

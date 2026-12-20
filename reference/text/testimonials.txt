@@ -1,0 +1,34 @@
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+span      	Select Page
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+h1        	Testimonials
+p         	Since starting the coaching programme I’ve become more focused.
+p         	I have grown more confident in engaging with people, both personally and professionally. Being coached by Nicolette has equipped me with some valuable tools to navigate a sense of control in the uncertain times of the pandemic.
+p         	Coaching has helped me to work proactively to construct adaptable approaches to my transitory environments.
+strong    	— Ben Pienaar, Theatre Maker
+p         	It was an incredible experience – I wasn’t sure what to expect and it turned out to be a delightful and insightful space that was somewhere between friendly therapy, chatting to your best friend, and getting amazing professional insights.
+p         	… you managed a full sweep of my emotional states with grace, humour, integrity, insight and a whole lot of fun.
+strong    	— Carla Tsampiras, Associate Professor, UCT
+p         	… being coached was a clarification so that I can take the steps to move on from stagnation to progress. I found your coaching style matched that well for me. And the no -nonsense approach with its core of encouragement to do practical things, and take actual steps was immensely helpful and valuable.
+p         	I have achieved a much required sense of purpose as a result of the above but also as a result of doing a skills/career audit that has moved me from inactivity to pro-activity. And there have been positive results from taking such action.
+strong    	— Gillian Mitchell, Consultant
+p         	“You listened and listened and then only after several questions did you provide me with your views. What I found most enlightening was that through our discussions I realised how to improve.”
+strong    	— Amanda Guma, Dance Maker
+p         	Nicolette J Moses Consulting (Pty) Ltd
+strong    	+27 83 256 1104 (ZA - WhatsApp)
+strong    	+44 79 4959 6409 (UK)
+p         	njmoses@njmoses.com
+p         	#njmoses
+p         	#thinkingpartner
+p         	#integralcoaching
+p         	#lifecoach
+p         	#onlinecoach
+div       	©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart

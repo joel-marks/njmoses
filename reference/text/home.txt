@@ -1,0 +1,54 @@
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+span      	Select Page
+a         	Home
+a         	Profile
+a         	Articles
+a         	Testimonials
+a         	Contact
+h1        	How Can I help you?
+h1        	One-on-one
+p         	I practice Integral Coaching through one-on-one coaching in person and online.
+h1        	Develop your life potential
+p         	My coaching is devised as a way to develop the full potential of individuals both personally and professionally. I provide support and encouragement, ensure a non-judgemental, confidential and safe space where clients feel heard.
+h1        	Create a better you
+p         	I believe in helping my clients find their own solutions and provide them with tools to see issues in a different perspective. With support, encouragement and exploration, we can bring about positive change in our lives and consequently in the lives of those around us.
+h1        	Start your Journey
+p         	Through this integral and holistic approach, client and coach co-create the coaching journey to lead clients to a more fulfilling life.
+p         	“Throughout my career in the creative sector spanning twenty-five years, I have been a manager, mentor, facilitator, teacher and confidante, Now it’s time to share that experience through Integral Coaching”
+span      	v
+strong    	Interview
+p         	An interview is the beginning of everything. From both sides. It’s important that we understand each other, in full confidentiality from the start.
+span      	w
+strong    	Sessions
+p         	We decide together at the beginning of each consultation what we will cover, checking back on the previous session to see where we left off and set goals for every session.
+span      	
+strong    	Plan
+p         	We make a plan, at the start, during, and at the end of the agreed consulting sessions.
+p         	A plan is important as a referral point in every step forward.
+span      	l
+strong    	Re-check
+p         	When the consultation comes to its natural end point, we agree to check back, after a period of time to see if everything is working out.
+a         	Let's start
+p         	“I have worked with Nicolette for more than 25 years. She is mature, compassionate, dedicated, to the point and sincere — a celebrated coach.”
+p         	— Cas le Hane, Owner of Meeting Directors international MDi
+h1        	Hello, let me introduce my work
+p         	If your car breaks down, you call a mechanic; when you are ill, you see a doctor; but what do you do if your life is no longer on track in the way you had envisaged? That is when a coach can help.
+p         	My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals and dreams.
+p         	I work with clients to regain control of their confidence, relationships, careers, and even their lives. Coaching can help transform people’s wellbeing. Happier, more balanced, and fulfilled individuals thrive within the family, workplace, and as members of society.
+h2        	Call +27 83 256 1104
+em        	or drop me a line using the contact form
+a         	Get in touch
+p         	Nicolette J Moses Consulting (Pty) Ltd
+strong    	+27 83 256 1104 (ZA - WhatsApp)
+strong    	+44 79 4959 6409 (UK)
+p         	njmoses@njmoses.com
+p         	#njmoses
+p         	#thinkingpartner
+p         	#integralcoaching
+p         	#lifecoach
+p         	#onlinecoach
+div       	©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart

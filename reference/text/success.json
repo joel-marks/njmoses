@@ -1,0 +1,127 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/span[1]/#text",
+  "text": "Select Page"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Success"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Thanks for using the contact form. You’ve submitted your message and I’ll get back to you shortly."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[2]/#text",
+  "text": "Until then, why not have a look at some of my articles!"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Nicolette J Moses Consulting (Pty) Ltd"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+27 83 256 1104 (ZA - WhatsApp)"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+44 79 4959 6409 (UK)"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "njmoses@njmoses.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#njmoses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#thinkingpartner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#integralcoaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#lifecoach"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#onlinecoach"
+ },
+ {
+  "tag": "div",
+  "path": "div[1]/div[1]/footer[1]/div[2]/div[1]/div[1]/#text",
+  "text": "©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart"
+ }
+]

@@ -1,0 +1,217 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/span[1]/#text",
+  "text": "Select Page"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Articles"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/header[1]/div[1]/div[2]/div[1]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h1[1]/#text",
+  "text": "Profile"
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "NICOLETTE J. MOSES; ACC™ INTERGRAL COACH®"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "INTRODUCTION"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[2]/#text",
+  "text": "Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette. Her experience in dealing with major life challenges gives her a deep understanding of facing adversity."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[4]/#text",
+  "text": "PREVIOUS BACKGROUND"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[5]/#text",
+  "text": "Nicolette Moses studied Food Technology and worked in the corporate sector while training as a dancer. Throughout her career in the creative sector spanning twenty-five years, as manager, mentor, facilitator, teacher, and confidante, she has been coaching people through various stages of their careers. Nicolette has been a senior executive manager at Jazzart Dance Theatre, CAPAB, Artscape, Nederlands Dance Theater (NDT) based in Den Haag and the Baxter Theatre Centre at the University of Cape Town (June 2003 – Nov 2019)."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[7]/#text",
+  "text": "COACHING WORK"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[8]/#text",
+  "text": "Coaching is used as a means of developing the full potential of individuals both personally and professionally whilst creating a confidential and safe space where clients feel heard. Through this integral and holistic approach client and coach co-create the coaching journey to lead clients to a more fulfilling life."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[9]/#text",
+  "text": "She completed Coaching for Development (CFD, Oct 2019) and the Professional Coaching Course (PCC, Feb 2021) at the Centre for Coaching at UCT Graduate School of Business and New Ventures West (USA). She is ACC™ credentialed by the ICF."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[11]/#text",
+  "text": "AREAS OF EXPERTISE"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[1]/li[1]/#text",
+  "text": "Personal development"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[1]/li[2]/#text",
+  "text": "Leadership development"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[1]/li[3]/#text",
+  "text": "Grief and loss"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[1]/li[4]/#text",
+  "text": "Group facilitation"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[1]/li[5]/#text",
+  "text": "One-to-One coaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[13]/#text",
+  "text": "CLIENTS"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[1]/#text",
+  "text": "Creative Sector"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[2]/#text",
+  "text": "NGO Sector"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[3]/#text",
+  "text": "University sector"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[4]/#text",
+  "text": "Dept. of Cultural Affairs and Sport – Western Cape Government (DCAS)"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[5]/#text",
+  "text": "Business and Arts South Africa (BASA)"
+ },
+ {
+  "tag": "li",
+  "path": "div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/ul[2]/li[6]/#text",
+  "text": "The Trauma Centre"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Nicolette J Moses Consulting (Pty) Ltd"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+27 83 256 1104 (ZA - WhatsApp)"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "+44 79 4959 6409 (UK)"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "njmoses@njmoses.com"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#njmoses"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#thinkingpartner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#integralcoaching"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#lifecoach"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/footer[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "#onlinecoach"
+ },
+ {
+  "tag": "div",
+  "path": "div[1]/div[1]/footer[1]/div[2]/div[1]/div[1]/#text",
+  "text": "©2024 | Carbon neutral hosting | Cover image ©2024 Nina Swart"
+ }
+]

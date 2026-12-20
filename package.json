@@ -1,0 +1,37 @@
+{
+  "name": "njmoses",
+  "version": "1.0.0",
+  "description": "Astro rebuild of njmoses.com",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joel-marks/njmoses.git"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "discover": "node scripts/discover.mjs",
+    "capture": "node scripts/capture.mjs",
+    "extract-text": "node scripts/extract-text.mjs",
+    "verify-text": "node scripts/verify-text.mjs",
+    "list-media": "node scripts/list-media.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "node-html-parser": "^9.0.22",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "astro": "^7.5.2"
+  }
+}
