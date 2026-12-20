@@ -1,0 +1,220 @@
+{
+ "rows": [
+  {
+   "url": "https://njmoses.com/",
+   "slug": "home",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "home:header",
+    "profile:header",
+    "articles:header",
+    "testimonials:header",
+    "contact:header",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:header",
+    "useful-links:header",
+    "contact-Un-static%20Forms:header",
+    "author-njmoses:header",
+    "category-coaching:header"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": 200,
+   "title": "NJMoses Coaching | Coaching and Integral Leadership"
+  },
+  {
+   "url": "https://njmoses.com/articles/",
+   "slug": "articles",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "home:header",
+    "profile:header",
+    "articles:header",
+    "testimonials:header",
+    "contact:header",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:header",
+    "useful-links:header",
+    "contact-Un-static%20Forms:header",
+    "author-njmoses:header",
+    "category-coaching:header"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": 200,
+   "title": "Articles | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/author/njmoses/",
+   "slug": "author-njmoses",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body",
+    "useful-links:body",
+    "author-njmoses:body",
+    "category-coaching:body"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-users-1.xml",
+   "status": 200,
+   "title": "Nicolette Moses | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/category/coaching/",
+   "slug": "category-coaching",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body",
+    "useful-links:body",
+    "author-njmoses:body",
+    "category-coaching:body"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-taxonomies-category-1.xml",
+   "status": 200,
+   "title": "Coaching | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/contact/",
+   "slug": "contact",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "home:header",
+    "home:body",
+    "profile:header",
+    "articles:header",
+    "testimonials:header",
+    "contact:header",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:header",
+    "useful-links:header",
+    "contact-Un-static%20Forms:header",
+    "author-njmoses:header",
+    "category-coaching:header"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": 200,
+   "title": "Contact | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/contact/Un-static%20Forms",
+   "slug": "contact-Un-static%20Forms",
+   "inCrawl": true,
+   "inSitemap": false,
+   "crawlVia": [
+    "contact:body"
+   ],
+   "sitemap": null,
+   "status": 404,
+   "title": "404 Not Found | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/profile/",
+   "slug": "profile",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "home:header",
+    "profile:header",
+    "articles:header",
+    "testimonials:header",
+    "contact:header",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:header",
+    "useful-links:header",
+    "contact-Un-static%20Forms:header",
+    "author-njmoses:header",
+    "category-coaching:header"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": 200,
+   "title": "Profile | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/success/",
+   "slug": "success",
+   "inCrawl": false,
+   "inSitemap": true,
+   "crawlVia": [],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": null,
+   "title": null
+  },
+  {
+   "url": "https://njmoses.com/testimonials/",
+   "slug": "testimonials",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "home:header",
+    "profile:header",
+    "articles:header",
+    "testimonials:header",
+    "contact:header",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:header",
+    "useful-links:header",
+    "contact-Un-static%20Forms:header",
+    "author-njmoses:header",
+    "category-coaching:header"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-page-1.xml",
+   "status": 200,
+   "title": "Testimonials | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching/",
+   "slug": "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "articles:body",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body",
+    "useful-links:body",
+    "contact-Un-static%20Forms:body",
+    "author-njmoses:body",
+    "category-coaching:body"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-post-1.xml",
+   "status": 200,
+   "title": "Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching | NJMoses Coaching"
+  },
+  {
+   "url": "https://njmoses.com/useful-links/",
+   "slug": "useful-links",
+   "inCrawl": true,
+   "inSitemap": true,
+   "crawlVia": [
+    "articles:body",
+    "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body",
+    "useful-links:body",
+    "contact-Un-static%20Forms:body",
+    "author-njmoses:body",
+    "category-coaching:body"
+   ],
+   "sitemap": "https://njmoses.com/wp-sitemap-posts-post-1.xml",
+   "status": 200,
+   "title": "Useful links | NJMoses Coaching"
+  }
+ ],
+ "assets": {},
+ "external": {
+  "https://www.imdb.com/title/tt19495360/": [
+   "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body"
+  ],
+  "http://nxtwell.com/": [
+   "unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching:body"
+  ],
+  "https://sarafinamagazine.com/2018/09/26/a-conversation-with-nicolette-moses/": [
+   "useful-links:body"
+  ],
+  "https://ideas.ted.com/the-7-types-of-rest-that-every-person-needs/": [
+   "useful-links:body"
+  ],
+  "https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109": [
+   "useful-links:body"
+  ],
+  "https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social&utm_campaign=hbr&utm_source=linkedin&tpcc=orgsocial_edit": [
+   "useful-links:body"
+  ],
+  "https://www.fionafewell.com/": [
+   "useful-links:body"
+  ]
+ }
+}
