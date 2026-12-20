@@ -17,7 +17,10 @@ export const SITE_LOCALE = 'en-GB';
  */
 export const OPENSENDFORM_FORM_ID = 'osf_c8f09d4ba93f0e2d499a4c46930be4cf';
 
+export const OPENSENDFORM_URL = 'https://app.opensendform.com';
+
 export const CONTACT_PATH = '/contact/';
+export const SUCCESS_PATH = '/success/';
 
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },

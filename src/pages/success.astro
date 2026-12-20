@@ -1,0 +1,27 @@
+---
+/**
+ * The contact form's thank-you page (CLAUDE.md D18).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Prose from '../components/content/Prose.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Button from '../components/content/Button.astro';
+
+import { SUCCESS_PATH } from '../data/site';
+---
+
+<BaseLayout title="Success | NJMoses Coaching" path={SUCCESS_PATH}>
+  <Section>
+    <SectionHeading level={1} size="3xl" class="mb-[var(--space-title-gap)]">Success</SectionHeading>
+    <Prose>
+      <p>
+        Thanks for using the contact form. You’ve submitted your message and I’ll get back to you shortly.
+      </p>
+      <p>
+        Until then, why not have a look at some of my articles!
+      </p>
+    </Prose>
+    <Button href="/articles/" class="mt-[var(--space-module)]">Articles</Button>
+  </Section>
+</BaseLayout>

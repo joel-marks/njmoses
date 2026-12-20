@@ -2,17 +2,17 @@
 
 A plain-English list of where the new website will look or behave differently from the current njmoses.com. Every other word is copied exactly, including typos, which are listed in ISSUES.md.
 
-**Draft, 2026-12-20.** Joel has agreed every item below for the build. The home page is built; the other pages follow. The list goes to Nicolette when the site is complete.
+**Draft, 2026-12-20.** Joel has agreed every item below for the build. The home, Contact and Success pages are built; the other pages follow. The list goes to Nicolette when the site is complete.
 
 ## Wording
 
 ### 1. The contact form works
 
-**What changes:** Messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording, and visitors then see your existing "Success" page. All three fields must be filled in. The small envelope picture beside "Email" goes.
+**What changes:** The form now works: messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording. All three fields must be filled in. After a successful send, the visitor is taken to your existing "Success" page. The small envelope picture beside "Email" goes.
 
 **Why:** The form on the current site was never connected, so no message sent through it has reached you.
 
-**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The site has no privacy notice. One that mentions both would be a good idea.
+**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The site has no privacy notice, and we recommend adding one that mentions both. A visitor with JavaScript switched off can still send a message, but sees OpenSendForm's own confirmation page instead of yours.
 
 **Approved / Revert:** ______________________
 

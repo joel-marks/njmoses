@@ -72,6 +72,11 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D35. Headings in posts.** Every heading keeps Cinzel. The two bold lines that act as headings in the Unlocking Wellness post become real headings and keep their look.
 - **D36. Hidden archive headings.** The category and author pages get an `<h1>` for screen readers only: "Coaching" and "Nicolette Moses".
 
+### Contact form build
+
+- **D37. Redirect after sending.** ss_homepage has no redirect, so `<contact-form>` (in `ContactForm.astro`) listens for `osf:success`, resets the form and opens `/success/`. `osf.js` keeps its interface on, for the error messages; its success dialog and panel are hidden in `osf.css` while the element is defined. Without JavaScript the form posts to OpenSendForm, which shows its own confirmation page.
+- **D38. All three fields are required** *(scoped exception to rule 4)*. The live form requires none.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

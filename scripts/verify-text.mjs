@@ -84,6 +84,12 @@ const EXPECTED = {
     { text: 'w', count: 1, pages: ['home'] },
     { text: '\u{e102}', count: 1, pages: ['home'] },
     { text: 'l', count: 1, pages: ['home'] },
+    // The line crediting the old form service (D29): its three text nodes, and
+    // the line as a whole.
+    { text: '(Powered by', count: 1, pages: ['contact'] },
+    { text: 'Un-static Forms', count: 1, pages: ['contact'] },
+    { text: ')', count: 1, pages: ['contact'] },
+    { text: '(Powered by Un-static Forms)', count: 1, pages: ['contact'] },
   ],
 };
 
