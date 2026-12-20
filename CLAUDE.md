@@ -47,7 +47,18 @@ The numbering is this site's own; the matching reference decision is in square b
 
 ### Specific to this site
 
-None yet. Numbering starts at D15.
+Settled in planning, 2026-12-20. Anything that still needs Joel's answer is in docs/plan.md, "Questions for Joel", and is not decided here.
+
+- **D15. One `<h1>` per page.** On the home page "How Can I help you?" stays the `<h1>` and the other five become `<h2>`, styled as they look now. Structural only; no text changes.
+- **D16. All ten pages are rebuilt at their live URLs**, including `/success/`, `/category/coaching/` and `/author/njmoses/`. The two archives share one layout.
+- **D17. Shrinking header.** The header goes from 80px to 54px once scrolled, as on the live site. The sticky shell keeps a fixed height in the page, so nothing shifts (D7). `--nav-h` is the shrunk height.
+- **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped.
+- **D19. Icon-font glyphs are not text.** The letters `v`, `w`, `l` and similar in the live HTML draw icons. They are not reproduced as text, and neither is the hidden "Select Page" label.
+- **D20. No scroll-spy.** No nav item links to an on-page anchor.
+- **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
+- **D22. Excerpts are stored, not generated.** "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
+- **D23. Page language** is `en-GB`, as on the reference. The live site says `en-US`.
+- **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
@@ -58,7 +69,8 @@ None yet. Numbering starts at D15.
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used
 - MISSING-MEDIA.md: images that could not be retrieved
-- docs/plan.md: capture notes and open questions; token values (docs/design-tokens.md), component plan and URL map come in planning
-- docs/alt-text-review.md and docs/client-signoff.md: written during the build, for the client
+- docs/plan.md: capture notes, component plan, URL map, build order and questions for Joel
+- docs/design-tokens.md: token values and the live values they come from
+- docs/alt-text-review.md and docs/client-signoff.md: for the client; drafted in planning, completed during the build
 - reference/: captured HTML, CSS, screenshots and text of the live site
 - ISSUES.md: problems found in the source content
