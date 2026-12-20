@@ -1,0 +1,24 @@
+---
+/**
+ * The posts as three columns of cards (/articles/) or a plain list (archives).
+ * Cards keep their own height, as on the live site.
+ */
+import PostTeaser from './PostTeaser.astro';
+import { getPosts } from '../../lib/posts';
+
+interface Props {
+  variant?: 'outline' | 'plain';
+}
+
+const { variant = 'outline' } = Astro.props;
+const posts = await getPosts();
+---
+
+<div
+  class:list={[
+    'grid grid-cols-1 items-start gap-[var(--space-card-y-sm)] lg:gap-[var(--space-card-y)]',
+    variant === 'outline' && 'md:grid-cols-2 lg:grid-cols-3',
+  ]}
+>
+  {posts.map((post) => <PostTeaser post={post} variant={variant} />)}
+</div>
