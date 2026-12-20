@@ -52,8 +52,7 @@ None yet. Numbering starts at D15.
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.
-- Never merge without Joel's explicit approval in chat ("merge" or similar). Once approved: run `gh pr merge` with `--squash` and `--delete-branch`, check out main, pull, and confirm the deploy workflow run starts (`gh run list`), then report its result.
-- If a merge conflicts, stop and report; never force-push main.
+- Claude Code manages git end to end: branch, commit, push, PR, squash merge with --delete-branch, pull main, and watch the deploy. Joel's approval to merge is standing, provided the build and verify-text pass. Stop and report on a merge conflict or a failing check. Never force-push main. Never rewrite history that has been pushed.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found
