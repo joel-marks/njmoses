@@ -19,7 +19,9 @@ export const OPENSENDFORM_FORM_ID = 'osf_c8f09d4ba93f0e2d499a4c46930be4cf';
 
 export const OPENSENDFORM_URL = 'https://app.opensendform.com';
 
-export const CONTACT_PATH = '/contact/';
+/** The form's section on the home page. /contact/ redirects to it (D43). */
+export const CONTACT_ID = 'contact';
+export const CONTACT_PATH = `/#${CONTACT_ID}`;
 export const SUCCESS_PATH = '/success/';
 export const CATEGORY_PATH = '/category/coaching/';
 export const AUTHOR_PATH = '/author/njmoses/';

@@ -12,6 +12,8 @@ import SectionHeading from '../components/content/SectionHeading.astro';
 import TextImageSection from '../components/content/TextImageSection.astro';
 import FeatureItem from '../components/content/FeatureItem.astro';
 import Button from '../components/content/Button.astro';
+import ContactSection from '../components/form/ContactSection.astro';
+import NavScrollSpy from '../components/chrome/NavScrollSpy.astro';
 import TestimonialCard from '../components/cards/TestimonialCard.astro';
 
 import { images } from '../data/images';
@@ -109,9 +111,7 @@ const offers = [
     />
   </Section>
 
-  <Section background="dark" padding="band">
-    <SectionHeading size="2xl" color="on-accent" class="mb-3">Call +27 83 256 1104</SectionHeading>
-    <p class="mb-10 text-xl"><em>or drop me a line using the contact form</em></p>
-    <Button href={CONTACT_PATH}>Get in touch</Button>
-  </Section>
+  <ContactSection />
+
+  <NavScrollSpy />
 </BaseLayout>

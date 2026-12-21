@@ -9,11 +9,11 @@
 
 .osf-root {
   --osf-error: var(--color-error);
-  --osf-radius: var(--radius);
+  --osf-radius: var(--radius-sm);
   --osf-accent: var(--color-accent);
   --osf-on-accent: var(--color-on-accent);
-  --osf-surface: var(--color-surface);
-  --osf-border: var(--color-border-card);
+  --osf-surface: var(--color-surface-dark);
+  --osf-border: var(--color-border-field);
 }
 
 /*

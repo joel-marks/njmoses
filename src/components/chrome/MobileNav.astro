@@ -8,7 +8,8 @@
  * gap plus one bar, and open into an X by dropping that move and rotating.
  *
  * The panel drops down under the header with the same links as the desktop bar.
- * It stays open while the page scrolls, as on the live site.
+ * It stays open while the page scrolls, as on the live site, and closes when a
+ * link in it is followed: "Contact" can stay on the same page (D43).
  *
  * Escape-to-close and focus return are added here; the live site has neither,
  * but that is behaviour, not content.
@@ -140,6 +141,10 @@ const { items, currentPath, label } = Astro.props;
 
       button.addEventListener('click', () => {
         setOpen(button.getAttribute('aria-expanded') !== 'true');
+      });
+
+      panel.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) setOpen(false);
       });
 
       this.addEventListener('keydown', (event) => {

@@ -17,6 +17,9 @@ export default defineConfig({
   build: { format: 'directory' },
   compressHTML: true,
 
+  // Old addresses, as static pages that forward at once (CLAUDE.md D43).
+  redirects: { '/contact/': '/#contact' },
+
   // Fonts are downloaded and served from this origin at build time, with no
   // runtime request to Google (CLAUDE.md, locked stack). Weights are only those
   // the live site actually renders (docs/design-tokens.md §3, CLAUDE.md D25).

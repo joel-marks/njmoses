@@ -21,7 +21,8 @@
  * link or bold word; and by browser title.
  *
  * Only pages with a source file in src/pages are checked; the rest are listed as
- * skipped.
+ * skipped. A live page in MOVED is compared as part of the page its text now
+ * lives on, and its own address must redirect there.
  *
  * Differences are expected only where a decision in CLAUDE.md put them there,
  * and each is declared in EXPECTED below with the decision that justifies it,
@@ -60,8 +61,14 @@ function hasSource(route) {
   );
 }
 
-const PAGES = ALL.filter((p) => hasSource(p.route));
-const SKIPPED = ALL.filter((p) => !hasSource(p.route));
+/**
+ * Live pages whose text is now on another page, and the address they redirect
+ * to: the contact form is a section of the home page (D43).
+ */
+const MOVED = { contact: { to: 'home', target: '/#contact' } };
+
+const PAGES = ALL.filter((p) => hasSource(p.route) && !MOVED[p.slug]);
+const SKIPPED = ALL.filter((p) => !hasSource(p.route) && !MOVED[p.slug]);
 
 const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
 const ARCHIVES = ['category-coaching', 'author-njmoses'];
@@ -102,10 +109,14 @@ const EXPECTED = {
     { text: 'l', count: 1, pages: ['home'] },
     // The line crediting the old form service (D29): its three text nodes, and
     // the line as a whole.
-    { text: '(Powered by', count: 1, pages: ['contact'] },
-    { text: 'Un-static Forms', count: 1, pages: ['contact'] },
-    { text: ')', count: 1, pages: ['contact'] },
-    { text: '(Powered by Un-static Forms)', count: 1, pages: ['contact'] },
+    { text: '(Powered by', count: 1, pages: ['home'] },
+    { text: 'Un-static Forms', count: 1, pages: ['home'] },
+    { text: ')', count: 1, pages: ['home'] },
+    { text: '(Powered by Un-static Forms)', count: 1, pages: ['home'] },
+    // One contact section (D43): the Contact page's heading, and the button that
+    // led from the home page to the form.
+    { text: 'Contact', count: 1, pages: ['home'] },
+    { text: 'Get in touch', count: 1, pages: ['home'] },
     // Comments and the separator before them (D28), and the meta line as a whole.
     { text: '0 comments', count: 1, pages: POSTS },
     { text: '|', count: 1, pages: POSTS },
@@ -196,6 +207,13 @@ for (const { slug, dist } of PAGES) {
     continue;
   }
   const live = await parsePage(path.join(root, 'reference/html', `${slug}.html`));
+  for (const [from, { to }] of Object.entries(MOVED)) {
+    if (to !== slug) continue;
+    // Everything on the moved page that is not also on this one (the chrome).
+    const moved = await parsePage(path.join(root, 'reference/html', `${from}.html`));
+    live.nodes.push(...missing(moved.nodes, live.nodes));
+    live.blocks.push(...missing(moved.blocks, live.blocks));
+  }
   const built = await parsePage(path.join(distDir, dist));
   const problems = [];
 
@@ -228,8 +246,14 @@ for (const { slug, dist } of PAGES) {
   for (const p of problems) console.log(`    ${p}`);
 }
 
-// The reference also checked here that its author archive redirects. That is
-// specific to that site; add redirect checks if a decision here creates one.
+for (const [slug, { to, target }] of Object.entries(MOVED)) {
+  const { dist } = ALL.find((p) => p.slug === slug);
+  const file = path.join(distDir, dist);
+  const html = existsSync(file) ? await readFile(file, 'utf8') : '';
+  const ok = html.includes(`http-equiv="refresh" content="0;url=${target}"`);
+  if (!ok) failures += 1;
+  console.log(`${ok ? '✓' : '✗'} ${slug.padEnd(60)} text on ${to}, ${ok ? 'redirects' : 'DOES NOT REDIRECT'} to ${target}`);
+}
 
 for (const { slug } of SKIPPED) console.log(`- ${slug.slice(0, 60).padEnd(60)} skipped: not built yet`);
 
@@ -244,6 +268,6 @@ if (failures) {
 }
 
 console.log(
-  `\n${PAGES.length} of ${ALL.length} pages checked, all match the live site's text.` +
+  `\n${PAGES.length + Object.keys(MOVED).length} of ${ALL.length} pages checked, all match the live site's text.` +
     (SKIPPED.length ? ` ${SKIPPED.length} skipped.` : ''),
 );

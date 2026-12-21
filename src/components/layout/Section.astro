@@ -13,6 +13,8 @@ export type Background = 'white' | 'subtle' | 'accent' | 'dark';
 
 interface Props {
   id?: string;
+  /** ID of the section's heading. */
+  labelledby?: string;
   background?: Background;
   /** `band` is the taller padding of the quote and "Call" bands. */
   padding?: 'section' | 'band';
@@ -21,7 +23,7 @@ interface Props {
   class?: string;
 }
 
-const { id, background = 'white', padding = 'section', roomyTop = false, class: className } = Astro.props;
+const { id, labelledby, background = 'white', padding = 'section', roomyTop = false, class: className } = Astro.props;
 
 const backgrounds: Record<Background, string> = {
   white: 'bg-bg',
@@ -39,6 +41,7 @@ const paddings = {
 
 <section
   id={id}
+  aria-labelledby={labelledby}
   class:list={[
     'w-full',
     id && 'scroll-mt-[var(--anchor-offset)]',

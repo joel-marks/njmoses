@@ -8,6 +8,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 1. The contact form works
 
+*The form has since moved to the home page: see item 20.*
+
 **What changes:** The form now works: messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording. All three fields must be filled in. After a successful send, the visitor is taken to your existing "Success" page. The small envelope picture beside "Email" goes.
 
 **Why:** The form on the current site was never connected, so no message sent through it has reached you.
@@ -177,6 +179,14 @@ Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
 **What changes:** Interview, Sessions, Plan and Re-check each get a thin purple line icon: speech bubbles, a target, a map and a clock with an arrow. This replaces the grey lines of item 7.
 
 **Why:** The icons say at a glance what each step is about.
+
+**Approved / Revert:** ______________________
+
+### 20. The contact form is on the home page
+
+**What changes:** The form sits in the last section of the home page, beside "Call +27 83 256 1104", with the text it had on the Contact page. The page title "Contact" goes, and so does the "Get in touch" button in that section: the form is now right there. The form wears the colours of the section: white labels, dark fields, and the same purple button as everywhere else instead of a blue one. "Contact" in the menu scrolls to it, and is underlined while you are there. The old address, njmoses.com/contact/, still works: it leads to the form.
+
+**Why:** Visitors can write to you without leaving the page they are reading.
 
 **Approved / Revert:** ______________________
 

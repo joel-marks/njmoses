@@ -54,7 +54,7 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D17. Shrinking header.** The header goes from 80px to 54px once scrolled, as on the live site. The sticky shell keeps a fixed height in the page, so nothing shifts (D7). `--nav-h` is the shrunk height.
 - **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped. The form ID is `OPENSENDFORM_FORM_ID` in `src/data/site.ts`, from Joel's snippet in `docs/form-snippet.html`, and is set nowhere else in the code.
 - **D19. Icon-font glyphs are not text.** The letters `v`, `w`, `l` and similar in the live HTML draw icons. They are not reproduced as text, and neither is the hidden "Select Page" label.
-- **D20. No scroll-spy.** No nav item links to an on-page anchor.
+- **D20. No scroll-spy.** *Replaced by D43.* No nav item links to an on-page anchor.
 - **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
 - **D22. Excerpts are stored, not generated.** "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
 - **D23. Page language** is `en-GB`, as on the reference. The live site says `en-US`.
@@ -88,6 +88,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D41. Icon library.** Phosphor (MIT), light weight. Files are copied from `@phosphor-icons/core`, which is then uninstalled, and inlined by `src/components/content/Icon.astro`: no icon font, no client JavaScript. `src/assets/icons/README.md` lists every icon, with the licence.
 - **D42. Step icons** (replaces D27). Interview, Sessions, Plan and Re-check each get an icon above the title, in `--color-accent` at `--size-icon-lg`, with no box or background. Four columns from 768px, two from 480px, one below.
+
+- **D43. Contact form on the home page** (replaces D20). The form is in the "Call +27 83 256 1104" section, the last of `/` (`ContactSection`, `id="contact"`): Joel, 2026-12-21, no section of its own. The Contact page's text stays; its heading and the "Get in touch" button, which would link to itself, go. The form follows the site's own styling: straight on the dark band, white labels above dark fields, purple focus, and the purple button instead of the live blue one. `osf.js` loads only there. The nav item "Contact" goes to `/#contact`. `NavScrollSpy`, from ss_refindyourway and made generic, highlights it on the home page. Scrolling is smooth, instant under reduced motion. The mobile menu closes when a link in it is followed. `/contact/` is a static redirect to `/#contact` (Astro `redirects`). `verify-text` compares its live text as part of the home page (`MOVED`) and checks the redirect.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
