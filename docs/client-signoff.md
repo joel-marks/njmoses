@@ -156,6 +156,16 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
+## The Profile page
+
+### 18. Your portrait on the Profile page
+
+**What changes:** The photo of you from the home page also appears on the Profile page, under your name in the left column. Today that column is empty below the name.
+
+**Why:** The empty column looked unfinished next to the long text.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.

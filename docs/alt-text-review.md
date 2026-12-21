@@ -13,3 +13,5 @@ Written 2026-12-20 under CLAUDE.md D3. Alt text describes an image to people usi
 
 - The artwork of the logo reads "N J Moses Consulting". The proposed text keeps the live wording (CLAUDE.md D5).
 - The badge text repeats what the badges say, including "through 2020".
+
+The home page portrait is reused on `/profile/` under the heading in the left column (same file, same alt text above).

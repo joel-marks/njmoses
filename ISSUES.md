@@ -40,6 +40,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 ## Structure, metadata and behaviour
 
 - The home page has six `<h1>`s. The category and author archives have none.
+- The live `/profile/` has no photo in its left column, under the name heading. The rebuild adds the home page portrait there, at Joel's request (docs/client-signoff.md, item 18). Not a build defect.
 - The portrait and the badge image have empty `alt`. The badges carry information.
 - No favicon (the rebuild adds one, the "N" of the logo on purple, for the client to review), meta description or Open Graph tags.
 - The badge artwork includes a certification marked "through 2020".
