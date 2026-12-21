@@ -16,6 +16,7 @@ import ContactSection from '../components/form/ContactSection.astro';
 import NavScrollSpy from '../components/chrome/NavScrollSpy.astro';
 import TestimonialCard from '../components/cards/TestimonialCard.astro';
 
+import { businessSchema } from '../lib/schema';
 import { images } from '../data/images';
 import { CONTACT_PATH } from '../data/site';
 
@@ -39,15 +40,20 @@ const offers = [
 ];
 ---
 
-<BaseLayout title="NJMoses Coaching | Coaching and Integral Leadership" path="/">
+<BaseLayout
+  title="NJMoses Coaching | Coaching and Integral Leadership"
+  description="My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals."
+  path="/"
+  schema={businessSchema}
+>
   <HeroImage title="How Can I help you?" image={images.hero.src} />
 
-  <Section background="accent">
+  <Section background="accent" hiddenTitle="What I offer">
     <div class="flex flex-col gap-y-[calc(var(--space-row-y)+var(--space-title-gap))]">
       {
         offers.map((offer) => (
           <Row cols={[36.7, 57.8]}>
-            <SectionHeading color="on-accent">{offer.heading}</SectionHeading>
+            <SectionHeading level={3} color="on-accent">{offer.heading}</SectionHeading>
             <p>{offer.text}</p>
           </Row>
         ))
@@ -55,13 +61,13 @@ const offers = [
     </div>
   </Section>
 
-  <TextImageSection image={images.portrait.src} imageAlt={images.portrait.alt}>
+  <TextImageSection image={images.portrait.src} imageAlt={images.portrait.alt} hiddenTitle="About me">
     <p class="text-4xl">
       “Throughout my career in the creative sector spanning twenty-five years, I have been a manager, mentor, facilitator, teacher and confidante, Now it’s time to share that experience through Integral Coaching”
     </p>
   </TextImageSection>
 
-  <Section roomyTop>
+  <Section roomyTop hiddenTitle="How it works">
     <div class="grid grid-cols-1 steps gap-x-[var(--space-module)] gap-y-[var(--space-row-y)] sm:grid-cols-2 md:grid-cols-4 lg:gap-x-[var(--space-col-x)]">
       <FeatureItem title="Interview" icon="chats-circle">
         An interview is the beginning of everything. From both sides. It’s important that we understand each other, in full confidentiality from the start.
@@ -79,7 +85,7 @@ const offers = [
     <Button href={CONTACT_PATH} size="lg" align="center" class="mt-[calc(var(--space-row-y)+var(--space-title-gap))]">Let's start</Button>
   </Section>
 
-  <Section background="accent" padding="band">
+  <Section background="accent" padding="band" hiddenTitle="What a client says">
     <TestimonialCard
       variant="band"
       quote={['“I have worked with Nicolette for more than 25 years. She is mature, compassionate, dedicated, to the point and sincere — a celebrated coach.”']}
@@ -88,8 +94,8 @@ const offers = [
     />
   </Section>
 
-  <Section background="subtle">
-    <SectionHeading color="alt" class="mb-10">Hello, let me introduce my work</SectionHeading>
+  <Section background="subtle" labelledby="introduction">
+    <SectionHeading id="introduction" color="alt" class="mb-10">Hello, let me introduce my work</SectionHeading>
     <Prose>
       <p>
         If your car breaks down, you call a mechanic; when you are ill, you see a doctor; but what do you do if your life is no longer on track in the way you had envisaged? That is when a coach can help.
@@ -103,7 +109,7 @@ const offers = [
     </Prose>
   </Section>
 
-  <Section>
+  <Section hiddenTitle="My credentials and memberships">
     <Image
       src={images.badges.src}
       alt={images.badges.alt}

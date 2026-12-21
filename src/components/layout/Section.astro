@@ -15,6 +15,8 @@ interface Props {
   id?: string;
   /** ID of the section's heading. */
   labelledby?: string;
+  /** For a section with no visible title: an <h2> for screen readers (D48). */
+  hiddenTitle?: string;
   background?: Background;
   /** `band` is the taller padding of the quote and "Call" bands. */
   padding?: 'section' | 'band';
@@ -23,7 +25,9 @@ interface Props {
   class?: string;
 }
 
-const { id, labelledby, background = 'white', padding = 'section', roomyTop = false, class: className } = Astro.props;
+const { id, labelledby, hiddenTitle, background = 'white', padding = 'section', roomyTop = false, class: className } = Astro.props;
+
+const hiddenId = hiddenTitle?.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const backgrounds: Record<Background, string> = {
   white: 'bg-bg',
@@ -41,7 +45,7 @@ const paddings = {
 
 <section
   id={id}
-  aria-labelledby={labelledby}
+  aria-labelledby={labelledby ?? hiddenId}
   class:list={[
     'w-full',
     id && 'scroll-mt-[var(--anchor-offset)]',
@@ -52,6 +56,7 @@ const paddings = {
   ]}
 >
   <Container class="py-[calc(var(--space-row-y)/2)]">
+    {hiddenTitle && <h2 id={hiddenId} class="sr-only">{hiddenTitle}</h2>}
     <slot />
   </Container>
 </section>

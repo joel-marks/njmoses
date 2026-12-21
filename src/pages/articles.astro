@@ -4,4 +4,9 @@ import { ARTICLES_PATH } from '../data/site';
 import { getPosts } from '../lib/posts';
 ---
 
-<ArchiveLayout heading="Articles" path={ARTICLES_PATH} posts={await getPosts()} />
+<ArchiveLayout
+  heading="Articles"
+  description="Articles by Nicolette Moses: coaching and wellness in the entertainment industry, and useful links to resources from around the internet."
+  path={ARTICLES_PATH}
+  posts={await getPosts()}
+/>

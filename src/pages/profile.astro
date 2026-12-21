@@ -12,6 +12,8 @@ import SectionHeading from '../components/content/SectionHeading.astro';
 import Portrait from '../components/content/Portrait.astro';
 import Chips from '../components/content/Chips.astro';
 import IconTiles from '../components/content/IconTiles.astro';
+import { AUTHOR_BIO, PROFILE_PATH } from '../data/site';
+import { businessSchema } from '../lib/schema';
 
 const expertise = [
   'Personal development',
@@ -31,9 +33,9 @@ const clients = [
 ];
 ---
 
-<BaseLayout title="Profile | NJMoses Coaching" path="/profile/">
-  <Section>
-    <SectionHeading level={1} size="3xl" class="mb-[var(--space-row-y)]">Profile</SectionHeading>
+<BaseLayout title="Profile | NJMoses Coaching" description={AUTHOR_BIO} path={PROFILE_PATH} schema={businessSchema}>
+  <Section labelledby="page-title">
+    <SectionHeading id="page-title" level={1} size="3xl" class="mb-[var(--space-row-y)]">Profile</SectionHeading>
     <Row cols={[36.7, 57.8]}>
       <Portrait class="max-lg:mx-auto" />
       <Col>

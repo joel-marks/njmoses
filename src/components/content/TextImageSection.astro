@@ -12,12 +12,13 @@ interface Props {
   image: ImageMetadata;
   imageAlt: string;
   background?: Background;
+  hiddenTitle?: string;
 }
 
-const { image, imageAlt, background = 'dark' } = Astro.props;
+const { image, imageAlt, background = 'dark', hiddenTitle } = Astro.props;
 ---
 
-<Section background={background} padding="band">
+<Section background={background} padding="band" hiddenTitle={hiddenTitle}>
   <Row cols={[20.875, 73.625]}>
     <Col>
       <Image

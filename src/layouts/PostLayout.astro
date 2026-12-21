@@ -13,6 +13,7 @@ import AuthorBox from '../components/blog/AuthorBox.astro';
 import ContactCta from '../components/blog/ContactCta.astro';
 import PostMeta from '../components/blog/PostMeta.astro';
 import PostNav from '../components/blog/PostNav.astro';
+import { postSchema } from '../lib/schema';
 import { postHref, type Post } from '../lib/posts';
 
 interface Props {
@@ -22,11 +23,19 @@ interface Props {
 }
 
 const { post, prev, next } = Astro.props;
-const { title, video, heroImage, heroAlt } = post.data;
+const { title, description, pubDate, updatedDate, video, heroImage, heroAlt } = post.data;
 ---
 
-<BaseLayout title={`${title} | NJMoses Coaching`} path={postHref(post)}>
-  <Section>
+<BaseLayout
+  title={`${title} | NJMoses Coaching`}
+  description={description}
+  path={postHref(post)}
+  image={heroImage}
+  published={pubDate.toISOString()}
+  modified={updatedDate?.toISOString()}
+  schema={(image) => postSchema(post, image)}
+>
+  <Section labelledby="page-title">
     <article>
       <Image
         src={heroImage}
@@ -38,7 +47,7 @@ const { title, video, heroImage, heroAlt } = post.data;
         class="post-hero"
       />
       <div class="post-column">
-        <SectionHeading level={1} size="3xl" class="mb-[var(--space-title-gap)]">{title}</SectionHeading>
+        <SectionHeading id="page-title" level={1} size="3xl" class="mb-[var(--space-title-gap)]">{title}</SectionHeading>
         <PostMeta post={post} full class="mb-[var(--space-row-y)]" />
         <Prose post>
           <slot />

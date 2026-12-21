@@ -14,7 +14,7 @@ interface Props {
 const { title, image } = Astro.props;
 ---
 
-<section class="hero">
+<section class="hero" aria-labelledby="page-title">
   <Image
     src={image}
     alt=""
@@ -25,7 +25,7 @@ const { title, image } = Astro.props;
     class="hero-photo"
   />
   <Container class="relative">
-    <h1 class="text-center font-heading text-display font-medium text-on-accent [text-shadow:var(--shadow-hero-text)]">
+    <h1 id="page-title" class="text-center font-heading text-display font-medium text-on-accent [text-shadow:var(--shadow-hero-text)]">
       {title}
     </h1>
   </Container>

@@ -8,16 +8,17 @@ import type { Post } from '../lib/posts';
 
 interface Props {
   heading: string;
+  description: string;
   path: string;
   posts: Post[];
 }
 
-const { heading, path, posts } = Astro.props;
+const { heading, description, path, posts } = Astro.props;
 ---
 
-<BaseLayout title={`${heading} | NJMoses Coaching`} path={path}>
-  <Section>
-    <SectionHeading level={1} size="3xl" class="mb-10">{heading}</SectionHeading>
+<BaseLayout title={`${heading} | NJMoses Coaching`} description={description} path={path}>
+  <Section labelledby="page-title">
+    <SectionHeading id="page-title" level={1} size="3xl" class="mb-10">{heading}</SectionHeading>
     <PostGrid posts={posts} />
   </Section>
 </BaseLayout>

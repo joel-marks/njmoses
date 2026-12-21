@@ -238,6 +238,28 @@ It was the only mention on the site: there was none in any other page, image, im
 
 **Approved / Revert:** ______________________
 
+### 25. Descriptions for search engines and shared links
+
+**What changes:** Nothing you can see on the pages. Search engines get a description of each page, and a link shared on WhatsApp or LinkedIn shows the photo of the trees with that text. Search engines are also told your business name, phone numbers and email address (all from the foot of the site), and your ACC credential. People who use a screen reader hear a title for every part of the home page: "What I offer", "About me", "How it works", "What a client says" and "My credentials and memberships".
+
+**Why:** The site had none of this, so search engines had to guess.
+
+**Please check these texts:**
+
+| Page | Description |
+| --- | --- |
+| Home | My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals. |
+| Profile | Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette. |
+| Articles | Articles by Nicolette Moses: coaching and wellness in the entertainment industry, and useful links to resources from around the internet. |
+| Testimonials | What clients say about being coached by Nicolette Moses: a theatre maker, a dance maker, an associate professor and a consultant. |
+| Success | Thanks for using the contact form. You’ve submitted your message and I’ll get back to you shortly. |
+| Unlocking Wellness | The entertainment industry, known for its creativity and artistry, also comes with unique challenges. |
+| Useful links | Some useful links to resources from around the internet. |
+| Coaching (category) | Articles in the category “Coaching” on the website of Nicolette Moses, Integral Coach. |
+| Nicolette Moses (author) | Everything written by Nicolette Moses, an Integral Coach with twenty-five years in the creative sector and an ACC™ credential from the ICF. |
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.

@@ -108,6 +108,8 @@ const EXPECTED = {
     // services credit, whose name is a link and so its own text node (D39).
     { text: `©${YEAR} | Cover image ©2024 Nina Swart | web services`, count: 1 },
     { text: 'Joel Marks', count: 1 },
+    // Headings for screen readers over the sections without a visible title (D48).
+    ...['What I offer', 'About me', 'How it works', 'What a client says', 'My credentials and memberships'].map((text) => ({ text, count: 1, pages: ['home'] })),
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
     // Cards: reading time, the short excerpt, and a separator on /articles/,

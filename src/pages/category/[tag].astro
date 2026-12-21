@@ -20,4 +20,9 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<ArchiveLayout heading={tag} path={tagHref(tag)} posts={posts} />
+<ArchiveLayout
+  heading={tag}
+  description={`Articles in the category “${tag}” on the website of Nicolette Moses, Integral Coach.`}
+  path={tagHref(tag)}
+  posts={posts}
+/>

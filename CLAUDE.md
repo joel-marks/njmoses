@@ -49,7 +49,7 @@ The numbering is this site's own; the matching reference decision is in square b
 
 Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's questions, given the same day.
 
-- **D15. One `<h1>` per page.** On the home page "How Can I help you?" stays the `<h1>` and the other five become `<h2>`, styled as they look now. Structural only; no text changes.
+- **D15. One `<h1>` per page.** *Levels changed by D48.* On the home page "How Can I help you?" stays the `<h1>` and the other five become `<h2>`, styled as they look now. Structural only; no text changes.
 - **D16. All ten pages are rebuilt at their live URLs**, including `/success/`, `/category/coaching/` and `/author/njmoses/`. The two archives share one layout.
 - **D17. Shrinking header.** The header goes from 80px to 54px once scrolled, as on the live site. The sticky shell keeps a fixed height in the page, so nothing shifts (D7). `--nav-h` is the shrunk height.
 - **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped. The form ID is `OPENSENDFORM_FORM_ID` in `src/data/site.ts`, from Joel's snippet in `docs/form-snippet.html`, and is set nowhere else in the code.
@@ -58,7 +58,7 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
 - **D22. Excerpts are stored, not generated.** *Changed by D45: one `description` per post.* "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
 - **D23. Page language** is `en-GB`, as on the reference. The live site says `en-US`.
-- **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. It checks every page that has a source file in `src/pages` (or a post in the collection) and lists the others as skipped; every built page must pass. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
+- **D24. Verification.** `npm run build`, then `npm run verify-text` and `npm run verify-site` (D48), after every build. It checks every page that has a source file in `src/pages` (or a post in the collection) and lists the others as skipped; every built page must pass. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
 - **D25. Font weights.** Cinzel 500; Inter 400, 600 and 700. Inter 500 is not loaded: no visible text uses it.
 - **D26. Darker purple** *(scoped exception to rule 4, under D4)*. Bands and buttons that carry small white text use `--color-accent`, the purple the live site has for the current menu item, instead of `--color-brand`.
 - **D27. Step icons.** *Replaced by D42.* The four icon-font glyphs above the home page steps become a short grey CSS line, decorative. No icon library.
@@ -103,6 +103,13 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 - **D46. nxtwell removed.** Its one mention, in the credit line of the Unlocking Wellness post, is gone with its link and separator. No post was about it, so nothing was deleted or redirected. `reference/` and `docs/inventory.raw.json` keep it: they record the old site.
 
 - **D47. Testimonials** *(scoped exception to rule 1: punctuation)*. `/testimonials/` is a grid of outlined cards, two per row from 768px, equal in height, with a large CSS quote mark (`aria-hidden`) and a small lift on hover, off under reduced motion. Name and role are separate lines, so the live "— " and the first ", " go; the home page quote gets the same treatment. The reading order on phones is Ben, Gillian, Carla, Amanda, so that each card keeps its place on a computer.
+
+- **D48. Headings, search and sharing** (changes D15). Joel: a section without a visible title still has a heading.
+  - *Headings:* one `<h1>` per page. `Section` takes `hiddenTitle` for an `<h2>` that only screen readers get, or `labelledby` for a visible one, and wires `aria-labelledby`. On the home page the four offers and the four steps are `<h3>`s under hidden `<h2>`s. No level is skipped.
+  - *Head:* every page has its own `description` (at most 160 characters, listed in docs/client-signoff.md), a canonical address, and Open Graph and Twitter tags. The share picture is the home page photo at 1200 x 630 as JPEG (`src/lib/share-image.ts`); a post uses its own photo. The live `<title>`s stay.
+  - *Structured data* (`src/lib/schema.ts`): `ProfessionalService` and `Person` on `/` and `/profile/`, `BlogPosting` on posts. Only facts that are on the site, so no address.
+  - *`sitemap.xml` and `robots.txt`* are built by `src/pages/*.ts`.
+  - *`npm run verify-site`* checks all of this, plus links, redirects, images, raw hex colours, sideways scroll at 320px and layout shift.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

@@ -41,9 +41,13 @@ const testimonials: Testimonial[] = [
 ];
 ---
 
-<BaseLayout title="Testimonials | NJMoses Coaching" path="/testimonials/">
-  <Section>
-    <SectionHeading level={1} size="3xl" align="center" class="mb-[var(--space-row-y)]">Testimonials</SectionHeading>
+<BaseLayout
+  title="Testimonials | NJMoses Coaching"
+  description="What clients say about being coached by Nicolette Moses: a theatre maker, a dance maker, an associate professor and a consultant."
+  path="/testimonials/"
+>
+  <Section labelledby="page-title">
+    <SectionHeading id="page-title" level={1} size="3xl" align="center" class="mb-[var(--space-row-y)]">Testimonials</SectionHeading>
     <div class="grid grid-cols-1 gap-[var(--space-module)] md:grid-cols-2">
       {testimonials.map((testimonial) => <TestimonialCard {...testimonial} />)}
     </div>
