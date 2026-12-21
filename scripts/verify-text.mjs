@@ -110,6 +110,11 @@ const EXPECTED = {
     { text: 'Joel Marks', count: 1 },
     // Headings for screen readers over the sections without a visible title (D48).
     ...['What I offer', 'About me', 'How it works', 'What a client says', 'My credentials and memberships'].map((text) => ({ text, count: 1, pages: ['home'] })),
+    // The contact section (D43).
+    { text: 'Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can.', count: 1, pages: ['home'] },
+    { text: 'Prefer to talk? Call me on', count: 1, pages: ['home'] },
+    { text: '+27 83 256 1104', count: 1, pages: ['home'] },
+    { text: '.', count: 1, pages: ['home'] },
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
     // Cards: reading time, the short excerpt, and a separator on /articles/,
@@ -153,10 +158,13 @@ const EXPECTED = {
     { text: 'Un-static Forms', count: 1, pages: ['home'] },
     { text: ')', count: 1, pages: ['home'] },
     { text: '(Powered by Un-static Forms)', count: 1, pages: ['home'] },
-    // One contact section (D43): the Contact page's heading, and the button that
-    // led from the home page to the form.
+    // One contact section (D43): the Contact page's heading. "Get in touch", the
+    // live button to the form, is now the section's heading.
     { text: 'Contact', count: 1, pages: ['home'] },
-    { text: 'Get in touch', count: 1, pages: ['home'] },
+    // The contact section's new copy, which puts the form before the phone (D43).
+    { text: 'Call +27 83 256 1104', count: 1, pages: ['home'] },
+    { text: 'or drop me a line using the contact form', count: 2, pages: ['home'] },
+    { text: 'Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can.', count: 2, pages: ['home'] },
     // Comments and the separator before them (D28), and the meta line as a whole.
     { text: '0 comments', count: 1, pages: POSTS },
     { text: '|', count: 1, pages: POSTS },

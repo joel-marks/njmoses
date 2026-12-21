@@ -38,12 +38,13 @@ interface Props {
   submitLabel: string;
   /** Page to open once a message has been sent. */
   successPath: string;
+  class?: string;
 }
 
-const { formKey, serviceUrl, fields, submitLabel, successPath } = Astro.props;
+const { formKey, serviceUrl, fields, submitLabel, successPath, class: className } = Astro.props;
 ---
 
-<contact-form class="block max-w-[var(--width-form)]" data-success={successPath}>
+<contact-form class:list={['block max-w-[var(--width-form)]', className]} data-success={successPath}>
   <form
     action={`${serviceUrl}/v1/form/${formKey}/submit`}
     method="post"

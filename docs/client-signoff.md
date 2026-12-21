@@ -188,7 +188,15 @@ Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
 
 ### 20. The contact form is on the home page
 
-**What changes:** The form sits in the last section of the home page, beside "Call +27 83 256 1104", with the text it had on the Contact page. The page title "Contact" goes, and so does the "Get in touch" button in that section: the form is now right there. The form wears the colours of the section: white labels, dark fields, and the same purple button as everywhere else instead of a blue one. "Contact" in the menu scrolls to it, and is underlined while you are there. The old address, njmoses.com/contact/, still works: it leads to the form.
+**What changes:** The form is in the last section of the home page, in that section's colours. "Contact" in the menu scrolls to it and is underlined while you are there. The old address, njmoses.com/contact/, still works: it leads to the form.
+
+The words are new, and put the form before the phone:
+
+| Before | Now |
+| --- | --- |
+| "Call +27 83 256 1104", "or drop me a line using the contact form", and on the Contact page "Contact" and "Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can." | **Get in touch.** "Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can." Then, after the form: "Prefer to talk? Call me on +27 83 256 1104." |
+
+On a phone, a tap on the number starts the call.
 
 **Why:** Visitors can write to you without leaving the page they are reading.
 
