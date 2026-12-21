@@ -1,0 +1,23 @@
+---
+/** One page per tag in the posts; today that is /category/coaching/. */
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { getPosts, tagHref, tagSlug, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<ArchiveLayout heading={tag} path={tagHref(tag)} posts={posts} />

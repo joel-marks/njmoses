@@ -1,0 +1,14 @@
+---
+/** Who wrote the post (CLAUDE.md D45). The sentence is from /profile/, word for word. */
+import Portrait from '../content/Portrait.astro';
+import { AUTHOR_BIO, AUTHOR_NAME, PROFILE_PATH } from '../../data/site';
+---
+
+<aside aria-labelledby="author-name" class="flex flex-col items-start gap-[var(--space-card)] rounded-card bg-surface-tint p-[var(--space-card)] sm:flex-row sm:items-center">
+  <div class="w-[var(--size-portrait-sm)] flex-none"><Portrait size="sm" alt="" /></div>
+  <div class="min-w-0">
+    <h2 id="author-name" class="m-0 mb-2 text-xl">{AUTHOR_NAME}</h2>
+    <p class="m-0 mb-3 text-field">{AUTHOR_BIO}</p>
+    <a href={PROFILE_PATH} class="text-field font-semibold text-accent-text underline">Read Nicolette’s profile</a>
+  </div>
+</aside>

@@ -1,12 +1,10 @@
 ---
 title: Useful links
+description: Some useful links to resources from around the internet.
 pubDate: 2024-11-19
-category: Coaching
-author: Nicolette Moses
-excerpt: Some useful links to resources from around the internet.
-excerptArchive: 'Here are some links to external sites that you might find helpful. A Conversation with Nicolette Moses The 7 types of rest that every person needs...'
-order: 2
-wideRule: true
+heroImage: ../../assets/images/4785d0b3-c6e3-455c-9e54-08d43100300f.jpg
+heroAlt: Sun rays shining through a row of tall trees onto misty grass.
+tags: [Coaching]
 video:
   src: https://www.youtube-nocookie.com/embed/0g7ARarFNnw
   title: 'Elizabeth Gilbert on Distinguishing Between Hobbies, Jobs, Careers, & Vocation | Acumen Academy'

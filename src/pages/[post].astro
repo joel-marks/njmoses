@@ -6,17 +6,23 @@ import { getPosts, type Post } from '../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { post: post.id }, props: { post } }));
+  // Newest first, so the previous (older) post comes after this one.
+  return posts.map((post, i) => ({
+    params: { post: post.id },
+    props: { post, prev: posts[i + 1], next: posts[i - 1] },
+  }));
 }
 
 interface Props {
   post: Post;
+  prev?: Post;
+  next?: Post;
 }
 
-const { post } = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<PostLayout post={post}>
+<PostLayout post={post} prev={prev} next={next}>
   <Content />
 </PostLayout>

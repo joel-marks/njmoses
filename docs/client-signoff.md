@@ -72,6 +72,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 8. Narrower text in articles
 
+*Kept in the new article design; the list at the side is gone (item 22).*
+
 **What changes:** The lines of text in your articles are shorter, with more space between them. Titles and the list beside the article stay where they are.
 
 **Why:** Long, tightly spaced lines are tiring to read.
@@ -136,6 +138,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 15. A clearer font for the article titles at the side
 
+*No longer applies: the list is gone (item 22).*
+
 **What changes:** The short list of article titles beside your articles uses the same font as the rest of the site.
 
 **Why:** It is in a very thin font from your computer's system today, which is hard to read and differs from one device to another.
@@ -197,6 +201,18 @@ Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
 **Why:** Bullet lists hid two of the most useful parts of the page. Visitors can now take them in at a glance.
 
 **Worth knowing:** The clients keep your order: the three sectors first, then the three organisations.
+
+**Approved / Revert:** ______________________
+
+### 22. A new design for your articles
+
+**What changes:** The Articles page shows a card for each article with a photo, the title, the date, the reading time and a short extract. Each article opens with a large photo. After the text come a short box about you with your portrait, links to the neighbouring articles, and a "Get in touch" button. The list at the side is gone. The Coaching and Nicolette Moses article lists have the same look.
+
+**Why:** The old pages were plain lists. The new ones invite people to read, and then lead them to you.
+
+**New words:** "3 min read" and "1 min read", "Previous article", "Next article", "Read Nicolette’s profile", and, for screen readers only, "Work with Nicolette". The sentence about you is from your Profile page, and the one above the button is from your home page. The extracts are shorter: the first sentence of Unlocking Wellness, and "Some useful links to resources from around the internet."
+
+**We need from you:** a photo for each article. Neither had one, so both show the trees from your home page for now. The credit line under Unlocking Wellness ("Image credit, Unspash.") refers to a different picture, one we do not have. The trees are Nina Swart's photo.
 
 **Approved / Revert:** ______________________
 

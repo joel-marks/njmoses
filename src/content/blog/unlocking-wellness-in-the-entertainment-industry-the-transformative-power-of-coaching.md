@@ -1,11 +1,10 @@
 ---
 title: 'Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching'
+description: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.'
 pubDate: 2024-11-19
-category: Coaching
-author: Nicolette Moses
-excerpt: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job...'
-excerptArchive: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job...'
-order: 1
+heroImage: ../../assets/images/4785d0b3-c6e3-455c-9e54-08d43100300f.jpg
+heroAlt: Sun rays shining through a row of tall trees onto misty grass.
+tags: [Coaching]
 ---
 
 The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job stressors. For those within this sector, the lack of mental health resources and structured support can lead to a range of wellness issues —from mental and emotional strain to substance abuse and deteriorating relationships. Drawing from 30 years of firsthand experience, I see an urgent need for spaces where these individuals can debrief and find non-judgmental support before, during, and after any creative process.

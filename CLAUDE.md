@@ -56,7 +56,7 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D19. Icon-font glyphs are not text.** The letters `v`, `w`, `l` and similar in the live HTML draw icons. They are not reproduced as text, and neither is the hidden "Select Page" label.
 - **D20. No scroll-spy.** *Replaced by D43.* No nav item links to an on-page anchor.
 - **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
-- **D22. Excerpts are stored, not generated.** "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
+- **D22. Excerpts are stored, not generated.** *Changed by D45: one `description` per post.* "Useful links" has one excerpt on `/articles/` and another in the archives, both verbatim.
 - **D23. Page language** is `en-GB`, as on the reference. The live site says `en-US`.
 - **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. It checks every page that has a source file in `src/pages` (or a post in the collection) and lists the others as skipped; every built page must pass. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
 - **D25. Font weights.** Cinzel 500; Inter 400, 600 and 700. Inter 500 is not loaded: no visible text uses it.
@@ -64,13 +64,13 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D27. Step icons.** *Replaced by D42.* The four icon-font glyphs above the home page steps become a short grey CSS line, decorative. No icon library.
 - **D28. Search and comments removed** *(scoped exception to rule 1)*. The search box, "0 comments" and the separator before it are not rebuilt.
 - **D29. "(Powered by Un-static Forms)" removed** *(scoped exception to rule 1)*. The new form does not use that service, and the link is broken.
-- **D30. Reading measure** *(scoped exception to rule 4)*. Post body text is limited to `--measure-reading` (60ch) with line height 1.6. Titles and sidebar stay where they are.
+- **D30. Reading measure** *(the sidebar is gone: D45)* *(scoped exception to rule 4)*. Post body text is limited to `--measure-reading` (60ch) with line height 1.6. Titles and sidebar stay where they are.
 - **D31. Embeds.** Sarafina Magazine and TED become static link cards. The YouTube video stays an iframe, from `www.youtube-nocookie.com`, with `loading="lazy"` and a `title`, because that is closer to the live page.
 - **D32. Favicon.** The "N" from the logo artwork, in white on `--color-accent`, made by `npm run make-favicon`. The manifest is built by `src/pages/site.webmanifest.ts`, so its colours come from `tokens.css`.
 - **D33. Sticky header on phones** *(scoped exception to rule 4)*. D7 and D17 apply at every width, although the live header scrolls away below 981px.
 - **D34. Hero overlay unchanged.** The live gradient and text shadow stay as they are.
-- **D35. Headings in posts.** Every heading keeps Cinzel. The two bold lines that act as headings in the Unlocking Wellness post become real headings and keep their look.
-- **D36. Hidden archive headings.** The category and author pages get an `<h1>` for screen readers only: "Coaching" and "Nicolette Moses".
+- **D35. Headings in posts.** *Look changed by D45.* Every heading keeps Cinzel. The two bold lines that act as headings in the Unlocking Wellness post become real headings and keep their look.
+- **D36. Hidden archive headings.** *Replaced by D45: they are visible.* The category and author pages get an `<h1>` for screen readers only: "Coaching" and "Nicolette Moses".
 
 ### Contact form build
 
@@ -92,6 +92,13 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 - **D43. Contact form on the home page** (replaces D20). The form is in the "Call +27 83 256 1104" section, the last of `/` (`ContactSection`, `id="contact"`): Joel, 2026-12-21, no section of its own. The Contact page's text stays; its heading and the "Get in touch" button, which would link to itself, go. The form follows the site's own styling: straight on the dark band, white labels above dark fields, purple focus, and the purple button instead of the live blue one. `osf.js` loads only there. The nav item "Contact" goes to `/#contact`. `NavScrollSpy`, from ss_refindyourway and made generic, highlights it on the home page. Scrolling is smooth, instant under reduced motion. The mobile menu closes when a link in it is followed. `/contact/` is a static redirect to `/#contact` (Astro `redirects`). `verify-text` compares its live text as part of the home page (`MOVED`) and checks the redirect.
 
 - **D44. Profile page.** The portrait (`Portrait.astro`) is a CSS circle of at most 320px with a 3px `--color-ring` and no shadow. The name line, verbatim, opens the right column. The five capitals labels become real `<h3>`s in bold. "Areas of expertise" are pills on `--color-surface-tint` (`Chips`). "Clients" are outlined tiles, each with a matched icon in a tinted circle (`IconTiles`): two columns from 768px, one below. The home page portrait keeps its shape.
+
+- **D45. Articles and posts** (changes D16, D22, D30, D35, D36).
+  - *Collection:* Markdown with typed frontmatter: `title`, `description` (at most 160 characters; the card excerpt and the meta description), `pubDate`, `updatedDate`, `heroImage`, `heroAlt`, `tags`, plus `video` for "Useful links". Newest first, then by title.
+  - *Lists:* `/articles/`, `/category/<tag>/` (one page per tag) and `/author/njmoses/` share `ArchiveLayout`, a grid of `PostCard`s. The title's link covers the card. All three have a visible `<h1>`.
+  - *Posts:* photo, title, author, date, reading time (200 words a minute) and tag, body at 60ch, author box, previous and next post, then a "Get in touch" band to `/#contact`. No sidebar.
+  - *Post photos are placeholders.* Neither live post had an image, so both use the home page photo until Nicolette supplies her own.
+  - Dates keep the live format ("Nov 19, 2024").
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

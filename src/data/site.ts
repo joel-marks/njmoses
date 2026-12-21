@@ -23,13 +23,19 @@ export const OPENSENDFORM_URL = 'https://app.opensendform.com';
 export const CONTACT_ID = 'contact';
 export const CONTACT_PATH = `/#${CONTACT_ID}`;
 export const SUCCESS_PATH = '/success/';
-export const CATEGORY_PATH = '/category/coaching/';
+export const PROFILE_PATH = '/profile/';
+export const ARTICLES_PATH = '/articles/';
 export const AUTHOR_PATH = '/author/njmoses/';
+
+/** The author of every post, and a sentence from /profile/ for the author box (D45). */
+export const AUTHOR_NAME = 'Nicolette Moses';
+export const AUTHOR_BIO =
+  'Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette.';
 
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Profile', href: '/profile/' },
-  { label: 'Articles', href: '/articles/' },
+  { label: 'Profile', href: PROFILE_PATH },
+  { label: 'Articles', href: ARTICLES_PATH },
   { label: 'Testimonials', href: '/testimonials/' },
   { label: 'Contact', href: CONTACT_PATH },
 ];

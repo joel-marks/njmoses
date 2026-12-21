@@ -57,6 +57,8 @@ function hasSource(route) {
   return (
     src('pages', `${route}.astro`) ||
     src('pages', route, 'index.astro') ||
+    // Built from the posts' tags.
+    (route.startsWith('category/') && src('pages/category/[tag].astro')) ||
     (src('pages/[post].astro') && src('content/blog', `${route}.md`))
   );
 }
@@ -72,8 +74,16 @@ const SKIPPED = ALL.filter((p) => !hasSource(p.route) && !MOVED[p.slug]);
 
 const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
 const ARCHIVES = ['category-coaching', 'author-njmoses'];
+const LISTS = ['articles', ...ARCHIVES];
 
 const YEAR = new Date().getFullYear();
+
+/** The live excerpts, and the live meta line, that the blog cards replace (D45). */
+const LONG_EXCERPT =
+  'The entertainment industry, known for its creativity and artistry, also comes with unique challenges. From emotionally demanding roles to the intense pressures of performance, professionals in this field often face significant stress that goes beyond the typical job...';
+const LINKS_EXCERPT =
+  'Here are some links to external sites that you might find helpful. A Conversation with Nicolette Moses The 7 types of rest that every person needs...';
+const META_LINE = 'by Nicolette Moses | Nov 19, 2024 | Coaching';
 
 /**
  * Strings present on exactly one side, each with the decision that put it
@@ -90,9 +100,24 @@ const EXPECTED = {
     { text: 'Joel Marks', count: 1 },
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
-    // The archives' heading for screen readers (D36).
-    { text: 'Coaching', count: 1, pages: ['category-coaching'] },
-    { text: 'Nicolette Moses', count: 1, pages: ['author-njmoses'] },
+    // Cards: reading time, the short excerpt, and a separator on /articles/,
+    // where the live cards have only the date (D45). The archives' headings
+    // take the place of the same words in the live meta lines.
+    { text: '3 min read', count: 1, pages: [...LISTS, POSTS[0]] },
+    { text: '1 min read', count: 1, pages: [...LISTS, POSTS[1]] },
+    { text: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.', count: 1, pages: LISTS },
+    { text: 'Some useful links to resources from around the internet.', count: 1, pages: ARCHIVES },
+    { text: '|', count: 2, pages: ['articles'] },
+    // Under each post: author box, neighbouring post, contact band (D45). The
+    // two long sentences are from /profile/ and the home page.
+    { text: 'Nicolette Moses', count: 1, pages: POSTS },
+    { text: 'Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette.', count: 1, pages: POSTS },
+    { text: 'Read Nicolette’s profile', count: 1, pages: POSTS },
+    { text: 'Previous article', count: 1, pages: [POSTS[0]] },
+    { text: 'Next article', count: 1, pages: [POSTS[1]] },
+    { text: 'Work with Nicolette', count: 1, pages: POSTS },
+    { text: 'My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals and dreams.', count: 1, pages: POSTS },
+    { text: 'Get in touch', count: 1, pages: POSTS },
     // The link card's site name, which the live page shows inside an iframe (D31).
     { text: 'Sarafina Magazine', count: 1, pages: ['useful-links'] },
   ],
@@ -121,6 +146,20 @@ const EXPECTED = {
     { text: '0 comments', count: 1, pages: POSTS },
     { text: '|', count: 1, pages: POSTS },
     { text: 'by Nicolette Moses | Nov 19, 2024 | Coaching | 0 comments', count: 1, pages: POSTS },
+    // The sidebar's link to the page itself; the link to the other post is now
+    // the previous or next link (D45). The archives' sidebar had both.
+    { text: 'Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching', count: 1, pages: [POSTS[0], ...ARCHIVES] },
+    { text: 'Useful links', count: 1, pages: [POSTS[1], ...ARCHIVES] },
+    // The long excerpts, and the author and category on every card (D45).
+    { text: LONG_EXCERPT, count: 1, pages: LISTS },
+    { text: LINKS_EXCERPT, count: 1, pages: ARCHIVES },
+    { text: META_LINE, count: 2, pages: ARCHIVES },
+    { text: 'by', count: 2, pages: ARCHIVES },
+    { text: '|', count: 2, pages: ARCHIVES },
+    { text: 'Nicolette Moses', count: 2, pages: ['category-coaching'] },
+    { text: 'Coaching', count: 1, pages: ['category-coaching'] },
+    { text: 'Nicolette Moses', count: 1, pages: ['author-njmoses'] },
+    { text: 'Coaching', count: 2, pages: ['author-njmoses'] },
     // The search box's label and button (D28).
     { text: 'Search', count: 2, pages: [...POSTS, ...ARCHIVES] },
   ],
