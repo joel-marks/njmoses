@@ -115,6 +115,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D50. Proofreading.** docs/proofread.md lists suggestions in British English. None is applied until Joel or Nicolette ticks it.
 
+- **D51. New portrait** *(scoped exception to rule 5)*. Joel, 2026-12-21: `nicolette-moses-portrait.jpeg` replaces the old photo everywhere: `/profile/`, the author box, the home page quote and the `Person` data. New alt text, for sign-off. The old file is deleted.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

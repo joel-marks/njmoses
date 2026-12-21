@@ -278,6 +278,14 @@ It was the only mention on the site: there was none in any other page, image, im
 
 **Approved / Revert:** ______________________
 
+### 27. Profile photo replaced with a new image supplied by Joel
+
+**What changes:** The new photo of you appears on the Profile page, in the box under each article, and beside the quote on the home page. Its description for screen readers is new too: see alt-text-review.md.
+
+**Why:** Joel supplied it.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Spelling and grammar:** 47 suggestions in proofread.md. Please tick the ones you want.

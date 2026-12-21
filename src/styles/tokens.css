@@ -156,8 +156,8 @@
   --size-hero-sm: 617px;
   --size-hero-md: 547px;
   --size-hero: 476px;
-  /* The round portrait: size on the profile page and in the author box, its
-   * ring, and the point of the photo that stays centred (D44). */
+  /* The round portrait: size on the profile page and in the author box, and
+   * its ring (D44). */
   --size-portrait-lg: 320px;
   --size-portrait-sm: 120px;
   --size-ring: 3px;
@@ -165,7 +165,6 @@
   /* The testimonials' quote mark, and how far a card lifts (D47). */
   --size-quote-mark: 136px;
   --size-lift: 4px;
-  --portrait-focus: 80% 50%;
   /* Icons (D41): in a tile, and above a step title (D42). */
   --size-icon: 28px;
   --size-icon-lg: 52px;
