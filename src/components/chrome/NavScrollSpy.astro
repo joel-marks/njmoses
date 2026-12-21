@@ -1,0 +1,78 @@
+---
+/**
+ * Scroll-spy for the home page's nav (CLAUDE.md D43), from ss_refindyourway.
+ * Moves the active state between Home and every nav item that points at a
+ * section of this page (`/#id`), as the section's top crosses the line where an
+ * anchor link lands: `--nav-h` plus 10% of the window, which is
+ * `--anchor-offset` in tokens.css.
+ *
+ * It finds the items itself, in the desktop bar and the mobile panel alike.
+ * Home gets `aria-current="page"`, a section "location"; PrimaryNav's CSS reads
+ * nothing else.
+ */
+---
+
+<nav-spy></nav-spy>
+
+<script>
+  class NavSpy extends HTMLElement {
+    connectedCallback() {
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link')];
+      const home = links.filter((a) => a.getAttribute('href') === '/');
+
+      const byId = new Map<string, HTMLAnchorElement[]>();
+      for (const link of links) {
+        const id = link.getAttribute('href')?.match(/^\/#(.+)$/)?.[1];
+        if (id) byId.set(id, [...(byId.get(id) ?? []), link]);
+      }
+      const sections = [...byId]
+        .map(([id, els]) => ({ el: document.getElementById(id), els }))
+        .filter((s): s is { el: HTMLElement; els: HTMLAnchorElement[] } => s.el !== null)
+        .sort((a, b) => a.el.offsetTop - b.el.offsetTop);
+      if (sections.length === 0) return;
+
+      /** Anchor scrolling can land a fraction of a pixel past the line. */
+      const EPSILON = 2;
+
+      const update = () => {
+        const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+        const line = navH + window.innerHeight * 0.1 + EPSILON;
+        const reached = sections.filter(({ el }) => el.getBoundingClientRect().top <= line);
+
+        // On a tall screen the last section may never reach the line, so the end
+        // of the page counts as reaching it.
+        const atEnd =
+          window.scrollY > 0 &&
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - EPSILON;
+        const active = (atEnd ? sections : reached).at(-1);
+
+        for (const link of links) {
+          if (active?.els.includes(link)) link.setAttribute('aria-current', 'location');
+          else if (!active && home.includes(link)) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+      };
+
+      // A scroll listener rather than an IntersectionObserver: an anchor jump can
+      // carry a section past the line without its ever intersecting it.
+      let queued = false;
+      const schedule = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          update();
+        });
+      };
+
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      window.addEventListener('hashchange', schedule);
+      update();
+    }
+  }
+
+  if (!customElements.get('nav-spy')) {
+    customElements.define('nav-spy', NavSpy);
+  }
+</script>

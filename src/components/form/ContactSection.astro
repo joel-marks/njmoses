@@ -1,0 +1,92 @@
+---
+/**
+ * The home page's last section: the contact form, then the phone number
+ * (CLAUDE.md D43). The live form never worked (ISSUES.md); this one sends
+ * through OpenSendForm (D18). Labels, placeholders and button are those of the
+ * live Contact page; "(Powered by Un-static Forms)" is gone (D29). The form is
+ * styled for the dark band it sits on.
+ */
+import Section from '../layout/Section.astro';
+import SectionHeading from '../content/SectionHeading.astro';
+import ContactForm, { type Field } from './ContactForm.astro';
+
+import { CONTACT_ID, OPENSENDFORM_FORM_ID, OPENSENDFORM_URL, SUCCESS_PATH } from '../../data/site';
+
+const fields: Field[] = [
+  {
+    type: 'text',
+    name: 'name',
+    id: 'contact-name',
+    label: 'Name',
+    placeholder: 'Please enter your name',
+    required: true,
+    autocomplete: 'name',
+  },
+  {
+    type: 'email',
+    name: 'email',
+    id: 'contact-email',
+    label: 'Email',
+    placeholder: 'Email',
+    required: true,
+    autocomplete: 'email',
+  },
+  {
+    type: 'textarea',
+    name: 'message',
+    id: 'contact-message',
+    label: 'Message',
+    required: true,
+  },
+];
+---
+
+<Section id={CONTACT_ID} background="dark" padding="band" labelledby="contact-title">
+  <div class="contact">
+    <div class="intro">
+      <SectionHeading id="contact-title" color="on-accent" class="mb-[var(--space-title-gap)]">Get in touch</SectionHeading>
+      <p class="m-0 leading-[var(--leading-reading)]">
+        Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can.
+      </p>
+    </div>
+    <ContactForm
+      class="form"
+      formKey={OPENSENDFORM_FORM_ID}
+      serviceUrl={OPENSENDFORM_URL}
+      fields={fields}
+      submitLabel="Send"
+      successPath={SUCCESS_PATH}
+    />
+    <p class="phone m-0 leading-[var(--leading-reading)]">
+      Prefer to talk? Call me on <a href="tel:+27832561104" class="font-semibold whitespace-nowrap text-on-accent underline">+27 83 256 1104</a>.
+    </p>
+  </div>
+</Section>
+
+<style>
+  /* The form comes first, then the phone number: after it on phones, and under
+   * the introduction from 981px. */
+  .contact {
+    display: grid;
+    gap: var(--space-module);
+  }
+
+  @media (min-width: 981px) {
+    .contact {
+      grid-template: 'intro form' auto 'phone form' 1fr / 36.7fr 57.8fr;
+      column-gap: var(--space-col-x);
+    }
+
+    .intro {
+      grid-area: intro;
+    }
+
+    .contact > :global(.form) {
+      grid-area: form;
+    }
+
+    .phone {
+      grid-area: phone;
+    }
+  }
+</style>

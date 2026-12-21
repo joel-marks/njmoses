@@ -11,7 +11,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 ## Broken or odd links
 
 - `/contact/`: "Un-static Forms" has `href="Un-static Forms"`, which is a 404.
-- Unlocking Wellness post: "nxtwell.com" (`http://nxtwell.com`) returns 404.
+- Unlocking Wellness post: "nxtwell.com" (`http://nxtwell.com`) returns 404. Removed on 2026-12-21 (D46).
 - `/useful-links/`: the health24 link redirects to news24.com and returns 404.
 - Both posts: "0 comments" links to `#respond`, which does not exist.
 - `/success/` is linked from nowhere. It is the form's thank-you page, which the broken form cannot reach.
@@ -20,6 +20,8 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 
 ## Wording and typos (keep verbatim)
 
+Suggested corrections: docs/proofread.md (none applied).
+
 - `/profile/`: "INTERGRAL COACH®" (Integral).
 - `/`: "teacher and confidante, Now it’s time" (comma before a capital); the quote has no full stop.
 - `/`: "How Can I help you?" (capital C).
@@ -27,7 +29,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 - `/` has "non-judgemental"; the Unlocking Wellness post has "non-judgmental".
 - `/`: "Let's start" uses a straight apostrophe; the rest of the site uses curly ones.
 - `/testimonials/`: "no -nonsense" (stray space). Only one testimonial is in quotation marks.
-- Unlocking Wellness post: "Image credit, Unspash." (Unsplash), and no image appears with it; "issues —from" (spacing).
+- Unlocking Wellness post: "Image credit, Unspash." (Unsplash), and no image appears with it (credit corrected on 2026-12-21 for the new photo, D52); "issues —from" (spacing).
 
 ## Inconsistent names
 

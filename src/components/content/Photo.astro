@@ -1,0 +1,41 @@
+---
+/**
+ * Every image on the site (CLAUDE.md D49): AVIF and WebP in several widths, a
+ * JPEG or PNG for old browsers, and its width and height, so nothing moves when
+ * it loads. Lazy, unless it is the page's `hero` or `eager`.
+ *
+ * `widths` never go above the original: enlarging it adds weight, not detail.
+ */
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  /** The page's largest image: loads first. */
+  hero?: boolean;
+  /** Loads at once, without the priority: the logo. */
+  eager?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { src, alt, widths, sizes, hero = false, eager = false, ...rest } = Astro.props;
+
+const fitting = [...new Set(widths.map((width) => Math.min(width, src.width)))];
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat={src.format === 'png' ? 'png' : 'jpg'}
+  width={Math.max(...fitting)}
+  widths={fitting}
+  sizes={sizes}
+  loading={hero || eager ? 'eager' : 'lazy'}
+  fetchpriority={hero ? 'high' : undefined}
+  decoding={hero ? 'sync' : 'async'}
+  {...rest}
+/>

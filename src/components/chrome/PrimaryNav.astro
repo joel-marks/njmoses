@@ -2,8 +2,8 @@
 /**
  * The nav list, shared by the desktop bar and the mobile panel.
  *
- * Active state is an exact path match and nothing else (CLAUDE.md D8). No item
- * on this site links to an on-page anchor, so there is no scroll-spy (D20).
+ * Active state is an exact path match (CLAUDE.md D8). On the home page,
+ * NavScrollSpy moves it to "Contact" and back while the page scrolls (D43).
  * Styling is driven entirely by `[aria-current]` below.
  */
 export interface NavItem {

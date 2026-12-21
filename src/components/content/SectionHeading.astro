@@ -6,6 +6,7 @@
 type Size = '4xl' | '3xl' | '2xl' | 'xl' | 'lg';
 
 interface Props {
+  id?: string;
   level?: 1 | 2 | 3 | 4;
   size?: Size;
   align?: 'start' | 'center';
@@ -13,7 +14,7 @@ interface Props {
   class?: string;
 }
 
-const { level = 2, size = '4xl', align = 'start', color = 'heading', class: className } = Astro.props;
+const { id, level = 2, size = '4xl', align = 'start', color = 'heading', class: className } = Astro.props;
 
 const Tag = `h${level}` as 'h1';
 
@@ -33,6 +34,7 @@ const colors = {
 ---
 
 <Tag
+  id={id}
   class:list={[
     'font-heading font-medium',
     sizes[size],

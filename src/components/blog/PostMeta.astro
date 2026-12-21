@@ -1,16 +1,26 @@
 ---
-/** "by Nicolette Moses | Nov 19, 2024 | Coaching", on posts and archives. */
-import { formatDate, type Post } from '../../lib/posts';
-import { AUTHOR_PATH, CATEGORY_PATH } from '../../data/site';
+/**
+ * Date and reading time (CLAUDE.md D45). `full`, on a post, adds the author and
+ * the tags, with their links.
+ */
+import { formatDate, readingTime, tagHref, type Post } from '../../lib/posts';
+import { AUTHOR_NAME, AUTHOR_PATH } from '../../data/site';
 
 interface Props {
   post: Post;
+  full?: boolean;
   class?: string;
 }
 
-const { post, class: className } = Astro.props;
-const { author, category, pubDate } = post.data;
-const link = 'text-fg no-underline hover:underline';
+const { post, full = false, class: className } = Astro.props;
+const { pubDate, updatedDate, tags } = post.data;
+const link = 'text-fg underline hover:text-accent-strong';
 ---
 
-<p class:list={['m-0 text-sm', className]}>by <a href={AUTHOR_PATH} class={link}>{author}</a> | <span>{formatDate(pubDate)}</span> | <a href={CATEGORY_PATH} class={link}>{category}</a></p>
+<p class:list={['m-0 text-sm', className]}>
+  {full && <Fragment>by <a href={AUTHOR_PATH} class={link}>{AUTHOR_NAME}</a> | </Fragment>}
+  <time class="whitespace-nowrap" datetime={pubDate.toISOString().slice(0, 10)}>{formatDate(pubDate)}</time>
+  {updatedDate && <Fragment> | Updated <time datetime={updatedDate.toISOString().slice(0, 10)}>{formatDate(updatedDate)}</time></Fragment>}
+  | <span class="whitespace-nowrap">{readingTime(post)}</span>
+  {full && tags.map((tag) => <Fragment> | <a href={tagHref(tag)} class={link}>{tag}</a></Fragment>)}
+</p>

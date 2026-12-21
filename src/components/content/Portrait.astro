@@ -1,0 +1,46 @@
+---
+/**
+ * Nicolette's portrait in a circle, with a thin ring and no shadow (CLAUDE.md
+ * D44). The photo is square with her face in the middle, so the
+ * CSS crop needs no focus point.
+ */
+import Photo from './Photo.astro';
+import { images } from '../../data/images';
+
+interface Props {
+  /** `lg` on the profile page, `sm` in a post's author box. */
+  size?: 'sm' | 'lg';
+  /** Empty where her name is right beside it. */
+  alt?: string;
+  class?: string;
+}
+
+const { size = 'lg', alt = images.portrait.alt, class: className } = Astro.props;
+
+const variants = {
+  sm: { widths: [160, 320], sizes: '160px', width: 'var(--size-portrait-sm)' },
+  lg: { widths: [320, 480, 640, 941], sizes: '(min-width: 400px) 320px, 80vw', width: 'var(--size-portrait-lg)' },
+};
+const { widths, sizes, width } = variants[size];
+---
+
+<Photo
+  src={images.portrait.src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  class:list={['portrait-circle', className]}
+  style={`--portrait-width: ${width}`}
+/>
+
+<style>
+  .portrait-circle {
+    width: 100%;
+    max-width: var(--portrait-width);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--size-ring) solid var(--color-ring);
+    border-radius: 50%;
+  }
+</style>

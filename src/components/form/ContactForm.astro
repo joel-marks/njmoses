@@ -6,8 +6,8 @@
  * osf.js upgrades the form in place: it submits with fetch, loads and renders
  * Cloudflare Turnstile, shows error states and blocks a double submit. Without
  * it the form still POSTs natively to `action`. Its output is styled in
- * src/styles/osf.css. The script tag lives here, so only pages that render this
- * component load it.
+ * src/styles/osf.css. The script tag lives here, so only the home page,
+ * which renders this component, loads it.
  *
  * osf.js has no redirect setting, so <contact-form> opens `successPath` when
  * the script reports success (D37).
@@ -38,12 +38,13 @@ interface Props {
   submitLabel: string;
   /** Page to open once a message has been sent. */
   successPath: string;
+  class?: string;
 }
 
-const { formKey, serviceUrl, fields, submitLabel, successPath } = Astro.props;
+const { formKey, serviceUrl, fields, submitLabel, successPath, class: className } = Astro.props;
 ---
 
-<contact-form class="block max-w-[var(--width-form)]" data-success={successPath}>
+<contact-form class:list={['block max-w-[var(--width-form)]', className]} data-success={successPath}>
   <form
     action={`${serviceUrl}/v1/form/${formKey}/submit`}
     method="post"
@@ -56,7 +57,7 @@ const { formKey, serviceUrl, fields, submitLabel, successPath } = Astro.props;
     {/* Honeypot, exactly as OpenSendForm specifies it. */}
     <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
-    <Button type="submit" tone="blue">{submitLabel}</Button>
+    <Button type="submit">{submitLabel}</Button>
   </form>
 </contact-form>
 

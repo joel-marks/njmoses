@@ -1,0 +1,37 @@
+---
+/** Links to the posts before and after this one, by date (CLAUDE.md D45). */
+import { postHref, type Post } from '../../lib/posts';
+
+interface Props {
+  prev?: Post;
+  next?: Post;
+}
+
+const { prev, next } = Astro.props;
+const links = [
+  { post: prev, label: 'Previous article', rel: 'prev', align: '' },
+  { post: next, label: 'Next article', rel: 'next', align: 'sm:col-start-2 sm:text-end' },
+];
+---
+
+{
+  (prev || next) && (
+    <nav aria-label="More articles" class="grid grid-cols-1 gap-[var(--space-module)] border-t border-border-card pt-[var(--space-module)] sm:grid-cols-2">
+      {links.map(
+        ({ post, label, rel, align }) =>
+          post && (
+            <a href={postHref(post)} rel={rel} class:list={['post-nav-link block min-w-0 no-underline', align]}>
+              <span class="mb-1 block text-sm text-fg">{label}</span>
+              <span class="post-nav-title block font-heading text-lg text-heading">{post.data.title}</span>
+            </a>
+          ),
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .post-nav-link:hover .post-nav-title {
+    text-decoration: underline;
+  }
+</style>

@@ -1,13 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/layout/Section.astro';
-import SectionHeading from '../components/content/SectionHeading.astro';
-import PostTeaserList from '../components/cards/PostTeaserList.astro';
+import ArchiveLayout from '../layouts/ArchiveLayout.astro';
+import { ARTICLES_PATH } from '../data/site';
+import { getPosts } from '../lib/posts';
 ---
 
-<BaseLayout title="Articles | NJMoses Coaching" path="/articles/">
-  <Section>
-    <SectionHeading level={1} size="3xl" class="mb-10">Articles</SectionHeading>
-    <PostTeaserList />
-  </Section>
-</BaseLayout>
+<ArchiveLayout
+  heading="Articles"
+  description="Articles by Nicolette Moses: coaching and wellness in the entertainment industry, and useful links to resources from around the internet."
+  path={ARTICLES_PATH}
+  posts={await getPosts()}
+/>

@@ -36,10 +36,10 @@ for (const route of pages) {
     await page.evaluate(async () => {
       const step = window.innerHeight;
       for (let y = 0; y < document.body.scrollHeight; y += step) {
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, behavior: 'instant' });
         await new Promise((r) => setTimeout(r, 60));
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       await Promise.all(
         [...document.images].filter((i) => !i.complete).map((i) => i.decode().catch(() => {})),
       );

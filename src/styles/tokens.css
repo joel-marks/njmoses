@@ -65,7 +65,6 @@
   --text-xs: 13px;
   --text-xs--line-height: 1.65;
   --leading-steps: 1.6;
-  --leading-loose: 1.87;
   --leading-list: 1.44;
   --leading-reading: 1.6; /* Post copy (D30). */
 
@@ -79,19 +78,24 @@
   --color-brand: #7575e4;
   --color-accent: #6666e2;
   --color-accent-strong: #5f5fdf;
+  /* Accent dark enough for small text on the tint (D45). */
+  --color-accent-text: #4a4ac4;
   --color-on-accent: #ffffff;
   --color-link: #0071eb;
-  --color-marker: #a8a8a8;
-  --color-placeholder: #6c757d;
+  --color-placeholder-on-dark: #a8a8a8;
   --color-border: rgb(0 0 0 / 0.1);
   --color-border-card: #d8d8d8;
   --color-border-field: #949494;
   --color-rule: #808080;
-  --color-error: #b00020;
+  --color-error: #ff9c9c; /* On the dark contact band (D43). */
 
   --color-surface: #ffffff;
   --color-surface-subtle: #eaeaea;
+  /* Accent at 12% on white: chips and icon discs (D44). */
+  --color-surface-tint: #ededfc;
+  --color-ring: #d1d1f6;
   --color-surface-dark: #2b2b2b;
+  --color-surface-dark-raised: #383838;
   --color-footer: #222222;
   --color-footer-strong: #171717;
   --color-on-footer: #ffffff;
@@ -109,6 +113,7 @@
   --space-paragraph: 34px;
   --space-title-gap: 18px;
   --space-card-pad-sm: 19px;
+  --space-card: clamp(20px, 1.05rem + 0.83vw, 28px);
   --space-card-y: 60px;
   --space-card-y-sm: 42px;
   /* 39px at 390px, and 80% content below 1350px, as on the live site. */
@@ -117,6 +122,12 @@
   --space-header-x-sm: 5vw;
   --space-nav-x: 22px;
   --space-nav-underline-offset: 8px;
+  --space-testimonial: clamp(24px, 1.1rem + 1.7vw, 40px);
+  --space-chip-x: 16px;
+  --space-chip-y: 8px;
+  --space-chip-gap: 10px;
+  --space-tile: 16px;
+  --space-tile-gap: 14px;
   --space-float: 20px;
   /* In em of the button's own text, so both button sizes keep their shape. */
   --space-button-x: 1.1em;
@@ -126,17 +137,11 @@
   --width-wide: calc(1080px + 2 * var(--space-page-x));
   --width-default: calc(1080px + 2 * var(--space-page-x));
   --width-form: 648px;
-  /* Posts and archives: the sidebar and the space inside its dividing rule. */
-  --width-sidebar: 224px;
-  --space-sidebar-pad: 22px;
   /* The short separator in a post, and the link cards. */
   --width-rule-short: 100px;
   --width-link-card: 600px;
-  /* Contact form: label column, gap between fields, and the drop that lines a
-   * label up with the text in its field. */
-  --width-label: 113px;
-  --space-field-y: 16px;
-  --space-label-top: 11px;
+  /* Contact form: gap between fields. */
+  --space-field-y: 20px;
   --width-badges: 450px;
   --width-portrait: 183px;
   --width-portrait-sm: 76%;
@@ -151,9 +156,19 @@
   --size-hero-sm: 617px;
   --size-hero-md: 547px;
   --size-hero: 476px;
-  /* The line above each step title (D27). */
-  --size-marker-w: 48px;
-  --size-marker-h: 3px;
+  /* The round portrait: size on the profile page and in the author box, and
+   * its ring (D44). */
+  --size-portrait-lg: 320px;
+  --size-portrait-sm: 120px;
+  --size-ring: 3px;
+  --size-quote-bar: 4px;
+  /* The testimonials' quote mark, and how far a card lifts (D47). */
+  --size-quote-mark: 136px;
+  --size-lift: 4px;
+  /* Icons (D41): in a tile, and above a step title (D42). */
+  --size-icon: 28px;
+  --size-icon-lg: 52px;
+  --size-icon-disc: 52px;
   /* ArrowCircle: `sm` circle, stroke and proportions. */
   --size-marker: 24px;
   --size-arrow-stroke-sm: 2px;
@@ -172,6 +187,7 @@
   /* Radii */
   --radius-sm: 3px;
   --radius: 4px;
+  --radius-card: 12px;
   --radius-portrait: 20%;
   --radius-pill: 100px;
 
@@ -179,6 +195,8 @@
   --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.1);
   --shadow-nav-scrolled: 0 0 7px rgb(0 0 0 / 0.1);
   --shadow-portrait: 10px 10px 10px rgb(0 0 0 / 0.3);
+  --shadow-card-rest: 0 4px 14px -4px rgb(0 0 0 / 0.16);
+  --shadow-card: 0 10px 24px -10px rgb(0 0 0 / 0.25);
   --shadow-panel: 0 2px 5px rgb(0 0 0 / 0.1);
   --shadow-float: 0 4px 10px -2px rgb(0 0 0 / 0.14), 0 14px 30px -12px rgb(0 0 0 / 0.28);
 }

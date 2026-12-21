@@ -1,40 +1,87 @@
 ---
 /**
- * A post: title, meta line and body, with the recent posts on the right from
- * 981px and underneath below it.
+ * A post (CLAUDE.md D45): photo, title and meta line, the body at the reading
+ * measure, the author, the neighbouring posts, then the way to the contact form.
  */
+import Photo from '../components/content/Photo.astro';
 import BaseLayout from './BaseLayout.astro';
-import Container from '../components/layout/Container.astro';
+import Section from '../components/layout/Section.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
 import Prose from '../components/content/Prose.astro';
 import VideoEmbed from '../components/content/VideoEmbed.astro';
+import AuthorBox from '../components/blog/AuthorBox.astro';
+import ContactCta from '../components/blog/ContactCta.astro';
 import PostMeta from '../components/blog/PostMeta.astro';
-import RecentPosts from '../components/blog/RecentPosts.astro';
+import PostNav from '../components/blog/PostNav.astro';
+import { postSchema } from '../lib/schema';
 import { postHref, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
+  prev?: Post;
+  next?: Post;
 }
 
-const { post } = Astro.props;
-const { title, video, wideRule } = post.data;
+const { post, prev, next } = Astro.props;
+const { title, description, pubDate, updatedDate, video, heroImage, heroAlt } = post.data;
 ---
 
-<BaseLayout title={`${title} | NJMoses Coaching`} path={postHref(post)}>
-  <Container>
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--width-sidebar)] lg:gap-x-[var(--space-module)]">
-      <article class="min-w-0 py-[var(--space-section-sm)] md:py-[var(--space-section)]">
-        <SectionHeading level={1} size="3xl" class="mb-[var(--space-title-gap)]">{title}</SectionHeading>
-        <PostMeta post={post} class="mb-[var(--space-row-y)]" />
-        <Prose post wideRule={wideRule}>
+<BaseLayout
+  title={`${title} | NJMoses Coaching`}
+  description={description}
+  path={postHref(post)}
+  image={heroImage}
+  published={pubDate.toISOString()}
+  modified={updatedDate?.toISOString()}
+  schema={(image) => postSchema(post, image)}
+>
+  <Section labelledby="page-title">
+    <article>
+      <Photo
+        src={heroImage}
+        alt={heroAlt}
+        widths={[480, 768, 1080, 1600, 2160]}
+        sizes="(min-width: 1350px) 1080px, 80vw"
+        hero
+        class="post-hero"
+      />
+      <div class="post-column">
+        <SectionHeading id="page-title" level={1} size="3xl" class="mb-[var(--space-title-gap)]">{title}</SectionHeading>
+        <PostMeta post={post} full class="mb-[var(--space-row-y)]" />
+        <Prose post>
           <slot />
           {video && <VideoEmbed {...video} class="mt-[var(--space-paragraph)]" />}
         </Prose>
-      </article>
+      </div>
+    </article>
 
-      <aside class="border-border py-[var(--space-section-sm)] md:py-[var(--space-section)] lg:border-l lg:pl-[var(--space-sidebar-pad)]">
-        <RecentPosts />
-      </aside>
+    <div class="post-column mt-[var(--space-row-y)] flex flex-col gap-y-[var(--space-row-y)]">
+      <AuthorBox />
+      <PostNav prev={prev} next={next} />
     </div>
-  </Container>
+  </Section>
+
+  <ContactCta />
 </BaseLayout>
+
+<style>
+  .post-hero {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-block-end: var(--space-module);
+    border-radius: var(--radius-card);
+  }
+
+  @media (min-width: 768px) {
+    .post-hero {
+      aspect-ratio: 21 / 9;
+      margin-block-end: var(--space-row-y);
+    }
+  }
+
+  .post-column {
+    max-width: var(--measure-reading);
+    margin-inline: auto;
+  }
+</style>

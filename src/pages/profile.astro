@@ -1,7 +1,7 @@
 ---
 /**
  * Profile. The live page separates its five parts with blank paragraphs; they
- * are spacing here instead (CLAUDE.md D2).
+ * are spacing here instead (CLAUDE.md D2). Portrait, chips and tiles: D44.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/layout/Section.astro';
@@ -9,78 +9,67 @@ import Row from '../components/layout/Row.astro';
 import Col from '../components/layout/Col.astro';
 import Prose from '../components/content/Prose.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
-import { Image } from 'astro:assets';
-import { images } from '../data/images';
+import Portrait from '../components/content/Portrait.astro';
+import Chips from '../components/content/Chips.astro';
+import IconTiles from '../components/content/IconTiles.astro';
+import { AUTHOR_BIO, PROFILE_PATH } from '../data/site';
+import { businessSchema } from '../lib/schema';
+
+const expertise = [
+  'Personal development',
+  'Leadership development',
+  'Grief and loss',
+  'Group facilitation',
+  'One-to-One coaching',
+];
+
+const clients = [
+  { icon: 'mask-happy', label: 'Creative Sector' },
+  { icon: 'hand-heart', label: 'NGO Sector' },
+  { icon: 'graduation-cap', label: 'University sector' },
+  { icon: 'bank', label: 'Dept. of Cultural Affairs and Sport – Western Cape Government (DCAS)' },
+  { icon: 'handshake', label: 'Business and Arts South Africa (BASA)' },
+  { icon: 'lifebuoy', label: 'The Trauma Centre' },
+];
 ---
 
-<BaseLayout title="Profile | NJMoses Coaching" path="/profile/">
-  <Section>
-    <SectionHeading level={1} size="3xl" class="mb-[var(--space-row-y)]">Profile</SectionHeading>
+<BaseLayout title="Profile | NJMoses Coaching" description={AUTHOR_BIO} path={PROFILE_PATH} schema={businessSchema}>
+  <Section labelledby="page-title">
+    <SectionHeading id="page-title" level={1} size="3xl" class="mb-[var(--space-row-y)]">Profile</SectionHeading>
     <Row cols={[36.7, 57.8]}>
-      <div>
-        <SectionHeading size="xl" class="mb-[var(--space-title-gap)] lg:mb-[var(--space-title-gap)]">NICOLETTE J. MOSES; ACC™ INTERGRAL COACH®</SectionHeading>
-        <Image
-          src={images.portrait.src}
-          alt={images.portrait.alt}
-          widths={[390, 658]}
-          sizes="(min-width: 981px) 400px, 90vw"
-          class="portrait"
-        />
-      </div>
+      <Portrait class="max-lg:mx-auto" />
       <Col>
-        <Prose class="profile">
-      <div class="group">
-        <p>
-          INTRODUCTION
-        </p>
-        <p>
-          Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette. Her experience in dealing with major life challenges gives her a deep understanding of facing adversity.
-        </p>
-      </div>
-      <div class="group">
-        <p>
-          PREVIOUS BACKGROUND
-        </p>
-        <p>
-          Nicolette Moses studied Food Technology and worked in the corporate sector while training as a dancer. Throughout her career in the creative sector spanning twenty-five years, as manager, mentor, facilitator, teacher, and confidante, she has been coaching people through various stages of their careers. Nicolette has been a senior executive manager at Jazzart Dance Theatre, CAPAB, Artscape, Nederlands Dance Theater (NDT) based in Den Haag and the Baxter Theatre Centre at the University of Cape Town (June 2003 – Nov 2019).
-        </p>
-      </div>
-      <div class="group">
-        <p>
-          COACHING WORK
-        </p>
-        <p>
-          Coaching is used as a means of developing the full potential of individuals both personally and professionally whilst creating a confidential and safe space where clients feel heard. Through this integral and holistic approach client and coach co-create the coaching journey to lead clients to a more fulfilling life.
-        </p>
-        <p>
-          She completed Coaching for Development (CFD, Oct 2019) and the Professional Coaching Course (PCC, Feb 2021) at the Centre for Coaching at UCT Graduate School of Business and New Ventures West (USA). She is ACC™ credentialed by the ICF.
-        </p>
-      </div>
-      <div class="group">
-        <p>
-          AREAS OF EXPERTISE
-        </p>
-        <ul>
-          <li>Personal development</li>
-          <li>Leadership development</li>
-          <li>Grief and loss</li>
-          <li>Group facilitation</li>
-          <li>One-to-One coaching</li>
-        </ul>
-      </div>
-      <div class="group">
-        <p>
-          CLIENTS
-        </p>
-        <ul>
-          <li>Creative Sector</li>
-          <li>NGO Sector</li>
-          <li>University sector</li>
-          <li>Dept. of Cultural Affairs and Sport – Western Cape Government (DCAS)</li>
-          <li>Business and Arts South Africa (BASA)</li>
-          <li>The Trauma Centre</li>
-        </ul>
-      </div>
+        <SectionHeading size="xl" class="mb-[var(--space-row-y)]">NICOLETTE J. MOSES; ACC™ INTERGRAL COACH®</SectionHeading>
+        <Prose>
+          <div class="group">
+            <h3>INTRODUCTION</h3>
+            <p>
+              Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette. Her experience in dealing with major life challenges gives her a deep understanding of facing adversity.
+            </p>
+          </div>
+          <div class="group">
+            <h3>PREVIOUS BACKGROUND</h3>
+            <p>
+              Nicolette Moses studied Food Technology and worked in the corporate sector while training as a dancer. Throughout her career in the creative sector spanning twenty-five years, as manager, mentor, facilitator, teacher, and confidante, she has been coaching people through various stages of their careers. Nicolette has been a senior executive manager at Jazzart Dance Theatre, CAPAB, Artscape, Nederlands Dance Theater (NDT) based in Den Haag and the Baxter Theatre Centre at the University of Cape Town (June 2003 – Nov 2019).
+            </p>
+          </div>
+          <div class="group">
+            <h3>COACHING WORK</h3>
+            <p>
+              Coaching is used as a means of developing the full potential of individuals both personally and professionally whilst creating a confidential and safe space where clients feel heard. Through this integral and holistic approach client and coach co-create the coaching journey to lead clients to a more fulfilling life.
+            </p>
+            <p>
+              She completed Coaching for Development (CFD, Oct 2019) and the Professional Coaching Course (PCC, Feb 2021) at the Centre for Coaching at UCT Graduate School of Business and New Ventures West (USA). She is ACC™ credentialed by the ICF.
+            </p>
+          </div>
+          <div class="group">
+            <h3>AREAS OF EXPERTISE</h3>
+            <Chips items={expertise} />
+          </div>
+          <div class="group">
+            <h3>CLIENTS</h3>
+            <IconTiles items={clients} />
+          </div>
         </Prose>
       </Col>
     </Row>
@@ -88,26 +77,19 @@ import { images } from '../data/images';
 </BaseLayout>
 
 <style>
-  .portrait {
-    width: 100%;
-    max-width: 24rem;
-    height: auto;
-    border-radius: var(--radius-portrait);
-    box-shadow: var(--shadow-portrait);
-  }
-
-  /* The gap the live blank paragraph made: its own line and margin. */
   .group + .group {
-    margin-block-start: calc(2 * var(--space-paragraph) + 1lh);
+    margin-block-start: var(--space-row-y);
   }
 
-  .group > :last-child {
+  .group > :global(:last-child) {
     margin-block-end: 0;
   }
 
-  ul {
-    list-style: disc;
-    padding-inline-start: 1em;
-    line-height: var(--leading-list);
+  /* The live labels are plain capitals; bold now that they are headings (D44). */
+  h3 {
+    margin-block-end: var(--space-title-gap);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-bold);
   }
 </style>

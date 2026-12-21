@@ -1,0 +1,26 @@
+---
+/**
+ * A grid of tiles, each an icon in a tinted circle and a label: two columns
+ * from 768px, one below (CLAUDE.md D44). The icons are decorative.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { icon: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul role="list" class="m-0 grid list-none grid-cols-1 gap-[var(--space-tile-gap)] p-0 md:grid-cols-2">
+  {
+    items.map(({ icon, label }) => (
+      <li class="flex min-w-0 items-center gap-x-[var(--space-tile-gap)] rounded-card border border-border-card bg-surface p-[var(--space-tile)]">
+        <span class="grid size-[var(--size-icon-disc)] flex-none place-items-center rounded-pill bg-surface-tint text-accent-strong">
+          <Icon name={icon} />
+        </span>
+        <span class="min-w-0 text-field">{label}</span>
+      </li>
+    ))
+  }
+</ul>

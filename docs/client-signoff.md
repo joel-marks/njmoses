@@ -8,6 +8,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 1. The contact form works
 
+*The form has since moved to the home page: see item 20.*
+
 **What changes:** The form now works: messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording. All three fields must be filled in. After a successful send, the visitor is taken to your existing "Success" page. The small envelope picture beside "Email" goes.
 
 **Why:** The form on the current site was never connected, so no message sent through it has reached you.
@@ -60,6 +62,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 7. Icons above the four steps on the home page
 
+*Replaced by item 19.*
+
 **What changes:** The four grey icons (speech bubbles, puzzle piece and pencil) are replaced by a short grey line.
 
 **Why:** They come from an icon font that belongs to the old theme.
@@ -67,6 +71,8 @@ A plain-English list of where the new website will look or behave differently fr
 **Approved / Revert:** ______________________
 
 ### 8. Narrower text in articles
+
+*Kept in the new article design; the list at the side is gone (item 22).*
 
 **What changes:** The lines of text in your articles are shorter, with more space between them. Titles and the list beside the article stay where they are.
 
@@ -132,6 +138,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 15. A clearer font for the article titles at the side
 
+*No longer applies: the list is gone (item 22).*
+
 **What changes:** The short list of article titles beside your articles uses the same font as the rest of the site.
 
 **Why:** It is in a very thin font from your computer's system today, which is hard to read and differs from one device to another.
@@ -166,9 +174,132 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
+## Redesign, round 1
+
+Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
+
+### 19. New icons above the four steps on the home page
+
+**What changes:** Interview, Sessions, Plan and Re-check each get a thin purple line icon: speech bubbles, a target, a map and a clock with an arrow. This replaces the grey lines of item 7.
+
+**Why:** The icons say at a glance what each step is about.
+
+**Approved / Revert:** ______________________
+
+### 20. The contact form is on the home page
+
+**What changes:** The form is in the last section of the home page, in that section's colours. "Contact" in the menu scrolls to it and is underlined while you are there. The old address, njmoses.com/contact/, still works: it leads to the form.
+
+The words are new, and put the form before the phone:
+
+| Before | Now |
+| --- | --- |
+| "Call +27 83 256 1104", "or drop me a line using the contact form", and on the Contact page "Contact" and "Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can." | **Get in touch.** "Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can." Then, after the form: "Prefer to talk? Call me on +27 83 256 1104." |
+
+On a phone, a tap on the number starts the call.
+
+**Why:** Visitors can write to you without leaving the page they are reading.
+
+**Approved / Revert:** ______________________
+
+### 21. A new look for the Profile page
+
+**What changes:** Your photo is round, with a thin ring and no shadow. Your name and title move to the top of the text beside it. "Areas of expertise" become rounded labels, and each of your clients gets a tile with a small icon. The section titles are bold. No words change.
+
+**Why:** Bullet lists hid two of the most useful parts of the page. Visitors can now take them in at a glance.
+
+**Worth knowing:** The clients keep your order: the three sectors first, then the three organisations.
+
+**Approved / Revert:** ______________________
+
+### 22. A new design for your articles
+
+**What changes:** The Articles page shows a card for each article with a photo, the title, the date, the reading time and a short extract. Each article opens with a large photo. After the text come a short box about you with your portrait, links to the neighbouring articles, and a "Get in touch" button. The list at the side is gone. The Coaching and Nicolette Moses article lists have the same look.
+
+**Why:** The old pages were plain lists. The new ones invite people to read, and then lead them to you.
+
+**New words:** "3 min read" and "1 min read", "Previous article", "Next article", "Read Nicolette’s profile", and, for screen readers only, "Work with Nicolette". The sentence about you is from your Profile page, and the one above the button is from your home page. The extracts are shorter: the first sentence of Unlocking Wellness, and "Some useful links to resources from around the internet."
+
+**We need from you:** a photo for "Useful links", which shows the trees from your home page for now. Unlocking Wellness has its own photo: see item 28.
+
+**Approved / Revert:** ______________________
+
+### 23. nxtwell removed
+
+**What changes:** The last line of the Unlocking Wellness article read "Author: Nicolette Moses | Also posted on nxtwell.com | Image credit, Unspash." It now reads "Author: Nicolette Moses | Image credit, Unspash." (The image credit has changed since: item 28.)
+
+| File | Original text | Action |
+| --- | --- | --- |
+| `src/content/blog/unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching.md` | "Also posted on nxtwell.com \| ", linked to `http://nxtwell.com` | Text and link removed |
+
+It was the only mention on the site: there was none in any other page, image, image description or page setting.
+
+**Why:** Joel asked for it. The link also led to an error page.
+
+**Approved / Revert:** ______________________
+
+### 24. Testimonials as cards
+
+**What changes:** Each testimonial sits in its own card with a soft shadow and a large purple quote mark. The name and the role are on two lines, so "— Ben Pienaar, Theatre Maker" becomes "Ben Pienaar" with "Theatre Maker" below it. The quote on the home page shows its name and role the same way. The testimonials themselves do not change.
+
+**Why:** It is clearer who said what.
+
+**Approved / Revert:** ______________________
+
+### 25. Descriptions for search engines and shared links
+
+**What changes:** Nothing you can see on the pages. Search engines get a description of each page, and a link shared on WhatsApp or LinkedIn shows the photo of the trees with that text. Search engines are also told your business name, phone numbers and email address (all from the foot of the site), and your ACC credential. People who use a screen reader hear a title for every part of the home page: "What I offer", "About me", "How it works", "What a client says" and "My credentials and memberships".
+
+**Why:** The site had none of this, so search engines had to guess.
+
+**Please check these texts:**
+
+| Page | Description |
+| --- | --- |
+| Home | My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals. |
+| Profile | Using the skills acquired through training as an Integral Coach®, clients can expect to engage in a holistic tailor-made coaching experience from Nicolette. |
+| Articles | Articles by Nicolette Moses: coaching and wellness in the entertainment industry, and useful links to resources from around the internet. |
+| Testimonials | What clients say about being coached by Nicolette Moses: a theatre maker, a dance maker, an associate professor and a consultant. |
+| Success | Thanks for using the contact form. You’ve submitted your message and I’ll get back to you shortly. |
+| Unlocking Wellness | The entertainment industry, known for its creativity and artistry, also comes with unique challenges. |
+| Useful links | Some useful links to resources from around the internet. |
+| Coaching (category) | Articles in the category “Coaching” on the website of Nicolette Moses, Integral Coach. |
+| Nicolette Moses (author) | Everything written by Nicolette Moses, an Integral Coach with twenty-five years in the creative sector and an ACC™ credential from the ICF. |
+
+**Approved / Revert:** ______________________
+
+### 26. Lighter images
+
+**What changes:** Nothing you can see. Browsers get smaller files in a modern format: the badges, for example, go from 481 KB to 10 KB or less.
+
+**Why:** Pages open faster, above all on phones.
+
+**We need from you:** the original of the trees photo by Nina Swart, 2560 pixels wide or more. Ours is 1280, so it looks soft on large screens.
+
+**Approved / Revert:** ______________________
+
+### 27. Profile photo replaced with a new image supplied by Joel
+
+**What changes:** The new photo of you appears on the Profile page, in the box under each article, and beside the quote on the home page. Its description for screen readers is new too: see alt-text-review.md.
+
+**Why:** Joel supplied it.
+
+**Approved / Revert:** ______________________
+
+### 28. A photo for the Unlocking Wellness article, supplied by Joel
+
+**What changes:** The article, its card and its link preview show rows of red theatre seats instead of the trees.
+
+The last line of the article read "Image credit, Unspash." It now reads "Image credit: Yunuen Zempoaltecatl, Pexels."
+
+**Why:** The photo suits the article, and the credit names its photographer.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
+- **Spelling and grammar:** 46 suggestions in proofread.md. Please tick the ones you want.
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
-- **Two links lead to error pages:** nxtwell.com in the Unlocking Wellness article, and the health24 link on "Useful links".
+- **One link leads to an error page:** health24, on "Useful links".

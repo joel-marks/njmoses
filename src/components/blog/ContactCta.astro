@@ -1,0 +1,14 @@
+---
+/** The band under a post that leads to the contact form (CLAUDE.md D45). The sentence is from the home page. */
+import Section from '../layout/Section.astro';
+import Button from '../content/Button.astro';
+import { CONTACT_PATH } from '../../data/site';
+---
+
+<Section background="dark" padding="band" labelledby="cta-title">
+  <h2 id="cta-title" class="sr-only">Work with Nicolette</h2>
+  <p class="mx-auto mb-10 max-w-[var(--measure-reading)] text-center text-xl">
+    My coaching programme offers individuals and teams support to understand their circumstances, overcome their problems, and progress toward their goals and dreams.
+  </p>
+  <Button href={CONTACT_PATH} size="lg" align="center">Get in touch</Button>
+</Section>
