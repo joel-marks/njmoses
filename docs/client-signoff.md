@@ -60,6 +60,8 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 7. Icons above the four steps on the home page
 
+*Replaced by item 19.*
+
 **What changes:** The four grey icons (speech bubbles, puzzle piece and pencil) are replaced by a short grey line.
 
 **Why:** They come from an icon font that belongs to the old theme.
@@ -163,6 +165,18 @@ A plain-English list of where the new website will look or behave differently fr
 **What changes:** The photo of you from the home page also appears on the Profile page, under your name in the left column. Today that column is empty below the name.
 
 **Why:** The empty column looked unfinished next to the long text.
+
+**Approved / Revert:** ______________________
+
+## Redesign, round 1
+
+Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
+
+### 19. New icons above the four steps on the home page
+
+**What changes:** Interview, Sessions, Plan and Re-check each get a thin purple line icon: speech bubbles, a target, a map and a clock with an arrow. This replaces the grey lines of item 7.
+
+**Why:** The icons say at a glance what each step is about.
 
 **Approved / Revert:** ______________________
 

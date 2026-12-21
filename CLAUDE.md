@@ -9,7 +9,7 @@
 - Astro, latest stable, static output only.
 - Tailwind CSS, latest stable, CSS-first config. Default colour palette removed; only semantic tokens (bg, surface, fg, muted, accent, border, etc.) and font tokens defined as CSS variables. No raw hex values in components.
 - Google Fonts fetched at build time and served locally (Astro's built-in fonts feature if stable, else Fontsource). No runtime calls to Google.
-- Icons: minimal or none. Ask before adding any icon library. Never hand-draw SVG icons.
+- Icons: only Phosphor SVG files copied into `src/assets/icons/` (D41). Ask before adding any other icon library. Never hand-draw SVG icons.
 - Blog posts in an Astro content collection (Markdown). Pages as .astro files built from reusable section components.
 - Markdown: GFM stays on. Problems in the content are fixed with narrowly scoped plugins (as `src/lib/markdown-fixes.mjs` does in the reference), never by turning GFM off.
 - No JS framework. Any interactivity is a small vanilla custom element.
@@ -61,7 +61,7 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D24. Verification.** `npm run build`, then `npm run verify-text`, after every build. It checks every page that has a source file in `src/pages` (or a post in the collection) and lists the others as skipped; every built page must pass. The script's EXPECTED list names every deliberate text difference, with its decision, and nothing else.
 - **D25. Font weights.** Cinzel 500; Inter 400, 600 and 700. Inter 500 is not loaded: no visible text uses it.
 - **D26. Darker purple** *(scoped exception to rule 4, under D4)*. Bands and buttons that carry small white text use `--color-accent`, the purple the live site has for the current menu item, instead of `--color-brand`.
-- **D27. Step icons.** The four icon-font glyphs above the home page steps become a short grey CSS line, decorative. No icon library.
+- **D27. Step icons.** *Replaced by D42.* The four icon-font glyphs above the home page steps become a short grey CSS line, decorative. No icon library.
 - **D28. Search and comments removed** *(scoped exception to rule 1)*. The search box, "0 comments" and the separator before it are not rebuilt.
 - **D29. "(Powered by Un-static Forms)" removed** *(scoped exception to rule 1)*. The new form does not use that service, and the link is broken.
 - **D30. Reading measure** *(scoped exception to rule 4)*. Post body text is limited to `--measure-reading` (60ch) with line height 1.6. Titles and sidebar stay where they are.
@@ -81,6 +81,13 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 
 - **D39. Web services credit** *(scoped exception to rule 1)*. Joel, 2026-12-20: footer credit, linked to Joel's LinkedIn. The copyright line ends " | web services Joel Marks", with "Joel Marks" linking to https://www.linkedin.com/in/joelbmarks/ in a new tab. The link is `--color-on-footer`, underlined on hover.
 - **D40. "Carbon neutral hosting" removed** *(scoped exception to rule 1)*. Joel, 2026-12-20: the phrase and its separator come out of the copyright line.
+
+### Redesign round 1
+
+Joel, 2026-12-21. The site is live, and these decisions change it on purpose. For the items below they override rules 1, 2 and 4. All other text stays verbatim, and typos are still only proposed (D50).
+
+- **D41. Icon library.** Phosphor (MIT), light weight. Files are copied from `@phosphor-icons/core`, which is then uninstalled, and inlined by `src/components/content/Icon.astro`: no icon font, no client JavaScript. `src/assets/icons/README.md` lists every icon, with the licence.
+- **D42. Step icons** (replaces D27). Interview, Sessions, Plan and Re-check each get an icon above the title, in `--color-accent` at `--size-icon-lg`, with no box or background. Four columns from 768px, two from 480px, one below.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

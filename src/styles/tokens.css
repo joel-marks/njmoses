@@ -81,7 +81,6 @@
   --color-accent-strong: #5f5fdf;
   --color-on-accent: #ffffff;
   --color-link: #0071eb;
-  --color-marker: #a8a8a8;
   --color-placeholder: #6c757d;
   --color-border: rgb(0 0 0 / 0.1);
   --color-border-card: #d8d8d8;
@@ -151,9 +150,9 @@
   --size-hero-sm: 617px;
   --size-hero-md: 547px;
   --size-hero: 476px;
-  /* The line above each step title (D27). */
-  --size-marker-w: 48px;
-  --size-marker-h: 3px;
+  /* Icons (D41): in a tile, and above a step title (D42). */
+  --size-icon: 28px;
+  --size-icon-lg: 52px;
   /* ArrowCircle: `sm` circle, stroke and proportions. */
   --size-marker: 24px;
   --size-arrow-stroke-sm: 2px;
