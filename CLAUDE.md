@@ -117,7 +117,7 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D51. New portrait** *(scoped exception to rule 5)*. Joel, 2026-12-21: `nicolette-moses-portrait.jpeg` replaces the old photo everywhere: `/profile/`, the author box, the home page quote and the `Person` data. New alt text, for sign-off. The old file is deleted.
 
-- **D52. Unlocking Wellness photo** *(scoped exception to rule 5)*. Joel, 2026-12-21: `theatre-seats-pexels-35657609.jpg`, from Pexels, heads the post, its card and its link preview. Kept whole; the crops are made by CSS and `astro:assets`. The live credit line still names Unsplash: a correction is proposed in docs/proofread.md.
+- **D52. Unlocking Wellness photo** *(scoped exception to rule 5)*. Joel, 2026-12-21: `theatre-seats-pexels-35657609.jpg`, from Pexels, heads the post, its card and its link preview. Kept whole; the crops are made by CSS and `astro:assets`. The credit line reads "Image credit: Yunuen Zempoaltecatl, Pexels." instead of "Image credit, Unspash.", approved by Joel the same day.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

@@ -1,6 +1,6 @@
 # Proofread: suggestions only
 
-Proofread on 2026-12-21, in British English: every page, both posts, the footer and the form. **Nothing here has been applied** (CLAUDE.md D50). 47 suggestions. The entries of ISSUES.md that concern wording are included.
+Proofread on 2026-12-21, in British English: every page, both posts, the footer and the form. **Nothing here has been applied**, except the image credit, which Joel approved (CLAUDE.md D50, D52). 46 suggestions remain. The entries of ISSUES.md that concern wording are included.
 
 Tick the ones to apply. For the testimonials, please ask the person who wrote them first: they are other people’s words.
 
@@ -46,7 +46,7 @@ Tick the ones to apply. For the testimonials, please ask the person who wrote th
 | 38 | Unlocking Wellness post | industries like entertainment where rigorous schedules | industries like entertainment, where rigorous schedules | punctuation | |
 | 39 | Unlocking Wellness post | well-being | wellbeing | consistency: "wellbeing" on the home page (three times in this post) | |
 | 40 | Unlocking Wellness post | the first step toward change | the first step towards change | consistency: British spelling | |
-| 41 | Unlocking Wellness post | Image credit, Unspash. | Image credit: Yunuen Zempoaltecatl, Pexels. | **Wrong credit:** the photo on the post now comes from Pexels. Name taken from the file name; please check | |
+| 41 | Unlocking Wellness post | Image credit, Unspash. | Image credit: Yunuen Zempoaltecatl, Pexels. | **Wrong credit:** the photo on the post now comes from Pexels. Name taken from the file name; please check | **Applied** 2026-12-21 |
 | 42 | `/useful-links/` | https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109 | Remove, or replace with a working address | consistency: the page no longer exists (ISSUES.md) | |
 | 43 | `/useful-links/` | https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social | How Great Coaches Ask, Listen, and Empathize, as the text of the link | consistency: the two cards above show titles, not addresses. Check the title | |
 | 44 | Both posts and all lists | Nov 19, 2024 | 19 November 2024 | consistency: British date | |

@@ -125,8 +125,8 @@ const EXPECTED = {
     { text: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.', count: 1, pages: LISTS },
     { text: 'Some useful links to resources from around the internet.', count: 1, pages: ARCHIVES },
     { text: '|', count: 2, pages: ['articles'] },
-    // The credit line without nxtwell (D46).
-    { text: 'Author: Nicolette Moses | Image credit, Unspash.', count: 1, pages: [POSTS[0]] },
+    // The credit line without nxtwell (D46), crediting the new photo (D52).
+    { text: 'Author: Nicolette Moses | Image credit: Yunuen Zempoaltecatl, Pexels.', count: 1, pages: [POSTS[0]] },
     // Under each post: author box, neighbouring post, contact band (D45). The
     // two long sentences are from /profile/ and the home page.
     { text: 'Nicolette Moses', count: 1, pages: POSTS },

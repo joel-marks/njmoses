@@ -29,7 +29,7 @@ Suggested corrections: docs/proofread.md (none applied).
 - `/` has "non-judgemental"; the Unlocking Wellness post has "non-judgmental".
 - `/`: "Let's start" uses a straight apostrophe; the rest of the site uses curly ones.
 - `/testimonials/`: "no -nonsense" (stray space). Only one testimonial is in quotation marks.
-- Unlocking Wellness post: "Image credit, Unspash." (Unsplash), and no image appears with it; "issues —from" (spacing).
+- Unlocking Wellness post: "Image credit, Unspash." (Unsplash), and no image appears with it (credit corrected on 2026-12-21 for the new photo, D52); "issues —from" (spacing).
 
 ## Inconsistent names
 

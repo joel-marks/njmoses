@@ -226,7 +226,7 @@ On a phone, a tap on the number starts the call.
 
 ### 23. nxtwell removed
 
-**What changes:** The last line of the Unlocking Wellness article read "Author: Nicolette Moses | Also posted on nxtwell.com | Image credit, Unspash." It now reads "Author: Nicolette Moses | Image credit, Unspash."
+**What changes:** The last line of the Unlocking Wellness article read "Author: Nicolette Moses | Also posted on nxtwell.com | Image credit, Unspash." It now reads "Author: Nicolette Moses | Image credit, Unspash." (The image credit has changed since: item 28.)
 
 | File | Original text | Action |
 | --- | --- | --- |
@@ -290,13 +290,15 @@ It was the only mention on the site: there was none in any other page, image, im
 
 **What changes:** The article, its card and its link preview show rows of red theatre seats instead of the trees.
 
-**Please decide:** the last line of the article still says "Image credit, Unspash.", but this photo comes from Pexels. We suggest "Image credit: Yunuen Zempoaltecatl, Pexels."
+The last line of the article read "Image credit, Unspash." It now reads "Image credit: Yunuen Zempoaltecatl, Pexels."
+
+**Why:** The photo suits the article, and the credit names its photographer.
 
 **Approved / Revert:** ______________________
 
 ## Suggestions, nothing changed
 
-- **Spelling and grammar:** 47 suggestions in proofread.md. Please tick the ones you want.
+- **Spelling and grammar:** 46 suggestions in proofread.md. Please tick the ones you want.
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
