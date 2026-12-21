@@ -1,0 +1,45 @@
+---
+/**
+ * Decouples heading level from visual size, so every page can have one <h1>
+ * while its headings look as they do on the live site (CLAUDE.md D15).
+ */
+type Size = '4xl' | '3xl' | '2xl' | 'xl' | 'lg';
+
+interface Props {
+  level?: 1 | 2 | 3 | 4;
+  size?: Size;
+  align?: 'start' | 'center';
+  color?: 'heading' | 'alt' | 'on-accent';
+  class?: string;
+}
+
+const { level = 2, size = '4xl', align = 'start', color = 'heading', class: className } = Astro.props;
+
+const Tag = `h${level}` as 'h1';
+
+const sizes: Record<Size, string> = {
+  '4xl': 'text-4xl',
+  '3xl': 'text-3xl',
+  '2xl': 'text-2xl',
+  xl: 'text-xl',
+  lg: 'text-lg',
+};
+
+const colors = {
+  heading: 'text-heading',
+  alt: 'text-heading-alt',
+  'on-accent': 'text-on-accent',
+};
+---
+
+<Tag
+  class:list={[
+    'font-heading font-medium',
+    sizes[size],
+    colors[color],
+    align === 'center' ? 'text-center' : 'text-start',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

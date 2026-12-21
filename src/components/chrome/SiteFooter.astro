@@ -1,0 +1,38 @@
+---
+/**
+ * Two bands: the contact block beside the hashtags, then the copyright line.
+ * Nothing is linked, as on the live site. The copyright line is the one piece
+ * of content the floating back-to-top button can reach, so below 981px the
+ * bottom band reserves the button's height (CLAUDE.md D13).
+ */
+import Container from '../layout/Container.astro';
+
+interface Props {
+  contact: { company: string; phones: string[]; email: string };
+  tags: string[];
+  copyright: string;
+}
+
+const { contact, tags, copyright } = Astro.props;
+---
+
+<footer class="w-full text-on-footer">
+  <div class="bg-footer py-[var(--space-band)]">
+    <Container>
+      <div class="grid grid-cols-1 gap-x-[var(--space-col-x)] gap-y-[var(--space-row-y)] md:grid-cols-2">
+        <p class="m-0 text-base-lg">
+          {contact.company}<br /><br /><strong class="font-bold">{contact.phones.map((phone, i) => <Fragment>{i > 0 && <br />}{phone}</Fragment>)}</strong><br />{contact.email}
+        </p>
+        <p class="m-0 text-sm">
+          {tags.map((tag, i) => <Fragment>{i > 0 && <br />}{tag}</Fragment>)}
+        </p>
+      </div>
+    </Container>
+  </div>
+
+  <div class="bg-footer-strong pt-4 pb-[calc(var(--space-float)*2+var(--size-float))] lg:pb-4">
+    <Container>
+      <p class="m-0 text-center text-xs text-on-footer-muted lg:text-start">{copyright}</p>
+    </Container>
+  </div>
+</footer>

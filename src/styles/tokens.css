@@ -1,0 +1,190 @@
+/*
+ * Design tokens: the only file in the project that contains literal colour
+ * values, font stacks or sizes (CLAUDE.md, locked stack).
+ *
+ * Values come from docs/design-tokens.md, which records the live value and the
+ * evidence for each. Components reference tokens only.
+ */
+
+@import 'tailwindcss';
+
+/* `static`: every token is emitted, including those only used from a
+ * component's own <style>. */
+@theme static {
+  /* Reset: drop Tailwind's default palette, type scale and breakpoints so only
+   * the semantic tokens below exist (CLAUDE.md, locked stack). */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --breakpoint-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Breakpoints are Divi's. `lg` (981px) drives the nav swap and column
+   * stacking. */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 981px;
+  --breakpoint-xl: 1350px;
+
+  /* Typography */
+  --font-heading: var(--font-heading-face), ui-serif, Georgia, serif;
+  --font-body: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-body);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500; /* Cinzel only; Inter 500 is not loaded (D25) */
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Fluid scale (CLAUDE.md D1): one clamp() ramp per size, 390px to 1350px. */
+  --text-display: clamp(34px, 1.5156rem + 2.5vw, 58px);
+  --text-display--line-height: 1.2;
+  --text-4xl: clamp(30px, 1.5195rem + 1.4583vw, 44px);
+  --text-4xl--line-height: 1.2;
+  --text-3xl: clamp(28px, 1.5723rem + 0.7292vw, 35px);
+  --text-3xl--line-height: 1.2;
+  --text-2xl: clamp(24px, 1.3477rem + 0.625vw, 30px);
+  --text-2xl--line-height: 1.2;
+  --text-xl: clamp(21px, 1.2363rem + 0.3125vw, 24px);
+  --text-xl--line-height: 1.2;
+  --text-lg: clamp(20px, 1.2246rem + 0.1042vw, 21px);
+  --text-lg--line-height: 1.2;
+  /* These do not need a ramp: they fit at 390px as they are. */
+  --text-base-lg: 20px;
+  --text-base-lg--line-height: 1.1;
+  --text-body: 18px;
+  --text-body--line-height: 1.2;
+  --text-field: 16px;
+  --text-field--line-height: 1.5;
+  --text-nav: 15px;
+  --text-nav--line-height: 1;
+  --text-button: 15px;
+  --text-button--line-height: 1.7;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.55;
+  --text-xs: 13px;
+  --text-xs--line-height: 1.65;
+  --leading-steps: 1.6;
+  --leading-loose: 1.87;
+  --leading-list: 1.44;
+
+  /* Colour. `brand` is the client's purple, kept where no small text sits on
+   * it. `accent` is the slightly darker purple the live site already uses for
+   * the current menu item; it passes AA behind small white text (D4, D26). */
+  --color-bg: #ffffff;
+  --color-fg: #666666;
+  --color-heading: #636363;
+  --color-heading-alt: #685b77;
+  --color-brand: #7575e4;
+  --color-accent: #6666e2;
+  --color-accent-strong: #5f5fdf;
+  --color-on-accent: #ffffff;
+  --color-link: #0071eb;
+  --color-marker: #a8a8a8;
+  --color-placeholder: #6c757d;
+  --color-border: rgb(0 0 0 / 0.1);
+  --color-border-card: #d8d8d8;
+  --color-border-field: #949494;
+  --color-rule: #808080;
+
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eaeaea;
+  --color-surface-dark: #2b2b2b;
+  --color-footer: #222222;
+  --color-footer-strong: #171717;
+  --color-on-footer: #ffffff;
+  --color-on-footer-muted: #818181;
+
+  /* Spacing */
+  --spacing: 4px;
+  --space-section: 54px;
+  --space-section-sm: 50px;
+  --space-section-lg: 122px;
+  --space-band: 72px;
+  --space-row-y: 54px;
+  --space-module: 30px;
+  --space-col-x: 5.5%;
+  --space-paragraph: 34px;
+  --space-title-gap: 18px;
+  --space-card-pad-sm: 19px;
+  --space-card-y: 60px;
+  --space-card-y-sm: 42px;
+  /* 39px at 390px, and 80% content below 1350px, as on the live site. */
+  --space-page-x: 10vw;
+  --space-header-x: 35px;
+  --space-header-x-sm: 5vw;
+  --space-nav-x: 22px;
+  --space-nav-underline-offset: 8px;
+  --space-float: 20px;
+  /* In em of the button's own text, so both button sizes keep their shape. */
+  --space-button-x: 1.1em;
+  --space-button-y: 0.42em;
+
+  /* Widths and sizes. Container widths include the gutters. */
+  --width-wide: calc(1080px + 2 * var(--space-page-x));
+  --width-default: calc(1080px + 2 * var(--space-page-x));
+  --width-form: 648px;
+  --width-badges: 450px;
+  --width-portrait: 183px;
+  --width-portrait-sm: 76%;
+  /* Reading measure for post copy, in ch of the 18px body face (D30). */
+  --measure-reading: 60ch;
+  --size-header: 80px;
+  --size-header-compact: 54px;
+  --size-logo-h: 50px;
+  --size-logo-h-md: 43px;
+  --size-logo-h-sm: 30px;
+  --size-logo-h-compact: 34px;
+  --size-hero-sm: 617px;
+  --size-hero-md: 547px;
+  --size-hero: 476px;
+  /* The line above each step title (D27). */
+  --size-marker-w: 48px;
+  --size-marker-h: 3px;
+  /* ArrowCircle: `sm` circle, stroke and proportions. */
+  --size-marker: 24px;
+  --size-arrow-stroke-sm: 2px;
+  --size-arrow-stroke-md: 3px;
+  --arrow-length-ratio: 0.5;
+  --arrow-head-ratio: 0.3;
+  --arrow-optical-shift: 0.02;
+  --size-nav-underline: 2px;
+  --size-nav-panel-border: 3px;
+  --size-float: 48px;
+  --size-tap: 44px;
+  --size-burger-w: 24px;
+  --size-burger-bar: 2px;
+  --space-burger-gap: 5px;
+
+  /* Radii */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-portrait: 20%;
+  --radius-pill: 100px;
+
+  /* Shadows */
+  --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.1);
+  --shadow-nav-scrolled: 0 0 7px rgb(0 0 0 / 0.1);
+  --shadow-portrait: 10px 10px 10px rgb(0 0 0 / 0.3);
+  --shadow-panel: 0 2px 5px rgb(0 0 0 / 0.1);
+  --shadow-float: 0 4px 10px -2px rgb(0 0 0 / 0.14), 0 14px 30px -12px rgb(0 0 0 / 0.28);
+}
+
+/* `--nav-h` is the header's shrunk height (CLAUDE.md D17). <site-header>
+ * measures it once the page has scrolled; this is the fallback (D10). */
+:root {
+  --nav-h: var(--size-header-compact);
+  --anchor-offset: calc(var(--nav-h) + 10vh);
+  --shadow-hero-text: 0.12em 0.19em 0.2em #000000;
+  --gradient-hero: linear-gradient(0deg, rgb(0 0 0 / 0.63) 0%, transparent 44%);
+  --duration-chrome: 250ms;
+  --duration-toggle: 150ms;
+  --ease-chrome: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-chrome: 0ms;
+    --duration-toggle: 0ms;
+  }
+}

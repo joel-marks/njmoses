@@ -1,0 +1,50 @@
+/**
+ * Site-wide content: the chrome's copy and links.
+ *
+ * Every visible string here is verbatim from reference/html/ (CLAUDE.md rule
+ * 1). The one change is the site's own copyright year (D14).
+ */
+import type { NavItem } from '../components/chrome/PrimaryNav.astro';
+
+/** For metadata and the logo's alt text only (CLAUDE.md D5). */
+export const SITE_NAME = 'NJMoses Coaching';
+export const SITE_LOCALE = 'en-GB';
+
+/**
+ * The public key of this site's OpenSendForm form, from docs/form-snippet.html.
+ * This is the only place the code has it (CLAUDE.md D18). Not a secret: it is
+ * in the page's HTML.
+ */
+export const OPENSENDFORM_FORM_ID = 'osf_c8f09d4ba93f0e2d499a4c46930be4cf';
+
+export const CONTACT_PATH = '/contact/';
+
+export const navItems: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Profile', href: '/profile/' },
+  { label: 'Articles', href: '/articles/' },
+  { label: 'Testimonials', href: '/testimonials/' },
+  { label: 'Contact', href: CONTACT_PATH },
+];
+
+/** Accessible names; not visible text. */
+export const MENU_LABEL = 'Menu';
+export const TOP_LABEL = 'Back to top';
+
+/** Plain text on the live site, not links (ISSUES.md). */
+export const footerContact = {
+  company: 'Nicolette J Moses Consulting (Pty) Ltd',
+  phones: ['+27 83 256 1104 (ZA - WhatsApp)', '+44 79 4959 6409 (UK)'],
+  email: 'njmoses@njmoses.com',
+};
+
+export const footerTags = [
+  '#njmoses',
+  '#thinkingpartner',
+  '#integralcoaching',
+  '#lifecoach',
+  '#onlinecoach',
+];
+
+/** The first year is derived at build time (D14). The photo credit is fixed text. */
+export const copyright = `©${new Date().getFullYear()} | Carbon neutral hosting | Cover image ©2024 Nina Swart`;

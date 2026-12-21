@@ -1,0 +1,36 @@
+---
+/**
+ * The site's one button treatment: 3px corners and a bold white label. Purple,
+ * or blue for the contact form's "Send". Both pass AA (CLAUDE.md D4, D26).
+ *
+ * Renders an <a> when `href` is set, otherwise a <button>.
+ */
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  tone?: 'purple' | 'blue';
+  size?: 'md' | 'lg';
+  align?: 'start' | 'center';
+  class?: string;
+}
+
+const { href, type = 'button', tone = 'purple', size = 'md', align = 'start', class: className } = Astro.props;
+
+const base = [
+  'inline-block cursor-pointer rounded-sm border-0 px-[var(--space-button-x)] py-[var(--space-button-y)]',
+  'font-body font-bold text-on-accent no-underline',
+  size === 'lg' ? 'text-base-lg leading-[var(--text-button--line-height)]' : 'text-button',
+  tone === 'blue' ? 'bg-link hover:opacity-85' : 'bg-accent hover:bg-accent-strong',
+  'transition-[background-color,opacity] duration-[var(--duration-chrome)]',
+];
+---
+
+<div class:list={[align === 'center' ? 'text-center' : 'text-start', className]}>
+  {
+    href ? (
+      <a href={href} class:list={base}><slot /></a>
+    ) : (
+      <button type={type} class:list={base}><slot /></button>
+    )
+  }
+</div>

@@ -1,0 +1,60 @@
+---
+/**
+ * The workhorse: every page section is one of these. Full-bleed background and
+ * a capped inner container. The live site pads both the section and the row
+ * inside it, so the padding here is the two together.
+ *
+ * Any section given an `id` is an in-page anchor target, so it also gets the
+ * standard offset that keeps it clear of the sticky nav (CLAUDE.md D10).
+ */
+import Container from './Container.astro';
+
+export type Background = 'white' | 'subtle' | 'accent' | 'dark';
+
+interface Props {
+  id?: string;
+  background?: Background;
+  /** `band` is the taller padding of the quote and "Call" bands. */
+  padding?: 'section' | 'band';
+  /** The extra space above the four steps on the home page. */
+  roomyTop?: boolean;
+  class?: string;
+}
+
+const { id, background = 'white', padding = 'section', roomyTop = false, class: className } = Astro.props;
+
+const backgrounds: Record<Background, string> = {
+  white: 'bg-bg',
+  subtle: 'bg-surface-subtle',
+  // Carries small white text, so it is the AA-safe purple (D26).
+  accent: 'bg-accent text-on-accent',
+  dark: 'bg-surface-dark text-on-accent',
+};
+
+const paddings = {
+  section: 'py-[var(--space-section-sm)] md:py-[var(--space-section)]',
+  band: 'py-[var(--space-band)]',
+};
+---
+
+<section
+  id={id}
+  class:list={[
+    'w-full',
+    id && 'scroll-mt-[var(--anchor-offset)]',
+    backgrounds[background],
+    paddings[padding],
+    roomyTop && 'section--roomy-top',
+    className,
+  ]}
+>
+  <Container class="py-[calc(var(--space-row-y)/2)]">
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section--roomy-top {
+    padding-top: var(--space-section-lg);
+  }
+</style>

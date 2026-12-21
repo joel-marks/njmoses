@@ -5,7 +5,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 ## Serious
 
 1. **The contact form cannot deliver messages.** It posts to `https://forms.un-static.com/forms/YOUR_ENDPOINT_REFERENCE`, a placeholder. The name and email inputs also have no `name` attribute, so their values would not be sent even with a real endpoint. The page says the message "will go directly to my email". Not tested by submitting.
-2. **The live site loads images from another host**, `njmoses.com.joelmarks.se`: the logo (every page), the portrait, the badges and the hero background. If that host goes away, they break.
+2. **The live site loads images from another host**, `njmoses.com.joelmarks.se`: the logo (every page), the portrait, the badges and the hero background.
 3. **Pages scroll sideways on phones.** At 390px every page is 405px wide (the header logo container), and the home page is 489px wide (the badge image).
 
 ## Broken or odd links
@@ -41,10 +41,17 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 
 - The home page has six `<h1>`s. The category and author archives have none.
 - The portrait and the badge image have empty `alt`. The badges carry information.
-- No favicon, meta description or Open Graph tags.
+- No favicon (the rebuild adds one, the "N" of the logo on purple, for the client to review), meta description or Open Graph tags.
 - The badge artwork includes a certification marked "through 2020".
 - Footer: "©2024" is out of date. The same line also has "Cover image ©2024 Nina Swart", a photo credit.
 - `/useful-links/`: the TED embed stays hidden, so only its fallback link shows.
 - The recent-posts sidebar renders in a light system font, unlike the rest of the site, and capitalises every word of the titles.
 - Post sidebars have a WordPress search box, which a static site cannot serve as it is.
 - `robots.txt` sets `crawl-delay: 60`.
+
+## Changed in the rebuild for legibility (D4, D26)
+
+For the client to accept or revert; see docs/client-signoff.md, item 6.
+
+- Body text, links and the copyright line are darker, to reach 4.5:1.
+- The purple behind white text is `#6666e2` instead of `#7575e4` (4.60:1 instead of 3.87:1).

@@ -1,8 +1,8 @@
 # Plan
 
-Planned 2026-12-20. CLAUDE.md wins where the two disagree. "The reference" is ss_homepage. Token values are in [design-tokens.md](design-tokens.md). Nothing is built yet: the questions at the end come first.
+Planned 2026-12-20. CLAUDE.md wins where the two disagree. "The reference" is ss_homepage. Token values are in [design-tokens.md](design-tokens.md). Joel answered the questions on 2026-12-20. Sprint 1 built the foundation and the home page.
 
-Contents: [capture notes](#capture-notes), [pages](#pages), [components](#components), [header and footer](#header-and-footer), [icons](#icons), [embeds](#embeds), [contact form](#contact-form), [URL map](#url-map), [decisions D1 to D14](#decisions-d1-to-d14), [checking the text](#checking-the-text), [build order](#build-order), [questions for Joel](#questions-for-joel).
+Contents: [capture notes](#capture-notes), [pages](#pages), [components](#components), [header and footer](#header-and-footer), [icons](#icons), [embeds](#embeds), [contact form](#contact-form), [URL map](#url-map), [decisions D1 to D14](#decisions-d1-to-d14), [checking the text](#checking-the-text), [build order](#build-order), [Joel's answers](#joels-answers).
 
 ## Capture notes
 
@@ -70,7 +70,7 @@ No top bar. The header is the logo and five links: Home, Profile, Articles, Test
 
 ## Pages
 
-Every page has the same header, footer and back-to-top button. **Q** marks what depends on a question.
+Every page has the same header, footer and back-to-top button.
 
 | Page | Sections, top to bottom | Components |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Every page has the same header, footer and back-to-top button. **Q** marks what 
 | `/contact/` | Title, intro, form at 60% width | `Section`, `Prose`, `ContactForm`, `FormField` |
 | `/success/` | Title, two paragraphs, "Articles" button | `Section`, `Prose`, `Button` |
 | Unlocking Wellness post | Title, meta line, body; sidebar on the right | `PostLayout`, `PostMeta`, `Prose`, `RecentPosts` |
-| `/useful-links/` | The same, plus three embeds (**Q15**) | as above, plus `LinkCard` |
+| `/useful-links/` | The same, plus two link cards and a video (D31) | as above, plus `LinkCard` and `VideoEmbed` |
 | `/category/coaching/` | Sidebar on the left; posts as a plain list | `ArchiveLayout`, `PostTeaserList`, `PostMeta`, `RecentPosts` |
 | `/author/njmoses/` | Identical to the category page except for the browser title | as above |
 
@@ -96,7 +96,7 @@ Below 981px the sidebar goes under the content, as on the live site.
 
 ## Components
 
-**5 REUSE, 18 ADAPT, 5 NEW.** Ten reference components are not needed.
+**5 REUSE, 18 ADAPT, 6 NEW.** Ten reference components are not needed.
 
 ### REUSE as is
 
@@ -118,7 +118,7 @@ Below 981px the sidebar goes under the content, as on the live site.
 | `Button` | 3px corners instead of a pill. Two sizes. Purple, plus blue for "Send" |
 | `Prose` | 18px text with 34px between paragraphs. A looser line height for testimonials |
 | `TextImageSection` | Dark background, rounded portrait with shadow, 1/4 and 3/4 columns, image first on phones |
-| `FeatureItem` | Marker above the title instead of beside it (**Q11**) |
+| `FeatureItem` | A short line above the title instead of a marker beside it (D27) |
 | `PostTeaser` | `outline`: 1px border, date at body size, no "read more". `plain`: larger title and full meta line |
 | `PostTeaserList` | 60px gap. Cards keep their own height, as on the live site |
 | `TestimonialCard` | `band` (large quote on purple) and `plain` (text, then bold name). No quote mark. Keeps the live line breaks |
@@ -134,6 +134,7 @@ Below 981px the sidebar goes under the content, as on the live site.
 | `RecentPosts` | The sidebar's two post links, with the dividing rule |
 | `ArchiveLayout` | One layout for the category and author pages, which are the same |
 | `LinkCard` | Static replacement for an embed |
+| `VideoEmbed` | The YouTube iframe, 16:9, lazy, with a title |
 
 ### Not needed
 
@@ -151,7 +152,7 @@ Below 981px the sidebar goes under the content, as on the live site.
 
 | Decision | Desktop, 981px and up | Below 981px |
 | --- | --- | --- |
-| D7 sticky | The live header is already fixed | **The live one scrolls away. Recommendation: sticky (Q4)** |
+| D7 sticky | The live header is already fixed | The live one scrolls away; sticky here (D33) |
 | D8 active item | Live shows colour only; add the underline | The same, in the panel |
 | D9 shadow | Live has both shadows; use its values | Same |
 | D10 anchors | `--nav-h` is the shrunk height, 54px | Same |
@@ -169,28 +170,28 @@ Below 981px the sidebar goes under the content, as on the live site.
 
 ## Icons
 
-**Font Awesome is used once:** `fa-envelope`, in the grey box before the Email field on `/contact/`. Recommendation: leave it out. The label already says "Email", and the field then matches the other two.
+**Font Awesome is used once:** `fa-envelope`, in the grey box before the Email field on `/contact/`. It is left out. The label already says "Email", and the field then matches the other two.
 
 The other icons come from Divi's own font, not Font Awesome:
 
 | Where | Glyph | Replacement |
 | --- | --- | --- |
-| Home, "Interview" | speech bubble | **Q11** |
-| Home, "Sessions" | two speech bubbles | **Q11** |
-| Home, "Plan" | puzzle piece | **Q11** |
-| Home, "Re-check" | pencil and square | **Q11** |
+| Home, "Interview" | speech bubble | a short CSS line (D27) |
+| Home, "Sessions" | two speech bubbles | the same |
+| Home, "Plan" | puzzle piece | the same |
+| Home, "Re-check" | pencil and square | the same |
 | Every page, menu button | hamburger | CSS bars, from `MobileNav` |
 | Every page, back to top | chevron | CSS arrow, from `ArrowCircle` |
 
 ## Embeds
 
-All on `/useful-links/`. Each becomes a `LinkCard`: an ordinary outlined link with no script, iframe or third-party request.
+All on `/useful-links/` (D31). The two articles become a `LinkCard`: an ordinary outlined link with no script, iframe or third-party request. The video stays an iframe.
 
-| Embed | On the live page | Static version | Links to |
+| Embed | On the live page | Rebuilt as | Address |
 | --- | --- | --- | --- |
 | Sarafina Magazine | Card with title, photo, excerpt and site name | "A Conversation with Nicolette Moses", "Sarafina Magazine" | the article |
 | TED | Link only; the card never appears | "The 7 types of rest that every person needs" | ideas.ted.com, unchanged; it redirects to ted.com and works |
-| YouTube | Video player | "Elizabeth Gilbert on Distinguishing Between Hobbies, Jobs, Careers, & Vocation \| Acumen Academy", "YouTube" | the video |
+| YouTube | Video player | iframe with `loading="lazy"` and the title "Elizabeth Gilbert on Distinguishing Between Hobbies, Jobs, Careers, & Vocation \| Acumen Academy" | `https://www.youtube-nocookie.com/embed/0g7ARarFNnw` |
 
 The wording comes from the embeds themselves. The photo and excerpt are left out, because they belong to Sarafina Magazine and are not in the site's media library.
 
@@ -211,7 +212,7 @@ Rebuilt with OpenSendForm, reusing the reference's `ContactForm`.
 
 **Joel supplies or sets up:**
 
-1. A new OpenSendForm form for this client, and its public key (`osf_…`).
+1. Done: a new OpenSendForm form for this client, and its public key, in `OPENSENDFORM_FORM_ID` in `src/data/site.ts`. The snippet has `email` and `message` only; the rebuilt form also sends `name`.
 2. The delivery address. The site suggests `njmoses@njmoses.com`.
 3. Allowed origins: `https://njmoses.com`, plus a localhost address if local testing is wanted.
 4. Turnstile switched on for that form, with njmoses.com as an allowed hostname.
@@ -236,15 +237,14 @@ Static output, no `base`, `trailingSlash: 'always'`, `build.format: 'directory'`
 
 | Address | What happens |
 | --- | --- |
-| `www.njmoses.com` | GitHub Pages redirects it to the apex, as long as the `www` DNS record points to `joel-marks.github.io` (it does) |
-| `/contact/Un-static%20Forms` | Already a 404. The link that leads there goes (**Q6**). No redirect |
-| `/?s=…` (search) | Shows the home page. The search box goes (**Q3**) |
-| `…/#respond` | Opens the post. The "0 comments" link goes (**Q3**) |
+| `/contact/Un-static%20Forms` | Already a 404. The link that leads there goes (D29). No redirect |
+| `/?s=…` (search) | Shows the home page. The search box goes (D28) |
+| `…/#respond` | Opens the post. The "0 comments" link goes (D28) |
 | `/feed/`, `/wp-sitemap.xml`, `/wp-content/uploads/…` | Not kept, as on the reference |
 
 ### Search and comments
 
-| Item | Static options | Recommendation |
+| Item | Static options | Decision (D28) |
 | --- | --- | --- |
 | Search box, on posts and archives | Drop it; link to an outside search engine; add a search library | Drop it. The site has two posts, and the sidebar lists both |
 | "0 comments" and `#respond` | Drop both; keep the words without a link | Drop both, with the separator before them. There is no comment form to go to |
@@ -261,10 +261,10 @@ Static output, no `base`, `trailingSlash: 'always'`, `build.format: 'directory'`
 | D1 Type scale | as written | The live sizes never shrink, which breaks words on phones |
 | D2 Clean Markdown | as written | Two posts. Also covers blank paragraphs on `/profile/` |
 | D3 Alt text | as written | See alt-text-review.md |
-| D4 Small-text contrast | **with a change** | Purple grounds that carry small white text darken too (**Q10**) |
-| D5 Site name | as written | Confirm in **Q2** |
-| D6 Favicon | **with a change** | There is no symbol in the logo to crop (**Q16**) |
-| D7 Sticky nav | as written | Changes the phone layout (**Q4**). Desktop also shrinks (D17) |
+| D4 Small-text contrast | **with a change** | Purple grounds that carry small white text darken too (D26) |
+| D5 Site name | as written | |
+| D6 Favicon | **with a change** | There is no symbol in the logo, so the "N" is used (D32) |
+| D7 Sticky nav | as written | Changes the phone layout (D33). Desktop also shrinks (D17) |
 | D8 Active item | as written | Adds an underline to the live colour |
 | D9 Nav shadow | as written | With the live shadow values |
 | D10 Anchor offsets | as written | Only the skip link uses it: the site has no working anchor |
@@ -277,23 +277,25 @@ None is dropped.
 
 ## Checking the text
 
-`verify-text` fails on any difference that is not declared. Its EXPECTED list will need these, each with the decision behind it:
+`verify-text` fails on any difference that is not declared. It checks the pages that have a source file and lists the rest as skipped (D24). "all" and "home" are in its EXPECTED list; each later page adds its own, with the decision behind it:
 
 | Pages | Live only | Build only |
 | --- | --- | --- |
 | all | "Select Page" | "Skip to content" |
 | home | four icon-font letters, including `v`, `w` and `l` | |
-| contact | "(Powered by", "Un-static Forms", ")" and the whole line (**Q6**) | |
-| posts | "0 comments", one "\|" and the whole meta line (**Q3**) | |
-| posts and archives | "Search", twice (**Q3**) | |
-| archives | | the hidden heading (**Q17**) |
-| useful-links | | "Sarafina Magazine", "YouTube" and the video title (**Q15**) |
+| contact | "(Powered by", "Un-static Forms", ")" and the whole line (D29) | |
+| posts | "0 comments", one "\|" and the whole meta line (D28) | |
+| posts and archives | "Search", twice (D28) | |
+| archives | | the hidden heading (D36) |
+| useful-links | | "Sarafina Magazine" (D31) |
 
 When a whole line is declared, the script no longer compares the rest of that line as a block. Its remaining words are still compared one by one.
 
 ## Build order
 
-One PR per step. Every step ends with `npm run build`, `npm run verify-text` and a screenshot comparison with `reference/screenshots/` at 390, 768 and 1440px. Until step 6, `verify-text` fails on pages that do not exist yet, so each step checks the pages built so far. Standing approval to merge needs a full pass, so **steps 1 to 5 either wait for Joel or go into one build branch that merges after step 6**. Recommendation: the build branch.
+One PR per step. Every step ends with `npm run build`, `npm run verify-text` and a screenshot comparison with `reference/screenshots/` at 390, 768 and 1440px. Joel tests locally before anything is merged.
+
+**Done in sprint 1** (`build/foundation-home`): steps 1 to 3, and the favicon from step 7.
 
 | Step | Work | Model | Files | Extra checks |
 | --- | --- | --- | --- | --- |
@@ -304,37 +306,29 @@ One PR per step. Every step ends with `npm run build`, `npm run verify-text` and
 | 5 | Blog: collection, posts, articles, archives | Sonnet; Opus for `LinkCard` and the sidebar | `src/content.config.ts`, `src/content/blog/*`, `src/lib/posts.ts`, `src/components/blog/*`, `src/components/cards/*`, `src/layouts/*`, `src/pages/*` | All links; both excerpts |
 | 6 | Contact form | Opus | `src/components/form/*`, `src/styles/osf.css`, `src/pages/contact.astro` | Success, error and no-JavaScript paths against a stubbed service |
 | 7 | Favicon, metadata, alt text, sign-off documents | Sonnet | `public/*`, `scripts/make-favicon.mjs`, `docs/*`, `ISSUES.md` | Full `verify-text` pass; accessibility review |
-| 8 | Launch, with Joel: DNS, HTTPS, one real form message | Opus | none | Live check of all ten URLs, `www` and the form |
+| 8 | Launch check, with Joel: one real form message | Opus | none | All ten URLs and the form on the live domain |
 
-## Questions for Joel
+## Joel's answers
 
-Each has a recommended answer. "As recommended" is enough for any of them.
+Answered 2026-12-20. The decisions are in CLAUDE.md; this is the index.
 
-**Before anything else**
-
-- **Q1. Did you mean to switch DNS already?** On 2026-12-20 the nameserver listed the old server (`96.127.186.146`) together with two GitHub Pages addresses for `njmoses.com`. GitHub has no site to show yet, so part of the visitors get a 404 or a certificate warning. *Recommended:* remove the GitHub A records until launch, point `www` back to the old server, and switch everything at once in step 8. At launch, keep the `mail` record: email for the domain is delivered to the old server.
-- **Q7. Tell the client now that the contact form has never worked?** It posts to a placeholder address. *Recommended:* yes, now. People may think they have written to her. Until launch, the page could point to her email address.
-
-**Needed to build**
-
-- **Q2. Site name in metadata:** "NJMoses Coaching" (browser titles, logo alt text), "N J Moses Consulting" (logo artwork) or "Nicolette J Moses Consulting (Pty) Ltd" (footer)? *Recommended:* "NJMoses Coaching". It matches the titles, which stay verbatim, and what search engines already show.
-- **Q3. Drop search and comments?** *Recommended:* yes, both, and record it in client-signoff.md. Search needs a server, there are only two posts, and there is no comment form.
-- **Q4. Sticky header on phones?** The live one scrolls away. *Recommended:* sticky, shrinking to 54px. D7 asks for it, the menu stays within reach, and it matches your other two sites.
-- **Q5. OpenSendForm:** can you create the form and send its key? The full list is under [Contact form](#contact-form). No Turnstile key is needed in the repo. *Recommended:* a new form, not a shared key, so messages reach the right person.
-- **Q6. Remove "(Powered by Un-static Forms)"?** *Recommended:* yes. It will no longer be true, and it holds the broken link.
-
-**Look**
-
-- **Q10. Slightly darker purple behind small white text?** The bands and buttons are 3.87:1 and need 4.5:1. *Recommended:* yes, use the purple the site already has for the current menu item. The difference is barely visible.
-- **Q11. The four step icons on the home page.** *Recommended:* a short CSS line in the same grey above each title. It adds no meaning of its own. Alternatives: the numbers 1 to 4, which imply a strict order, or permission to use an icon library for four icons, which is closest to the live look.
-- **Q12. Does the hero need a stronger overlay?** *Recommended:* no. Keep the live gradient and text shadow. About 0.3% of the pixels behind the title fall below 3:1 on phones and tablets, and none from 981px up. Measure again in the build.
-- **Q13. Heading face (reference D33).** There, blog headings changed font to match the page titles. *Recommended:* change nothing. Every heading here is already Cinzel. The two bold lines that act as headings in the Unlocking Wellness post become real headings but keep their look.
-- **Q14. Reading width for posts (reference D34).** Post lines are 817px wide, about 94 characters, with tight 1.2 line spacing. *Recommended:* limit the post text to 60ch, about 680px and 78 characters, with line spacing 1.6. Titles and sidebar stay where they are. The reference's 68ch would still give about 89 characters here.
-- **Q15. Link cards instead of embeds?** *Recommended:* yes. No third-party requests, so no cookie question. The cost is that the video no longer plays on the page.
-- **Q16. Favicon.** *Recommended:* the "N" cropped from the logo artwork, in white on the site's purple. The whole logo is unreadable at 16px.
-
-**Content**
-
-- **Q8. Are all originals from `njmoses.com.joelmarks.se` saved?** Yes: all four used images are in `src/assets/images/` and identical to the files on that host, checked by hash. *Recommended:* keep the host running until the WordPress site is retired, since the live pages load from it. The hero photo is only 1280px wide; ask the client for a larger original.
-- **Q9. Alt text for the two images with empty alt?** *Recommended:* use the proposals in [alt-text-review.md](alt-text-review.md) and let the client correct them.
-- **Q17. Hidden page headings on the category and author pages?** They have no `<h1>`. *Recommended:* add one for screen readers only, using the words from the browser title: "Coaching" and "Nicolette Moses".
+| Question | Answer | Decision |
+| --- | --- | --- |
+| Q1 | Out of scope. Joel handles it | none |
+| Q2 Site name in metadata | "NJMoses Coaching" | D5 |
+| Q3 Search and comments | Dropped | D28 |
+| Q4 Sticky header on phones | Yes, shrinking to 54px | D33 |
+| Q5 OpenSendForm | Supplied by Joel on 2026-12-20: [form-snippet.html](form-snippet.html), and `OPENSENDFORM_FORM_ID` in `src/data/site.ts` | D18 |
+| Q6 "(Powered by Un-static Forms)" | Removed | D29 |
+| Q7 Tell the client that the form has never worked | Yes, now | none; Joel tells her |
+| Q8 Originals of the images | All four are saved in `src/assets/images/`. Ask the client for a larger hero photo | none |
+| Q9 Alt text | The proposals in [alt-text-review.md](alt-text-review.md) | D3 |
+| Q10 Darker purple | Yes | D26 |
+| Q11 Step icons | A short CSS line | D27 |
+| Q12 Hero overlay | Unchanged | D34 |
+| Q13 Heading face | Unchanged; two bold lines become headings | D35 |
+| Q14 Reading width | 60ch, line height 1.6 | D30 |
+| Q15 Embeds | Link cards for Sarafina Magazine and TED; YouTube stays an iframe | D31 |
+| Q16 Favicon | White "N" on purple | D32 |
+| Q17 Hidden archive headings | Yes | D36 |
+| Inter 500 | Not loaded | D25 |

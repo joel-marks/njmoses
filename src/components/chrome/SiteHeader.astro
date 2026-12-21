@@ -1,0 +1,59 @@
+---
+/**
+ * The header bar: logo at the left, nav at the right, the full width of the
+ * window. Below 981px the nav collapses to a hamburger. Fills the height that
+ * StickyHeader gives it; the logo shrinks with the bar (CLAUDE.md D17).
+ */
+import { Image } from 'astro:assets';
+import PrimaryNav, { type NavItem } from './PrimaryNav.astro';
+import MobileNav from './MobileNav.astro';
+
+interface Props {
+  logo: ImageMetadata;
+  logoAlt: string;
+  nav: NavItem[];
+  currentPath: string;
+  menuLabel: string;
+}
+
+const { logo, logoAlt, nav, currentPath, menuLabel } = Astro.props;
+---
+
+<header
+  class="relative flex h-full items-center justify-between gap-x-4 px-[var(--space-header-x-sm)] lg:px-[var(--space-header-x)]"
+>
+  <a href="/" class="flex-none">
+    <Image src={logo} alt={logoAlt} loading="eager" class="logo" />
+  </a>
+
+  <nav aria-label="Primary" class="hidden lg:block">
+    <PrimaryNav items={nav} currentPath={currentPath} layout="bar" />
+  </nav>
+
+  <MobileNav items={nav} currentPath={currentPath} label={menuLabel} />
+</header>
+
+<style>
+  .logo {
+    --logo-h: var(--size-logo-h-sm);
+    width: auto;
+    height: var(--logo-h);
+    transition: height var(--duration-chrome) var(--ease-chrome);
+  }
+
+  @media (min-width: 768px) {
+    .logo {
+      --logo-h: var(--size-logo-h-md);
+    }
+  }
+
+  @media (min-width: 981px) {
+    .logo {
+      --logo-h: var(--size-logo-h);
+    }
+  }
+
+  :global(.is-scrolled) .logo {
+    height: min(var(--logo-h), var(--size-logo-h-compact));
+  }
+</style>

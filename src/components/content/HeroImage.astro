@@ -1,0 +1,77 @@
+---
+/**
+ * Full-width photo with a gradient and one centred title near its bottom edge
+ * (docs/design-tokens.md §7). The photo is decorative.
+ */
+import { Image } from 'astro:assets';
+import Container from '../layout/Container.astro';
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+}
+
+const { title, image } = Astro.props;
+---
+
+<section class="hero">
+  <Image
+    src={image}
+    alt=""
+    widths={[768, 980, image.width]}
+    sizes="(max-width: 980px) 930px, 100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="hero-photo"
+  />
+  <Container class="relative">
+    <h1 class="text-center font-heading text-display font-medium text-on-accent [text-shadow:var(--shadow-hero-text)]">
+      {title}
+    </h1>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: var(--size-hero-sm);
+    padding-bottom: var(--space-section-sm);
+    /* Shows if the photo fails, so the white title stays readable. */
+    background-color: var(--color-surface-dark);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The gradient lies over the photo and under the title. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: var(--gradient-hero);
+  }
+
+  .hero > :global(div) {
+    z-index: 2;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      min-height: var(--size-hero-md);
+    }
+  }
+
+  @media (min-width: 981px) {
+    .hero {
+      min-height: var(--size-hero);
+    }
+  }
+</style>

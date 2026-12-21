@@ -20,7 +20,9 @@
     "capture": "node scripts/capture.mjs",
     "extract-text": "node scripts/extract-text.mjs",
     "verify-text": "node scripts/verify-text.mjs",
-    "list-media": "node scripts/list-media.mjs"
+    "list-media": "node scripts/list-media.mjs",
+    "verify-arrows": "node scripts/verify-arrows.mjs",
+    "make-favicon": "node scripts/make-favicon.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
