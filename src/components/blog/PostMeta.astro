@@ -1,0 +1,16 @@
+---
+/** "by Nicolette Moses | Nov 19, 2024 | Coaching", on posts and archives. */
+import { formatDate, type Post } from '../../lib/posts';
+import { AUTHOR_PATH, CATEGORY_PATH } from '../../data/site';
+
+interface Props {
+  post: Post;
+  class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const { author, category, pubDate } = post.data;
+const link = 'text-fg no-underline hover:underline';
+---
+
+<p class:list={['m-0 text-sm', className]}>by <a href={AUTHOR_PATH} class={link}>{author}</a> | <span>{formatDate(pubDate)}</span> | <a href={CATEGORY_PATH} class={link}>{category}</a></p>

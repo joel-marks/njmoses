@@ -1,0 +1,40 @@
+---
+/**
+ * A post: title, meta line and body, with the recent posts on the right from
+ * 981px and underneath below it.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/layout/Container.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Prose from '../components/content/Prose.astro';
+import VideoEmbed from '../components/content/VideoEmbed.astro';
+import PostMeta from '../components/blog/PostMeta.astro';
+import RecentPosts from '../components/blog/RecentPosts.astro';
+import { postHref, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, video, wideRule } = post.data;
+---
+
+<BaseLayout title={`${title} | NJMoses Coaching`} path={postHref(post)}>
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--width-sidebar)] lg:gap-x-[var(--space-module)]">
+      <article class="min-w-0 py-[var(--space-section-sm)] md:py-[var(--space-section)]">
+        <SectionHeading level={1} size="3xl" class="mb-[var(--space-title-gap)]">{title}</SectionHeading>
+        <PostMeta post={post} class="mb-[var(--space-row-y)]" />
+        <Prose post wideRule={wideRule}>
+          <slot />
+          {video && <VideoEmbed {...video} class="mt-[var(--space-paragraph)]" />}
+        </Prose>
+      </article>
+
+      <aside class="border-border py-[var(--space-section-sm)] md:py-[var(--space-section)] lg:border-l lg:pl-[var(--space-sidebar-pad)]">
+        <RecentPosts />
+      </aside>
+    </div>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+/**
+ * The contact form, submitted through OpenSendForm (CLAUDE.md D18). Adapted
+ * from ss_homepage's.
+ *
+ * osf.js upgrades the form in place: it submits with fetch, loads and renders
+ * Cloudflare Turnstile, shows error states and blocks a double submit. Without
+ * it the form still POSTs natively to `action`. Its output is styled in
+ * src/styles/osf.css. The script tag lives here, so only pages that render this
+ * component load it.
+ *
+ * osf.js has no redirect setting, so <contact-form> opens `successPath` when
+ * the script reports success (D37).
+ *
+ * The key is a public form identifier, not a secret.
+ */
+import '../../styles/osf.css';
+import FormField from './FormField.astro';
+import Button from '../content/Button.astro';
+
+export interface Field {
+  type: 'text' | 'email' | 'textarea';
+  name: string;
+  id: string;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+  autocomplete?: string;
+}
+
+interface Props {
+  /** OpenSendForm public form key. */
+  formKey: string;
+  /** OpenSendForm origin. */
+  serviceUrl: string;
+  fields: Field[];
+  submitLabel: string;
+  /** Page to open once a message has been sent. */
+  successPath: string;
+}
+
+const { formKey, serviceUrl, fields, submitLabel, successPath } = Astro.props;
+---
+
+<contact-form class="block max-w-[var(--width-form)]" data-success={successPath}>
+  <form
+    action={`${serviceUrl}/v1/form/${formKey}/submit`}
+    method="post"
+    data-osf-key={formKey}
+    data-osf-url={serviceUrl}
+    class="flex flex-col gap-[var(--space-field-y)]"
+  >
+    {fields.map((field) => <FormField {...field} />)}
+
+    {/* Honeypot, exactly as OpenSendForm specifies it. */}
+    <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+    <Button type="submit" tone="blue">{submitLabel}</Button>
+  </form>
+</contact-form>
+
+<script is:inline src={`${serviceUrl}/embed/osf.js?v=0.2.1`} defer></script>
+
+<script>
+  class ContactFormElement extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('osf:success', (event) => {
+        const path = this.dataset.success;
+        if (!path) return;
+        // So that going Back does not offer the sent message again.
+        (event.target as HTMLFormElement).reset();
+        window.location.assign(path);
+      });
+    }
+  }
+
+  customElements.define('contact-form', ContactFormElement);
+</script>

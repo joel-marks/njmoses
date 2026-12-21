@@ -1,7 +1,8 @@
 ---
 /**
  * Two bands: the contact block beside the hashtags, then the copyright line.
- * Nothing is linked, as on the live site. The copyright line is the one piece
+ * The only link is the web services credit (CLAUDE.md D39): the contact block
+ * is plain text, as on the live site. The copyright line is the one piece
  * of content the floating back-to-top button can reach, so below 981px the
  * bottom band reserves the button's height (CLAUDE.md D13).
  */
@@ -11,9 +12,10 @@ interface Props {
   contact: { company: string; phones: string[]; email: string };
   tags: string[];
   copyright: string;
+  credit: { name: string; href: string };
 }
 
-const { contact, tags, copyright } = Astro.props;
+const { contact, tags, copyright, credit } = Astro.props;
 ---
 
 <footer class="w-full text-on-footer">
@@ -32,7 +34,9 @@ const { contact, tags, copyright } = Astro.props;
 
   <div class="bg-footer-strong pt-4 pb-[calc(var(--space-float)*2+var(--size-float))] lg:pb-4">
     <Container>
-      <p class="m-0 text-center text-xs text-on-footer-muted lg:text-start">{copyright}</p>
+      <p class="m-0 text-center text-xs text-on-footer-muted lg:text-start">
+        {copyright}<a class="text-on-footer no-underline hover:underline" href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a>
+      </p>
     </Container>
   </div>
 </footer>

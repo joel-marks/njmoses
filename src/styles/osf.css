@@ -1,0 +1,56 @@
+/*
+ * Token styling for what OpenSendForm's osf.js renders (CLAUDE.md D18).
+ *
+ * osf.js injects its own unlayered <style> at runtime, after this file. These
+ * rules therefore stay out of any @layer and are scoped under `.osf-root` so
+ * they win on specificity. The Turnstile widget's insides are a cross-origin
+ * iframe and cannot be styled; only its box is placed here.
+ */
+
+.osf-root {
+  --osf-error: var(--color-error);
+  --osf-radius: var(--radius);
+  --osf-accent: var(--color-accent);
+  --osf-on-accent: var(--color-on-accent);
+  --osf-surface: var(--color-surface);
+  --osf-border: var(--color-border-card);
+}
+
+/*
+ * A successful send goes to /success/, so the script's own confirmation is not
+ * shown first (D37). Only while <contact-form> is running: if it is not, the
+ * confirmation is the visitor's only feedback.
+ */
+contact-form:defined .osf-overlay,
+contact-form:defined .osf-submitted {
+  display: none;
+}
+
+.osf-root .osf-cf {
+  margin: 0 0 var(--space-field-y);
+}
+
+/* The widget is a fixed 300px, wider than the form below about 375px. Centred,
+ * it spills evenly into the page padding instead of off one edge. */
+@media (max-width: 374px) {
+  .osf-root .osf-cf {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.osf-root .osf-form-error,
+.osf-root .osf-field-error {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-field);
+  line-height: var(--text-field--line-height);
+}
+
+.osf-root .osf-form-error {
+  margin: 0;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+}
+
+.osf-root .osf-field-error {
+  margin: calc(var(--spacing) * 2) 0 0;
+}

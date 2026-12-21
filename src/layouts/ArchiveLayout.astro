@@ -1,0 +1,34 @@
+---
+/**
+ * The category and author pages, which are the same: a list of the posts with
+ * the recent posts on the left from 981px and underneath below it.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/layout/Container.astro';
+import PostTeaserList from '../components/cards/PostTeaserList.astro';
+import RecentPosts from '../components/blog/RecentPosts.astro';
+
+interface Props {
+  /** The archive's name, for the browser title and the screen-reader heading. */
+  heading: string;
+  path: string;
+}
+
+const { heading, path } = Astro.props;
+---
+
+<BaseLayout title={`${heading} | NJMoses Coaching`} path={path}>
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-[var(--width-sidebar)_minmax(0,1fr)] lg:gap-x-[var(--space-module)]">
+      <div class="min-w-0 py-[var(--space-section-sm)] md:py-[var(--space-section)] lg:col-start-2 lg:row-start-1">
+        {/* The live pages have no heading (D36). */}
+        <h1 class="sr-only">{heading}</h1>
+        <PostTeaserList variant="plain" />
+      </div>
+
+      <aside class="border-border py-[var(--space-section-sm)] md:py-[var(--space-section)] lg:col-start-1 lg:row-start-1 lg:border-r lg:pr-[var(--space-sidebar-pad)]">
+        <RecentPosts />
+      </aside>
+    </div>
+  </Container>
+</BaseLayout>

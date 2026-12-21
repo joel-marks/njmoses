@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from '@tailwindcss/vite';
+import { linkCards } from './src/lib/link-cards.mjs';
 
 /** @type {['latin', 'latin-ext']} */
 const subsets = ['latin', 'latin-ext'];
@@ -40,6 +42,9 @@ export default defineConfig({
       display: 'swap',
     },
   ],
+
+  // GFM stays on (CLAUDE.md, locked stack).
+  markdown: { processor: satteri({ hastPlugins: [linkCards()] }) },
 
   vite: { plugins: [tailwindcss()] },
 });

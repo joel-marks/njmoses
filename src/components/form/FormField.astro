@@ -1,0 +1,39 @@
+---
+/**
+ * One labelled field. The label is visible, as on the live site: to the left of
+ * its field from 981px, above it below that.
+ */
+import type { Field } from './ContactForm.astro';
+
+type Props = Field;
+
+const { type, name, id, label, placeholder, required = false, rows = 8, autocomplete } = Astro.props;
+
+const field = [
+  'block w-full min-h-[var(--size-tap)] rounded border border-border-field bg-surface px-3 py-2',
+  'font-body text-field text-fg placeholder:text-placeholder',
+];
+---
+
+<div class="grid grid-cols-1 gap-y-2 lg:grid-cols-[var(--width-label)_minmax(0,1fr)]">
+  <label for={id} class="lg:pt-[var(--space-label-top)]">{label}</label>
+
+  {/* The wrapper keeps osf.js's error message under the field, not in the label column. */}
+  <div>
+    {
+      type === 'textarea' ? (
+        <textarea id={id} name={name} rows={rows} placeholder={placeholder} required={required} class:list={field} />
+      ) : (
+        <input
+          type={type}
+          id={id}
+          name={name}
+          placeholder={placeholder}
+          required={required}
+          autocomplete={autocomplete}
+          class:list={field}
+        />
+      )
+    }
+  </div>
+</div>

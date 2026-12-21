@@ -17,7 +17,12 @@ export const SITE_LOCALE = 'en-GB';
  */
 export const OPENSENDFORM_FORM_ID = 'osf_c8f09d4ba93f0e2d499a4c46930be4cf';
 
+export const OPENSENDFORM_URL = 'https://app.opensendform.com';
+
 export const CONTACT_PATH = '/contact/';
+export const SUCCESS_PATH = '/success/';
+export const CATEGORY_PATH = '/category/coaching/';
+export const AUTHOR_PATH = '/author/njmoses/';
 
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
@@ -46,5 +51,14 @@ export const footerTags = [
   '#onlinecoach',
 ];
 
-/** The first year is derived at build time (D14). The photo credit is fixed text. */
-export const copyright = `©${new Date().getFullYear()} | Carbon neutral hosting | Cover image ©2024 Nina Swart`;
+/**
+ * The first year is derived at build time (D14). The photo credit is fixed
+ * text. The line ends with the web services credit (D39), whose name is the
+ * link below; the live site's hosting claim is gone (D40).
+ */
+export const copyright = `©${new Date().getFullYear()} | Cover image ©2024 Nina Swart | web services `;
+
+export const webCredit = {
+  name: 'Joel Marks',
+  href: 'https://www.linkedin.com/in/joelbmarks/',
+};

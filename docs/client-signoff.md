@@ -2,17 +2,17 @@
 
 A plain-English list of where the new website will look or behave differently from the current njmoses.com. Every other word is copied exactly, including typos, which are listed in ISSUES.md.
 
-**Draft, 2026-12-20.** Joel has agreed every item below for the build. The home page is built; the other pages follow. The list goes to Nicolette when the site is complete.
+**Draft, 2026-12-20.** Joel has agreed every item below for the build. All ten pages are built. The list goes to Nicolette after Joel has tested the site.
 
 ## Wording
 
 ### 1. The contact form works
 
-**What changes:** Messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording, and visitors then see your existing "Success" page. All three fields must be filled in. The small envelope picture beside "Email" goes.
+**What changes:** The form now works: messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording. All three fields must be filled in. After a successful send, the visitor is taken to your existing "Success" page. The small envelope picture beside "Email" goes.
 
 **Why:** The form on the current site was never connected, so no message sent through it has reached you.
 
-**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The site has no privacy notice. One that mentions both would be a good idea.
+**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The site has no privacy notice, and we recommend adding one that mentions both. A visitor with JavaScript switched off can still send a message, but sees OpenSendForm's own confirmation page instead of yours.
 
 **Approved / Revert:** ______________________
 
@@ -128,10 +128,47 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Approved / Revert:** ______________________
 
+## The list beside your articles
+
+### 15. A clearer font for the article titles at the side
+
+**What changes:** The short list of article titles beside your articles uses the same font as the rest of the site.
+
+**Why:** It is in a very thin font from your computer's system today, which is hard to read and differs from one device to another.
+
+**Approved / Revert:** ______________________
+
+## The footer
+
+### 16. A web services credit
+
+**What changes:** The last line of every page ends with "| web services Joel Marks". "Joel Marks" links to Joel's LinkedIn profile, which opens in a new tab.
+
+**Why:** Joel asked for the credit.
+
+**Approved / Revert:** ______________________
+
+### 17. "Carbon neutral hosting" removed
+
+**What changes:** The phrase goes from the last line of every page.
+
+**Why:** Joel asked for it to be removed. It described the current host.
+
+**Approved / Revert:** ______________________
+
+## The Profile page
+
+### 18. Your portrait on the Profile page
+
+**What changes:** The photo of you from the home page also appears on the Profile page, under your name in the left column. Today that column is empty below the name.
+
+**Why:** The empty column looked unfinished next to the long text.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
-- **"Carbon neutral hosting"** in the footer describes the current host. Should it stay after the move?
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
 - **Two links lead to error pages:** nxtwell.com in the Unlocking Wellness article, and the health24 link on "Useful links".

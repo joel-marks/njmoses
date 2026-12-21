@@ -28,6 +28,7 @@ Token names follow ss_homepage's `src/styles/tokens.css` wherever the role is th
 | `#bbbbbb`, `#ced4da` | form field borders | `--color-border-field` | `#949494` |
 | `#6c757d` | placeholder text | `--color-placeholder` | same (4.69:1) |
 | `#808080` | rule in posts | `--color-rule` | same |
+| none (the live form shows no errors) | contact form error messages | `--color-error` | `#b00020`, the `osf.js` default |
 
 ## 2. Contrast (D4)
 
@@ -102,8 +103,15 @@ The longest words fit the 312px column at 390px: "Transformative" in Cinzel is 8
 | Space between stacked modules 30px | `--space-module` | 30px |
 | Button padding | `--space-button-x`, `--space-button-y` | 1.1em, 0.42em |
 | Post text, 817px wide | `--measure-reading` | 60ch (D30) |
+| Post line height, 1.2 | `--leading-reading` | 1.6 (D30) |
+| Sidebar, and the space inside its rule | `--width-sidebar`, `--space-sidebar-pad` | 224px, 22px |
+| Short separator in a post | `--width-rule-short` | 100px |
+| Embed card, 600px | `--width-link-card` | 600px |
 | Step icons, 49px | `--size-marker-w`, `--size-marker-h` | 48 × 3px line (D27) |
 | Contact form 60% | `--width-form` | 648px |
+| Form label column, 113px of the 648px | `--width-label` | 113px, from 981px |
+| Form fields 16 to 19px apart | `--space-field-y` | 16px |
+| Label level with its field's text | `--space-label-top` | 11px |
 | Badge image 450px | `--width-badges` | 450px, never wider than the column |
 | Portrait 76% of its column (183px) | `--width-portrait` | 183px from 981px; `--width-portrait-sm`, 76% of the column, below |
 

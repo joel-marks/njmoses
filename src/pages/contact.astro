@@ -1,0 +1,62 @@
+---
+/**
+ * Contact. The live form never worked (ISSUES.md); this one sends through
+ * OpenSendForm (CLAUDE.md D18). Labels, placeholders and button are the live
+ * ones; "(Powered by Un-static Forms)" is gone (D29).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Prose from '../components/content/Prose.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import ContactForm, { type Field } from '../components/form/ContactForm.astro';
+
+import { CONTACT_PATH, OPENSENDFORM_FORM_ID, OPENSENDFORM_URL, SUCCESS_PATH } from '../data/site';
+
+const fields: Field[] = [
+  {
+    type: 'text',
+    name: 'name',
+    id: 'contact-name',
+    label: 'Name',
+    placeholder: 'Please enter your name',
+    required: true,
+    autocomplete: 'name',
+  },
+  {
+    type: 'email',
+    name: 'email',
+    id: 'contact-email',
+    label: 'Email',
+    placeholder: 'Email',
+    required: true,
+    autocomplete: 'email',
+  },
+  {
+    type: 'textarea',
+    name: 'message',
+    id: 'contact-message',
+    label: 'Message',
+    required: true,
+  },
+];
+---
+
+<BaseLayout title="Contact | NJMoses Coaching" path={CONTACT_PATH}>
+  <Section>
+    <SectionHeading level={1} size="3xl" class="mb-[var(--space-title-gap)]">Contact</SectionHeading>
+    <Prose>
+      <p>
+        Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can.
+      </p>
+    </Prose>
+    <div class="mt-[var(--space-row-y)]">
+      <ContactForm
+        formKey={OPENSENDFORM_FORM_ID}
+        serviceUrl={OPENSENDFORM_URL}
+        fields={fields}
+        submitLabel="Send"
+        successPath={SUCCESS_PATH}
+      />
+    </div>
+  </Section>
+</BaseLayout>

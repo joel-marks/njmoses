@@ -63,6 +63,11 @@ function hasSource(route) {
 const PAGES = ALL.filter((p) => hasSource(p.route));
 const SKIPPED = ALL.filter((p) => !hasSource(p.route));
 
+const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
+const ARCHIVES = ['category-coaching', 'author-njmoses'];
+
+const YEAR = new Date().getFullYear();
+
 /**
  * Strings present on exactly one side, each with the decision that put it
  * there. `pages` limits an entry to those pages; without it, it applies
@@ -72,11 +77,22 @@ const SKIPPED = ALL.filter((p) => !hasSource(p.route));
 const EXPECTED = {
   /** In the build, not on the live site. */
   added: [
+    // The footer's last line without the hosting claim (D40) and with the web
+    // services credit, whose name is a link and so its own text node (D39).
+    { text: `©${YEAR} | Cover image ©2024 Nina Swart | web services`, count: 1 },
+    { text: 'Joel Marks', count: 1 },
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
+    // The archives' heading for screen readers (D36).
+    { text: 'Coaching', count: 1, pages: ['category-coaching'] },
+    { text: 'Nicolette Moses', count: 1, pages: ['author-njmoses'] },
+    // The link card's site name, which the live page shows inside an iframe (D31).
+    { text: 'Sarafina Magazine', count: 1, pages: ['useful-links'] },
   ],
   /** On the live site, not in the build. */
   removed: [
+    // The footer's last line as the live site has it (D39, D40).
+    { text: `©${YEAR} | Carbon neutral hosting | Cover image ©2024 Nina Swart`, count: 1 },
     // Hidden label of Divi's mobile menu (D19).
     { text: 'Select Page', count: 1 },
     // Letters of the icon font above the four steps (D19, D27).
@@ -84,6 +100,18 @@ const EXPECTED = {
     { text: 'w', count: 1, pages: ['home'] },
     { text: '\u{e102}', count: 1, pages: ['home'] },
     { text: 'l', count: 1, pages: ['home'] },
+    // The line crediting the old form service (D29): its three text nodes, and
+    // the line as a whole.
+    { text: '(Powered by', count: 1, pages: ['contact'] },
+    { text: 'Un-static Forms', count: 1, pages: ['contact'] },
+    { text: ')', count: 1, pages: ['contact'] },
+    { text: '(Powered by Un-static Forms)', count: 1, pages: ['contact'] },
+    // Comments and the separator before them (D28), and the meta line as a whole.
+    { text: '0 comments', count: 1, pages: POSTS },
+    { text: '|', count: 1, pages: POSTS },
+    { text: 'by Nicolette Moses | Nov 19, 2024 | Coaching | 0 comments', count: 1, pages: POSTS },
+    // The search box's label and button (D28).
+    { text: 'Search', count: 2, pages: [...POSTS, ...ARCHIVES] },
   ],
 };
 
@@ -185,7 +213,7 @@ for (const { slug, dist } of PAGES) {
   // text rather than in an identical element.
   const liveBlocks = live.blocks.map(currentYear);
   for (const t of withoutDeclared(liveBlocks, EXPECTED.removed, slug))
-    if (!currentYear(built.running).includes(t)) problems.push(`spacing   : ${JSON.stringify(t)}`);
+    if (!built.running.includes(t)) problems.push(`spacing   : ${JSON.stringify(t)}`);
 
   if (live.title !== built.title)
     problems.push(`title     : ${JSON.stringify(live.title)} → ${JSON.stringify(built.title)}`);
