@@ -97,7 +97,7 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
   - *Collection:* Markdown with typed frontmatter: `title`, `description` (at most 160 characters; the card excerpt and the meta description), `pubDate`, `updatedDate`, `heroImage`, `heroAlt`, `tags`, plus `video` for "Useful links". Newest first, then by title.
   - *Lists:* `/articles/`, `/category/<tag>/` (one page per tag) and `/author/njmoses/` share `ArchiveLayout`, a grid of `PostCard`s. The title's link covers the card. All three have a visible `<h1>`.
   - *Posts:* photo, title, author, date, reading time (200 words a minute) and tag, body at 60ch, author box, previous and next post, then a "Get in touch" band to `/#contact`. No sidebar.
-  - *Post photos are placeholders.* Neither live post had an image, so both use the home page photo until Nicolette supplies her own.
+  - *Post photos.* Neither live post had an image. Unlocking Wellness has the theatre seats Joel supplied (D52); "Useful links" uses the home page photo as a placeholder.
   - Dates keep the live format ("Nov 19, 2024").
 
 - **D46. nxtwell removed.** Its one mention, in the credit line of the Unlocking Wellness post, is gone with its link and separator. No post was about it, so nothing was deleted or redirected. `reference/` and `docs/inventory.raw.json` keep it: they record the old site.
@@ -116,6 +116,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 - **D50. Proofreading.** docs/proofread.md lists suggestions in British English. None is applied until Joel or Nicolette ticks it.
 
 - **D51. New portrait** *(scoped exception to rule 5)*. Joel, 2026-12-21: `nicolette-moses-portrait.jpeg` replaces the old photo everywhere: `/profile/`, the author box, the home page quote and the `Person` data. New alt text, for sign-off. The old file is deleted.
+
+- **D52. Unlocking Wellness photo** *(scoped exception to rule 5)*. Joel, 2026-12-21: `theatre-seats-pexels-35657609.jpg`, from Pexels, heads the post, its card and its link preview. Kept whole; the crops are made by CSS and `astro:assets`. The live credit line still names Unsplash: a correction is proposed in docs/proofread.md.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

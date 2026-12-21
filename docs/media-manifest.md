@@ -19,10 +19,11 @@ Measured in the build of 2026-12-21 (CLAUDE.md D49).
 | --- | --- | --- | --- | --- |
 | `4785d0b3-….jpg` | 1280×853, 109 KB | the full width of the window | 1280 wide, 72 KB | **Too small.** Soft on screens wider than 1280px and on high-density ones. Ask for an original of 2560px or more |
 | `nicolette-moses-portrait.jpeg` | 941×940, 233 KB | 320px circle; up to about 600px on the home page below 981px | 941 wide, 32 KB | Right size |
+| `theatre-seats-pexels-35657609.jpg` (from Joel, 2026-12-21; Pexels photo 35657609) | 1280×843, 36 KB | 1080px, heading Unlocking Wellness | 1280 wide, 13 KB | Enough; 2160px would be sharper on high-density screens |
 | `ICF.png` | 1332×450, 481 KB | 450px | 900 wide, 10 KB | **Oversized file**, but only the small versions are served |
 | `NJMoses-logo.png` | 932×142, 26 KB | 331px | 662 wide, 3 KB | A little larger than needed; harmless |
 
-The hero photo also heads both posts and their cards, until they have photos of their own (D45).
+The hero photo also heads "Useful links" and its card, until it has a photo of its own (D45).
 
 ## In the media library but used on no captured page (not downloaded)
 

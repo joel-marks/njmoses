@@ -220,7 +220,7 @@ On a phone, a tap on the number starts the call.
 
 **New words:** "3 min read" and "1 min read", "Previous article", "Next article", "Read Nicolette’s profile", and, for screen readers only, "Work with Nicolette". The sentence about you is from your Profile page, and the one above the button is from your home page. The extracts are shorter: the first sentence of Unlocking Wellness, and "Some useful links to resources from around the internet."
 
-**We need from you:** a photo for each article. Neither had one, so both show the trees from your home page for now. The credit line under Unlocking Wellness ("Image credit, Unspash.") refers to a different picture, one we do not have. The trees are Nina Swart's photo.
+**We need from you:** a photo for "Useful links", which shows the trees from your home page for now. Unlocking Wellness has its own photo: see item 28.
 
 **Approved / Revert:** ______________________
 
@@ -283,6 +283,14 @@ It was the only mention on the site: there was none in any other page, image, im
 **What changes:** The new photo of you appears on the Profile page, in the box under each article, and beside the quote on the home page. Its description for screen readers is new too: see alt-text-review.md.
 
 **Why:** Joel supplied it.
+
+**Approved / Revert:** ______________________
+
+### 28. A photo for the Unlocking Wellness article, supplied by Joel
+
+**What changes:** The article, its card and its link preview show rows of red theatre seats instead of the trees.
+
+**Please decide:** the last line of the article still says "Image credit, Unspash.", but this photo comes from Pexels. We suggest "Image credit: Yunuen Zempoaltecatl, Pexels."
 
 **Approved / Revert:** ______________________
 

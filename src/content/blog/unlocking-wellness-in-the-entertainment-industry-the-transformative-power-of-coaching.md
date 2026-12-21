@@ -2,8 +2,8 @@
 title: 'Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching'
 description: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.'
 pubDate: 2024-11-19
-heroImage: ../../assets/images/4785d0b3-c6e3-455c-9e54-08d43100300f.jpg
-heroAlt: Sun rays shining through a row of tall trees onto misty grass.
+heroImage: ../../assets/images/theatre-seats-pexels-35657609.jpg
+heroAlt: Rows of empty red theatre seats, half in shadow.
 tags: [Coaching]
 ---
 

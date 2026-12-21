@@ -46,7 +46,7 @@ Tick the ones to apply. For the testimonials, please ask the person who wrote th
 | 38 | Unlocking Wellness post | industries like entertainment where rigorous schedules | industries like entertainment, where rigorous schedules | punctuation | |
 | 39 | Unlocking Wellness post | well-being | wellbeing | consistency: "wellbeing" on the home page (three times in this post) | |
 | 40 | Unlocking Wellness post | the first step toward change | the first step towards change | consistency: British spelling | |
-| 41 | Unlocking Wellness post | Image credit, Unspash. | Image credit: Unsplash. | typo: name; punctuation. No image from Unsplash is shown, so the credit could go | |
+| 41 | Unlocking Wellness post | Image credit, Unspash. | Image credit: Yunuen Zempoaltecatl, Pexels. | **Wrong credit:** the photo on the post now comes from Pexels. Name taken from the file name; please check | |
 | 42 | `/useful-links/` | https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109 | Remove, or replace with a working address | consistency: the page no longer exists (ISSUES.md) | |
 | 43 | `/useful-links/` | https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social | How Great Coaches Ask, Listen, and Empathize, as the text of the link | consistency: the two cards above show titles, not addresses. Check the title | |
 | 44 | Both posts and all lists | Nov 19, 2024 | 19 November 2024 | consistency: British date | |
@@ -57,4 +57,3 @@ Tick the ones to apply. For the testimonials, please ask the person who wrote th
 ## Not language, but worth a look
 
 - The Certified Integral Coach badge says "through 2020". Is there a newer one?
-- The credit line under Unlocking Wellness names Unsplash, but the photo now at the top of that post is Nina Swart’s (docs/client-signoff.md, item 22).

@@ -17,4 +17,5 @@ Written 2026-12-20 under CLAUDE.md D3. Alt text describes an image to people usi
 ## Added in redesign round 1
 
 - The portrait is reused, cropped to a circle, on `/profile/` (same alt text) and in the author box under each article (empty alt, because your name is right beside it).
-- The photo of the trees now also heads both articles: "Sun rays shining through a row of tall trees onto misty grass." On the article cards its alt is empty, because the card's title says where the link goes.
+- The Unlocking Wellness article opens with a new photo: "Rows of empty red theatre seats, half in shadow."
+- The photo of the trees now also heads "Useful links": "Sun rays shining through a row of tall trees onto misty grass." On the article cards its alt is empty, because the card's title says where the link goes.
