@@ -230,6 +230,14 @@ It was the only mention on the site: there was none in any other page, image, im
 
 **Approved / Revert:** ______________________
 
+### 24. Testimonials as cards
+
+**What changes:** Each testimonial sits in its own card with a large purple quote mark. The name and the role are on two lines, so "— Ben Pienaar, Theatre Maker" becomes "Ben Pienaar" with "Theatre Maker" below it. The quote on the home page shows its name and role the same way. The testimonials themselves do not change.
+
+**Why:** It is clearer who said what.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.

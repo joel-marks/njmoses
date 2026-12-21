@@ -1,59 +1,51 @@
 ---
+/** Testimonials: cards in rows of two from 768px (CLAUDE.md D47). */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/layout/Section.astro';
-import Row from '../components/layout/Row.astro';
-import Col from '../components/layout/Col.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
-import TestimonialCard from '../components/cards/TestimonialCard.astro';
+import TestimonialCard, { type Testimonial } from '../components/cards/TestimonialCard.astro';
 
-const left = [
+const testimonials: Testimonial[] = [
   {
     quote: [
       "Since starting the coaching programme I’ve become more focused.",
       "I have grown more confident in engaging with people, both personally and professionally. Being coached by Nicolette has equipped me with some valuable tools to navigate a sense of control in the uncertain times of the pandemic.",
       "Coaching has helped me to work proactively to construct adaptable approaches to my transitory environments.",
     ],
-    attribution: "— Ben Pienaar, Theatre Maker",
-    spaced: true,
+    name: 'Ben Pienaar',
+    role: 'Theatre Maker',
+  },
+  {
+    quote: [
+      "… being coached was a clarification so that I can take the steps to move on from stagnation to progress. I found your coaching style matched that well for me. And the no -nonsense approach with its core of encouragement to do practical things, and take actual steps was immensely helpful and valuable.",
+      "I have achieved a much required sense of purpose as a result of the above but also as a result of doing a skills/career audit that has moved me from inactivity to pro-activity. And there have been positive results from taking such action.",
+    ],
+    name: 'Gillian Mitchell',
+    role: 'Consultant',
   },
   {
     quote: [
       "It was an incredible experience – I wasn’t sure what to expect and it turned out to be a delightful and insightful space that was somewhere between friendly therapy, chatting to your best friend, and getting amazing professional insights.",
       "… you managed a full sweep of my emotional states with grace, humour, integrity, insight and a whole lot of fun.",
     ],
-    attribution: "— Carla Tsampiras, Associate Professor, UCT",
-  },
-];
-
-const right = [
-  {
-    quote: [
-      "… being coached was a clarification so that I can take the steps to move on from stagnation to progress. I found your coaching style matched that well for me. And the no -nonsense approach with its core of encouragement to do practical things, and take actual steps was immensely helpful and valuable.",
-      "I have achieved a much required sense of purpose as a result of the above but also as a result of doing a skills/career audit that has moved me from inactivity to pro-activity. And there have been positive results from taking such action.",
-    ],
-    attribution: "— Gillian Mitchell, Consultant",
+    name: 'Carla Tsampiras',
+    role: 'Associate Professor, UCT',
   },
   {
     quote: [
       "“You listened and listened and then only after several questions did you provide me with your views. What I found most enlightening was that through our discussions I realised how to improve.”",
     ],
-    attribution: "— Amanda Guma, Dance Maker",
-    spaced: true,
+    name: 'Amanda Guma',
+    role: 'Dance Maker',
   },
 ];
 ---
 
 <BaseLayout title="Testimonials | NJMoses Coaching" path="/testimonials/">
   <Section>
-    <SectionHeading level={1} size="3xl" align="center" class="mb-[var(--space-band)]">Testimonials</SectionHeading>
-    <Row cols={[1, 1]}>
-      {
-        [left, right].map((column) => (
-          <Col class="flex flex-col gap-y-[var(--space-module)]">
-            {column.map((t) => <TestimonialCard variant="plain" {...t} />)}
-          </Col>
-        ))
-      }
-    </Row>
+    <SectionHeading level={1} size="3xl" align="center" class="mb-[var(--space-row-y)]">Testimonials</SectionHeading>
+    <div class="grid grid-cols-1 gap-[var(--space-module)] md:grid-cols-2">
+      {testimonials.map((testimonial) => <TestimonialCard {...testimonial} />)}
+    </div>
   </Section>
 </BaseLayout>

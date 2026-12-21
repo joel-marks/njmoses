@@ -1,34 +1,108 @@
 ---
 /**
- * A testimonial, in two flavours:
+ * A testimonial (CLAUDE.md D47): the words, then the name and, on its own line,
+ * the role.
  *
- * `band`  the home page's large quote on the purple band.
- * `plain` /testimonials/: the text with its live line breaks, then a bold name.
- *         No quote mark is added.
+ * `card` /testimonials/: outlined, as tall as its row, lifting on hover, with a
+ *        large quote mark drawn by CSS and hidden from screen readers.
+ * `band` the home page's large quote on the purple band. It has no mark: the
+ *        text brings its own.
  */
-interface Props {
+export interface Testimonial {
   /** One string per line of the live text. */
-  quote: string | string[];
-  attribution: string;
-  variant?: 'band' | 'plain';
-  /** A paragraph gap before the name, which some live testimonials have. */
-  spaced?: boolean;
+  quote: string[];
+  name: string;
+  role: string;
 }
 
-const { quote, attribution, variant = 'band', spaced = false } = Astro.props;
-const lines = Array.isArray(quote) ? quote : [quote];
-const plain = variant === 'plain';
+interface Props extends Testimonial {
+  variant?: 'card' | 'band';
+}
+
+const { quote, name, role, variant = 'card' } = Astro.props;
 ---
 
-<figure class:list={['m-0', plain && 'leading-[var(--leading-loose)]']}>
+<figure class:list={['m-0', `testimonial-${variant}`]}>
+  {variant === 'card' && <span class="quote-mark" aria-hidden="true"></span>}
   <blockquote class="m-0">
-    <p class:list={['m-0', !plain && 'text-4xl']}>
-      {lines.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}
+    <p class:list={['m-0', variant === 'band' ? 'text-4xl' : 'leading-[var(--leading-reading)]']}>
+      {quote.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}
     </p>
   </blockquote>
-  <figcaption
-    class:list={['text-body', !plain && 'mt-[var(--space-module)]', plain && 'leading-[inherit]', spaced && 'mt-[var(--space-paragraph)]']}
-  >
-    {plain ? <strong>{attribution}</strong> : attribution}
+  <figcaption>
+    <span class="name">{name}</span>
+    <span class="role">{role}</span>
   </figcaption>
 </figure>
+
+<style>
+  figure {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-card {
+    height: 100%;
+    padding: var(--space-testimonial);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-card);
+    transition:
+      transform var(--duration-chrome) var(--ease-chrome),
+      box-shadow var(--duration-chrome) var(--ease-chrome);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(calc(-1 * var(--size-lift)));
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-card:hover {
+      transform: none;
+    }
+  }
+
+  /* The glyph fills only the top of its em box, so the box is cropped to it. */
+  .quote-mark {
+    display: block;
+    height: 0.42em;
+    margin-block-end: var(--space-title-gap);
+    color: var(--color-brand);
+    font-family: var(--font-heading);
+    font-size: var(--size-quote-mark);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .quote-mark::before {
+    content: '\201C';
+  }
+
+  /* Names line up along the foot of a row of cards. */
+  figcaption {
+    margin-block-start: auto;
+    padding-block-start: var(--space-module);
+  }
+
+  .name,
+  .role {
+    display: block;
+  }
+
+  .name {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+
+  .role {
+    margin-block-start: 4px;
+    font-size: var(--text-field);
+  }
+
+  .testimonial-band .name {
+    color: inherit;
+  }
+</style>

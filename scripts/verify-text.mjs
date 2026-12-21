@@ -74,6 +74,15 @@ const SKIPPED = ALL.filter((p) => !hasSource(p.route) && !MOVED[p.slug]);
 
 const POSTS = ['unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching', 'useful-links'];
 const ARCHIVES = ['category-coaching', 'author-njmoses'];
+
+/** Testimonials: name and role are two lines, without the dash and comma between them (D47). */
+const PEOPLE = [
+  { name: 'Ben Pienaar', role: 'Theatre Maker', page: 'testimonials' },
+  { name: 'Carla Tsampiras', role: 'Associate Professor, UCT', page: 'testimonials' },
+  { name: 'Gillian Mitchell', role: 'Consultant', page: 'testimonials' },
+  { name: 'Amanda Guma', role: 'Dance Maker', page: 'testimonials' },
+  { name: 'Cas le Hane', role: 'Owner of Meeting Directors international MDi', page: 'home' },
+];
 const LISTS = ['articles', ...ARCHIVES];
 
 const YEAR = new Date().getFullYear();
@@ -94,6 +103,7 @@ const META_LINE = 'by Nicolette Moses | Nov 19, 2024 | Coaching';
 const EXPECTED = {
   /** In the build, not on the live site. */
   added: [
+    ...PEOPLE.flatMap(({ name, role, page }) => [name, role].map((text) => ({ text, count: 1, pages: [page] }))),
     // The footer's last line without the hosting claim (D40) and with the web
     // services credit, whose name is a link and so its own text node (D39).
     { text: `©${YEAR} | Cover image ©2024 Nina Swart | web services`, count: 1 },
@@ -125,6 +135,7 @@ const EXPECTED = {
   ],
   /** On the live site, not in the build. */
   removed: [
+    ...PEOPLE.map(({ name, role, page }) => ({ text: `— ${name}, ${role}`, count: 1, pages: [page] })),
     // The footer's last line as the live site has it (D39, D40).
     { text: `©${YEAR} | Carbon neutral hosting | Cover image ©2024 Nina Swart`, count: 1 },
     // Hidden label of Divi's mobile menu (D19).
@@ -276,7 +287,12 @@ for (const { slug, dist } of PAGES) {
   // Paragraph by paragraph. Markup differs (a live <p> may be a built <h2> or
   // <figcaption>), so each live block must appear in the built page's running
   // text rather than in an identical element.
-  const liveBlocks = live.blocks.map(currentYear);
+  // Two live testimonials have the name in the same paragraph as the quote: the
+  // rest of the paragraph is compared, and PEOPLE covers the name.
+  const names = PEOPLE.filter((p) => p.page === slug).map((p) => ` — ${p.name}, ${p.role}`);
+  const liveBlocks = live.blocks
+    .map(currentYear)
+    .map((block) => names.reduce((text, name) => (text.endsWith(name) ? text.slice(0, -name.length) : text), block));
   for (const t of withoutDeclared(liveBlocks, EXPECTED.removed, slug))
     if (!built.running.includes(t)) problems.push(`spacing   : ${JSON.stringify(t)}`);
 
