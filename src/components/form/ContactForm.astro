@@ -1,80 +1,39 @@
 ---
 /**
- * The contact form, submitted through OpenSendForm (CLAUDE.md D18). Adapted
- * from ss_homepage's.
- *
- * osf.js upgrades the form in place: it submits with fetch, loads and renders
- * Cloudflare Turnstile, shows error states and blocks a double submit. Without
- * it the form still POSTs natively to `action`. Its output is styled in
- * src/styles/osf.css. The script tag lives here, so only the home page,
- * which renders this component, loads it.
- *
- * osf.js has no redirect setting, so <contact-form> opens `successPath` when
- * the script reports success (D37).
- *
- * The key is a public form identifier, not a secret.
+ * OpenSendForm's snippet, verbatim (CLAUDE.md D53): the elements and attributes
+ * of docs/form-snippet.html, with classes for the dark band it sits on and the
+ * site's own "Email" label. Add nothing to it, and no script that touches it.
+ * No <style> here: Astro would add an attribute to every element. The key is a
+ * public form identifier, not a secret.
  */
 import '../../styles/osf.css';
-import FormField from './FormField.astro';
-import Button from '../content/Button.astro';
+import { OPENSENDFORM_FORM_ID, OPENSENDFORM_URL } from '../../data/site';
 
-export interface Field {
-  type: 'text' | 'email' | 'textarea';
-  name: string;
-  id: string;
-  label: string;
-  placeholder?: string;
-  required?: boolean;
-  rows?: number;
-  autocomplete?: string;
-}
-
-interface Props {
-  /** OpenSendForm public form key. */
-  formKey: string;
-  /** OpenSendForm origin. */
-  serviceUrl: string;
-  fields: Field[];
-  submitLabel: string;
-  /** Page to open once a message has been sent. */
-  successPath: string;
-  class?: string;
-}
-
-const { formKey, serviceUrl, fields, submitLabel, successPath, class: className } = Astro.props;
+const field = [
+  'mt-2 block w-full min-h-[var(--size-tap)] rounded-sm border border-border-field bg-surface-dark-raised px-3 py-2',
+  'font-body font-normal text-field text-on-accent',
+  'hover:border-on-accent focus:border-brand focus-visible:outline-brand',
+];
+const label = 'block text-field font-semibold';
 ---
 
-<contact-form class:list={['block max-w-[var(--width-form)]', className]} data-success={successPath}>
-  <form
-    action={`${serviceUrl}/v1/form/${formKey}/submit`}
-    method="post"
-    data-osf-key={formKey}
-    data-osf-url={serviceUrl}
-    class="flex flex-col gap-[var(--space-field-y)]"
-  >
-    {fields.map((field) => <FormField {...field} />)}
-
-    {/* Honeypot, exactly as OpenSendForm specifies it. */}
-    <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
-
-    <Button type="submit">{submitLabel}</Button>
-  </form>
-</contact-form>
-
-<script is:inline src={`${serviceUrl}/embed/osf.js?v=0.2.1`} defer></script>
-
-<script>
-  class ContactFormElement extends HTMLElement {
-    connectedCallback() {
-      this.addEventListener('osf:success', (event) => {
-        const path = this.dataset.success;
-        if (!path) return;
-        // So that going Back does not offer the sent message again.
-        (event.target as HTMLFormElement).reset();
-        window.location.assign(path);
-      });
-    }
-  }
-
-  customElements.define('contact-form', ContactFormElement);
-</script>
+<form
+  action={`${OPENSENDFORM_URL}/v1/form/${OPENSENDFORM_FORM_ID}/submit`}
+  method="post"
+  data-osf-key={OPENSENDFORM_FORM_ID}
+  data-osf-url={OPENSENDFORM_URL}
+  class="form flex max-w-[var(--width-form)] flex-col gap-[var(--space-field-y)]"
+>
+  <label class={label}>Email
+    <input type="email" name="email" required class:list={field} />
+  </label>
+  <label class={label}>Message
+    <textarea name="message" required class:list={[field, 'h-[calc(8lh+1rem)]']}></textarea>
+  </label>
+  <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
+  <button
+    type="submit"
+    class="cursor-pointer self-start rounded-sm border-0 bg-accent px-[var(--space-button-x)] py-[var(--space-button-y)] font-body text-button font-bold text-on-accent transition-[background-color] duration-[var(--duration-chrome)] hover:bg-accent-strong"
+  >Send</button>
+</form>
+<script is:inline src={`${OPENSENDFORM_URL}/embed/osf.js?v=0.2.1`} defer></script>

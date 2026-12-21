@@ -152,6 +152,8 @@ const EXPECTED = {
     { text: 'w', count: 1, pages: ['home'] },
     { text: '\u{e102}', count: 1, pages: ['home'] },
     { text: 'l', count: 1, pages: ['home'] },
+    // The form is OpenSendForm's snippet, which asks for no name (D53).
+    { text: 'Name', count: 1, pages: ['home'] },
     // The line crediting the old form service (D29): its three text nodes, and
     // the line as a whole.
     { text: '(Powered by', count: 1, pages: ['home'] },
