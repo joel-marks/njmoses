@@ -91,6 +91,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D43. Contact form on the home page** (replaces D20). The form is in the "Call +27 83 256 1104" section, the last of `/` (`ContactSection`, `id="contact"`): Joel, 2026-12-21, no section of its own. The Contact page's text stays; its heading and the "Get in touch" button, which would link to itself, go. The form follows the site's own styling: straight on the dark band, white labels above dark fields, purple focus, and the purple button instead of the live blue one. `osf.js` loads only there. The nav item "Contact" goes to `/#contact`. `NavScrollSpy`, from ss_refindyourway and made generic, highlights it on the home page. Scrolling is smooth, instant under reduced motion. The mobile menu closes when a link in it is followed. `/contact/` is a static redirect to `/#contact` (Astro `redirects`). `verify-text` compares its live text as part of the home page (`MOVED`) and checks the redirect.
 
+- **D44. Profile page.** The portrait (`Portrait.astro`) is a CSS circle of at most 320px with a 3px `--color-ring` and no shadow. The name line, verbatim, opens the right column. The five capitals labels become real `<h3>`s in bold. "Areas of expertise" are pills on `--color-surface-tint` (`Chips`). "Clients" are outlined tiles, each with a matched icon in a tinted circle (`IconTiles`): two columns from 768px, one below. The home page portrait keeps its shape.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

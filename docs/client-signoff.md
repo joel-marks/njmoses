@@ -190,6 +190,16 @@ Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
 
 **Approved / Revert:** ______________________
 
+### 21. A new look for the Profile page
+
+**What changes:** Your photo is round, with a thin ring and no shadow. Your name and title move to the top of the text beside it. "Areas of expertise" become rounded labels, and each of your clients gets a tile with a small icon. The section titles are bold. No words change.
+
+**Why:** Bullet lists hid two of the most useful parts of the page. Visitors can now take them in at a glance.
+
+**Worth knowing:** The clients keep your order: the three sectors first, then the three organisations.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.

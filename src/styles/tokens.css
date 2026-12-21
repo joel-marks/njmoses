@@ -90,6 +90,9 @@
 
   --color-surface: #ffffff;
   --color-surface-subtle: #eaeaea;
+  /* Accent at 12% on white: chips and icon discs (D44). */
+  --color-surface-tint: #ededfc;
+  --color-ring: #d1d1f6;
   --color-surface-dark: #2b2b2b;
   --color-surface-dark-raised: #383838;
   --color-footer: #222222;
@@ -117,6 +120,11 @@
   --space-header-x-sm: 5vw;
   --space-nav-x: 22px;
   --space-nav-underline-offset: 8px;
+  --space-chip-x: 16px;
+  --space-chip-y: 8px;
+  --space-chip-gap: 10px;
+  --space-tile: 16px;
+  --space-tile-gap: 14px;
   --space-float: 20px;
   /* In em of the button's own text, so both button sizes keep their shape. */
   --space-button-x: 1.1em;
@@ -148,9 +156,16 @@
   --size-hero-sm: 617px;
   --size-hero-md: 547px;
   --size-hero: 476px;
+  /* The round portrait: size on the profile page and in the author box, its
+   * ring, and the point of the photo that stays centred (D44). */
+  --size-portrait-lg: 320px;
+  --size-portrait-sm: 120px;
+  --size-ring: 3px;
+  --portrait-focus: 80% 50%;
   /* Icons (D41): in a tile, and above a step title (D42). */
   --size-icon: 28px;
   --size-icon-lg: 52px;
+  --size-icon-disc: 52px;
   /* ArrowCircle: `sm` circle, stroke and proportions. */
   --size-marker: 24px;
   --size-arrow-stroke-sm: 2px;
@@ -169,6 +184,7 @@
   /* Radii */
   --radius-sm: 3px;
   --radius: 4px;
+  --radius-card: 12px;
   --radius-portrait: 20%;
   --radius-pill: 100px;
 

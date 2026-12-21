@@ -1,0 +1,16 @@
+---
+/** Short labels as tinted pills that wrap (CLAUDE.md D44). */
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul role="list" class="m-0 flex list-none flex-wrap gap-[var(--space-chip-gap)] p-0">
+  {
+    items.map((item) => (
+      <li class="rounded-pill bg-surface-tint px-[var(--space-chip-x)] py-[var(--space-chip-y)] text-field text-heading-alt">{item}</li>
+    ))
+  }
+</ul>
