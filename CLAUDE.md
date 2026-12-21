@@ -52,7 +52,7 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 - **D15. One `<h1>` per page.** *Levels changed by D48.* On the home page "How Can I help you?" stays the `<h1>` and the other five become `<h2>`, styled as they look now. Structural only; no text changes.
 - **D16. All ten pages are rebuilt at their live URLs**, including `/success/`, `/category/coaching/` and `/author/njmoses/`. The two archives share one layout.
 - **D17. Shrinking header.** The header goes from 80px to 54px once scrolled, as on the live site. The sticky shell keeps a fixed height in the page, so nothing shifts (D7). `--nav-h` is the shrunk height.
-- **D18. Contact form.** OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped. The form ID is `OPENSENDFORM_FORM_ID` in `src/data/site.ts`, from Joel's snippet in `docs/form-snippet.html`, and is set nowhere else in the code.
+- **D18. Contact form.** *Fields, redirect and script replaced by D53.* OpenSendForm, with the reference's `ContactForm` and `osf.css`. Fields `name`, `email` and `message`, with the live labels and placeholders; button "Send"; then a redirect to `/success/`. `osf.js` has no redirect setting, so a small custom element listens for its `osf:success` event. `osf.js` handles Turnstile and fetches the site key itself. The envelope icon is dropped. The form ID is `OPENSENDFORM_FORM_ID` in `src/data/site.ts`, from Joel's snippet in `docs/form-snippet.html`, and is set nowhere else in the code.
 - **D19. Icon-font glyphs are not text.** The letters `v`, `w`, `l` and similar in the live HTML draw icons. They are not reproduced as text, and neither is the hidden "Select Page" label.
 - **D20. No scroll-spy.** *Replaced by D43.* No nav item links to an on-page anchor.
 - **D21. One content width**, 1080px, for pages, posts and footer. Leftovers of Bootstrap (a 1110px container and two 15px indents) are not reproduced.
@@ -74,8 +74,8 @@ Settled in planning, 2026-12-20. D25 onwards are Joel's answers to the plan's qu
 
 ### Contact form build
 
-- **D37. Redirect after sending.** ss_homepage has no redirect, so `<contact-form>` (in `ContactForm.astro`) listens for `osf:success`, resets the form and opens `/success/`. `osf.js` keeps its interface on, for the error messages; its success dialog and panel are hidden in `osf.css` while the element is defined. Without JavaScript the form posts to OpenSendForm, which shows its own confirmation page.
-- **D38. All three fields are required** *(scoped exception to rule 4)*. The live form requires none.
+- **D37. Redirect after sending.** *Superseded by D53.* ss_homepage has no redirect, so `<contact-form>` (in `ContactForm.astro`) listens for `osf:success`, resets the form and opens `/success/`. `osf.js` keeps its interface on, for the error messages; its success dialog and panel are hidden in `osf.css` while the element is defined. Without JavaScript the form posts to OpenSendForm, which shows its own confirmation page.
+- **D38. All three fields are required** *(superseded by D53)* *(scoped exception to rule 4)*. The live form requires none.
 
 ### Footer
 
@@ -118,6 +118,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 - **D51. New portrait** *(scoped exception to rule 5)*. Joel, 2026-12-21: `nicolette-moses-portrait.jpeg` replaces the old photo everywhere: `/profile/`, the author box, the home page quote and the `Person` data. New alt text, for sign-off. The old file is deleted.
 
 - **D52. Unlocking Wellness photo** *(scoped exception to rule 5)*. Joel, 2026-12-21: `theatre-seats-pexels-35657609.jpg`, from Pexels, heads the post, its card and its link preview. Kept whole; the crops are made by CSS and `astro:assets`. The credit line reads "Image credit: Yunuen Zempoaltecatl, Pexels." instead of "Image credit, Unspash.", approved by Joel the same day.
+
+- **D53. Use OSF's snippet verbatim** (supersedes D37 and D38, and D18's fields and custom element). Joel, 2026-12-21: the form failed on the live site. It is now OpenSendForm's official snippet, `docs/form-snippet.html`, in `ContactForm.astro`: email and message, both required, the honeypot, "Send", then `osf.js`. The only changes are class attributes and the label "Email" for the snippet's "Your email", as on the live site. No Name field, placeholders, custom element or other script touches the form, and there is one form and one `osf.js` tag on the page. OpenSendForm shows its own confirmation; `/success/` is still built but the form does not open it. `osf.css` keeps the token styling.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

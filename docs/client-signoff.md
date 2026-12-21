@@ -8,7 +8,7 @@ A plain-English list of where the new website will look or behave differently fr
 
 ### 1. The contact form works
 
-*The form has since moved to the home page: see item 20.*
+*The form has since moved to the home page (item 20) and been simplified (item 29).*
 
 **What changes:** The form now works: messages sent from the Contact page will reach you. The fields and the "Send" button keep their wording. All three fields must be filled in. After a successful send, the visitor is taken to your existing "Success" page. The small envelope picture beside "Email" goes.
 
@@ -293,6 +293,14 @@ It was the only mention on the site: there was none in any other page, image, im
 The last line of the article read "Image credit, Unspash." It now reads "Image credit: Yunuen Zempoaltecatl, Pexels."
 
 **Why:** The photo suits the article, and the credit names its photographer.
+
+**Approved / Revert:** ______________________
+
+### 29. The form asks for email and message only
+
+**What changes:** The "Name" box and the grey hints inside the boxes go. "Email" and "Message" must both be filled in. After a send, the visitor sees OpenSendForm's own confirmation and is not taken to your "Success" page, for now. This replaces those parts of item 1.
+
+**Why:** The form failed on the new site, so it now uses OpenSendForm's standard version with nothing added.
 
 **Approved / Revert:** ______________________
 

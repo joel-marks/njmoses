@@ -196,7 +196,6 @@ Added or changed on 2026-12-21 (CLAUDE.md D41 to D49). `tokens.css` has every va
 | `--color-accent-text` | `#4a4ac4` | link on the tint | 5.91 |
 | `--color-ring` | `#d1d1f6` | ring of the round portrait | decorative |
 | `--color-surface-dark-raised` | `#383838` | contact fields | white 11.73 |
-| `--color-placeholder-on-dark` | `#a8a8a8` | hints in those fields | 4.93 |
 | `--color-error` | `#ff9c9c` (was `#b00020`) | form errors on the dark band | 7.07 |
 | `--radius-card`, `--shadow-card`, `--space-card` | 12px, soft shadow, 20 to 28px | cards, tiles, photos in posts | |
 | `--size-icon`, `--size-icon-lg` | 28px, 52px | icons in tiles, above the steps | |

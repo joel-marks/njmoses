@@ -1,5 +1,5 @@
 /*
- * Token styling for what OpenSendForm's osf.js renders (CLAUDE.md D18).
+ * Token styling for what OpenSendForm's osf.js renders (CLAUDE.md D18, D53).
  *
  * osf.js injects its own unlayered <style> at runtime, after this file. These
  * rules therefore stay out of any @layer and are scoped under `.osf-root` so
@@ -14,16 +14,6 @@
   --osf-on-accent: var(--color-on-accent);
   --osf-surface: var(--color-surface-dark);
   --osf-border: var(--color-border-field);
-}
-
-/*
- * A successful send goes to /success/, so the script's own confirmation is not
- * shown first (D37). Only while <contact-form> is running: if it is not, the
- * confirmation is the visitor's only feedback.
- */
-contact-form:defined .osf-overlay,
-contact-form:defined .osf-submitted {
-  display: none;
 }
 
 .osf-root .osf-cf {
