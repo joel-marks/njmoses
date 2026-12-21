@@ -20,6 +20,8 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 
 ## Wording and typos (keep verbatim)
 
+Suggested corrections: docs/proofread.md (none applied).
+
 - `/profile/`: "INTERGRAL COACH®" (Integral).
 - `/`: "teacher and confidante, Now it’s time" (comma before a capital); the quote has no full stop.
 - `/`: "How Can I help you?" (capital C).

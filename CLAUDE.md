@@ -113,6 +113,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D49. Images.** Every image goes through `src/components/content/Photo.astro`: AVIF and WebP in several widths with `sizes`, a JPEG or PNG fallback, and width and height. Widths never exceed the original. The hero of `/` and of each post loads first with `fetchpriority="high"`. The logo is eager without the priority, because it is in view on every page. Everything else is lazy. Source and served sizes are in docs/media-manifest.md.
 
+- **D50. Proofreading.** docs/proofread.md lists suggestions in British English. None is applied until Joel or Nicolette ticks it.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

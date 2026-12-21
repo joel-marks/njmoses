@@ -280,6 +280,7 @@ It was the only mention on the site: there was none in any other page, image, im
 
 ## Suggestions, nothing changed
 
+- **Spelling and grammar:** 47 suggestions in proofread.md. Please tick the ones you want.
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
