@@ -102,7 +102,7 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D46. nxtwell removed.** Its one mention, in the credit line of the Unlocking Wellness post, is gone with its link and separator. No post was about it, so nothing was deleted or redirected. `reference/` and `docs/inventory.raw.json` keep it: they record the old site.
 
-- **D47. Testimonials** *(scoped exception to rule 1: punctuation)*. `/testimonials/` is a grid of outlined cards, two per row from 768px, equal in height, with a large CSS quote mark (`aria-hidden`) and a small lift on hover, off under reduced motion. Name and role are separate lines, so the live "— " and the first ", " go; the home page quote gets the same treatment. The reading order on phones is Ben, Gillian, Carla, Amanda, so that each card keeps its place on a computer.
+- **D47. Testimonials** *(scoped exception to rule 1: punctuation)*. `/testimonials/` is a grid of outlined cards, two per row from 768px, equal in height, with a soft shadow (`--shadow-card-rest`), a large CSS quote mark (`aria-hidden`) and a small lift on hover, off under reduced motion. Name and role are separate lines, so the live "— " and the first ", " go; the home page quote gets the same treatment. The reading order on phones is Ben, Gillian, Carla, Amanda, so that each card keeps its place on a computer.
 
 - **D48. Headings, search and sharing** (changes D15). Joel: a section without a visible title still has a heading.
   - *Headings:* one `<h1>` per page. `Section` takes `hiddenTitle` for an `<h2>` that only screen readers get, or `labelledby` for a visible one, and wires `aria-labelledby`. On the home page the four offers and the four steps are `<h3>`s under hidden `<h2>`s. No level is skipped.

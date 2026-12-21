@@ -195,6 +195,7 @@
   --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.1);
   --shadow-nav-scrolled: 0 0 7px rgb(0 0 0 / 0.1);
   --shadow-portrait: 10px 10px 10px rgb(0 0 0 / 0.3);
+  --shadow-card-rest: 0 4px 14px -4px rgb(0 0 0 / 0.16);
   --shadow-card: 0 10px 24px -10px rgb(0 0 0 / 0.25);
   --shadow-panel: 0 2px 5px rgb(0 0 0 / 0.1);
   --shadow-float: 0 4px 10px -2px rgb(0 0 0 / 0.14), 0 14px 30px -12px rgb(0 0 0 / 0.28);
