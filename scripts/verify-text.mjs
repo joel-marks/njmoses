@@ -108,6 +108,8 @@ const EXPECTED = {
     { text: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.', count: 1, pages: LISTS },
     { text: 'Some useful links to resources from around the internet.', count: 1, pages: ARCHIVES },
     { text: '|', count: 2, pages: ['articles'] },
+    // The credit line without nxtwell (D46).
+    { text: 'Author: Nicolette Moses | Image credit, Unspash.', count: 1, pages: [POSTS[0]] },
     // Under each post: author box, neighbouring post, contact band (D45). The
     // two long sentences are from /profile/ and the home page.
     { text: 'Nicolette Moses', count: 1, pages: POSTS },
@@ -146,6 +148,12 @@ const EXPECTED = {
     { text: '0 comments', count: 1, pages: POSTS },
     { text: '|', count: 1, pages: POSTS },
     { text: 'by Nicolette Moses | Nov 19, 2024 | Coaching | 0 comments', count: 1, pages: POSTS },
+    // The mention of nxtwell in the credit line (D46): its text nodes, and the
+    // line as a whole.
+    { text: 'Author: Nicolette Moses | Also posted on', count: 1, pages: [POSTS[0]] },
+    { text: 'nxtwell.com', count: 1, pages: [POSTS[0]] },
+    { text: '| Image credit, Unspash.', count: 1, pages: [POSTS[0]] },
+    { text: 'Author: Nicolette Moses | Also posted on nxtwell.com | Image credit, Unspash.', count: 1, pages: [POSTS[0]] },
     // The sidebar's link to the page itself; the link to the other post is now
     // the previous or next link (D45). The archives' sidebar had both.
     { text: 'Unlocking Wellness in the Entertainment Industry: The Transformative Power of Coaching', count: 1, pages: [POSTS[0], ...ARCHIVES] },

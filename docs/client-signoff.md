@@ -216,9 +216,23 @@ Agreed by Joel on 2026-12-21, for Nicolette to accept or revert.
 
 **Approved / Revert:** ______________________
 
+### 23. nxtwell removed
+
+**What changes:** The last line of the Unlocking Wellness article read "Author: Nicolette Moses | Also posted on nxtwell.com | Image credit, Unspash." It now reads "Author: Nicolette Moses | Image credit, Unspash."
+
+| File | Original text | Action |
+| --- | --- | --- |
+| `src/content/blog/unlocking-wellness-in-the-entertainment-industry-the-transformative-power-of-coaching.md` | "Also posted on nxtwell.com \| ", linked to `http://nxtwell.com` | Text and link removed |
+
+It was the only mention on the site: there was none in any other page, image, image description or page setting.
+
+**Why:** Joel asked for it. The link also led to an error page.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
-- **Two links lead to error pages:** nxtwell.com in the Unlocking Wellness article, and the health24 link on "Useful links".
+- **One link leads to an error page:** health24, on "Useful links".

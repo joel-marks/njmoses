@@ -100,6 +100,8 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
   - *Post photos are placeholders.* Neither live post had an image, so both use the home page photo until Nicolette supplies her own.
   - Dates keep the live format ("Nov 19, 2024").
 
+- **D46. nxtwell removed.** Its one mention, in the credit line of the Unlocking Wellness post, is gone with its link and separator. No post was about it, so nothing was deleted or redirected. `reference/` and `docs/inventory.raw.json` keep it: they record the old site.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

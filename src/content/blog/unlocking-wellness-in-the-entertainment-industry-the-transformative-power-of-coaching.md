@@ -32,4 +32,4 @@ By bringing awareness to these wellness issues, coaching can serve as a valuable
 
 ---
 
-Author: Nicolette Moses | Also posted on [nxtwell.com](http://nxtwell.com) | Image credit, Unspash.
+Author: Nicolette Moses | Image credit, Unspash.

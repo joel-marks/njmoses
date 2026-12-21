@@ -11,7 +11,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 ## Broken or odd links
 
 - `/contact/`: "Un-static Forms" has `href="Un-static Forms"`, which is a 404.
-- Unlocking Wellness post: "nxtwell.com" (`http://nxtwell.com`) returns 404.
+- Unlocking Wellness post: "nxtwell.com" (`http://nxtwell.com`) returns 404. Removed on 2026-12-21 (D46).
 - `/useful-links/`: the health24 link redirects to news24.com and returns 404.
 - Both posts: "0 comments" links to `#respond`, which does not exist.
 - `/success/` is linked from nowhere. It is the form's thank-you page, which the broken form cannot reach.
