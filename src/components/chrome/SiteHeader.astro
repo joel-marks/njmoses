@@ -4,7 +4,7 @@
  * window. Below 981px the nav collapses to a hamburger. Fills the height that
  * StickyHeader gives it; the logo shrinks with the bar (CLAUDE.md D17).
  */
-import { Image } from 'astro:assets';
+import Photo from '../content/Photo.astro';
 import PrimaryNav, { type NavItem } from './PrimaryNav.astro';
 import MobileNav from './MobileNav.astro';
 
@@ -23,7 +23,7 @@ const { logo, logoAlt, nav, currentPath, menuLabel } = Astro.props;
   class="relative flex h-full items-center justify-between gap-x-4 px-[var(--space-header-x-sm)] lg:px-[var(--space-header-x)]"
 >
   <a href="/" class="flex-none">
-    <Image src={logo} alt={logoAlt} loading="eager" class="logo" />
+    <Photo src={logo} alt={logoAlt} widths={[200, 331, 662]} sizes="(min-width: 981px) 331px, (min-width: 768px) 283px, 197px" eager class="logo" />
   </a>
 
   <nav aria-label="Primary" class="hidden lg:block">

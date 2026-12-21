@@ -89,7 +89,18 @@ for (const [route, doc] of pages) {
   if (types.join() !== wanted.join()) fail(route, `JSON-LD is [${types}], expected [${wanted}]`);
 
   for (const img of doc.querySelectorAll('img'))
-    if (img.getAttribute('alt') === undefined) fail(route, 'an image has no alt attribute');
+  {
+    const name = img.getAttribute('src').split('/').pop();
+    if (img.getAttribute('alt') === undefined) fail(route, `${name} has no alt attribute`);
+    if (!img.getAttribute('width') || !img.getAttribute('height')) fail(route, `${name} has no width and height`);
+    const sources = img.closest('picture')?.querySelectorAll('source') ?? [];
+    if (sources.map((s) => s.getAttribute('type')).join() !== 'image/avif,image/webp') fail(route, `${name} is not AVIF and WebP`);
+    if (sources.some((s) => !s.getAttribute('sizes') || !/ \d+w/.test(s.getAttribute('srcset')))) fail(route, `${name} is not responsive`);
+    const lazy = img.getAttribute('loading') === 'lazy';
+    const hero = img.getAttribute('fetchpriority') === 'high';
+    if (lazy === (hero || Boolean(img.closest('header')))) fail(route, `${name}: ${lazy ? 'the hero and logo must not be lazy' : 'must be lazy'}`);
+  }
+  if (doc.querySelectorAll('img[fetchpriority="high"]').length > 1) fail(route, 'more than one hero image');
 
   const targets = doc
     .querySelectorAll('[href], [src]')

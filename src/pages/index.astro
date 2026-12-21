@@ -2,7 +2,6 @@
 /**
  * Home.
  */
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/layout/Section.astro';
 import Row from '../components/layout/Row.astro';
@@ -10,6 +9,7 @@ import Prose from '../components/content/Prose.astro';
 import HeroImage from '../components/content/HeroImage.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
 import TextImageSection from '../components/content/TextImageSection.astro';
+import Photo from '../components/content/Photo.astro';
 import FeatureItem from '../components/content/FeatureItem.astro';
 import Button from '../components/content/Button.astro';
 import ContactSection from '../components/form/ContactSection.astro';
@@ -110,10 +110,10 @@ const offers = [
   </Section>
 
   <Section hiddenTitle="My credentials and memberships">
-    <Image
+    <Photo
       src={images.badges.src}
       alt={images.badges.alt}
-      widths={[450, 900, images.badges.src.width]}
+      widths={[320, 450, 900]}
       sizes="(min-width: 563px) 450px, 80vw"
       class="w-[var(--width-badges)]"
     />

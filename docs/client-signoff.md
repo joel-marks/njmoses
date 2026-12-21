@@ -260,6 +260,16 @@ It was the only mention on the site: there was none in any other page, image, im
 
 **Approved / Revert:** ______________________
 
+### 26. Lighter images
+
+**What changes:** Nothing you can see. Browsers get smaller files in a modern format: the badges, for example, go from 481 KB to 10 KB or less.
+
+**Why:** Pages open faster, above all on phones.
+
+**We need from you:** the original of the trees photo by Nina Swart, 2560 pixels wide or more. Ours is 1280, so it looks soft on large screens.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.

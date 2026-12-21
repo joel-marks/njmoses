@@ -3,7 +3,7 @@
  * Nicolette's portrait in a circle, with a thin ring and no shadow (CLAUDE.md
  * D44). Cropped by CSS; the focus point keeps her face in the middle.
  */
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import { images } from '../../data/images';
 
 interface Props {
@@ -18,12 +18,12 @@ const { size = 'lg', alt = images.portrait.alt, class: className } = Astro.props
 
 const variants = {
   sm: { widths: [160, 320], sizes: '160px', width: 'var(--size-portrait-sm)' },
-  lg: { widths: [320, 480, images.portrait.src.width], sizes: '(min-width: 400px) 320px, 80vw', width: 'var(--size-portrait-lg)' },
+  lg: { widths: [320, 480, 658], sizes: '(min-width: 400px) 320px, 80vw', width: 'var(--size-portrait-lg)' },
 };
 const { widths, sizes, width } = variants[size];
 ---
 
-<Image
+<Photo
   src={images.portrait.src}
   alt={alt}
   widths={widths}

@@ -3,7 +3,7 @@
  * Rounded portrait on the left, text on the right, in the live site's 1/4 and
  * 3/4 columns. Below 981px the portrait sits centred above the text.
  */
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import Section, { type Background } from '../layout/Section.astro';
 import Row from '../layout/Row.astro';
 import Col from '../layout/Col.astro';
@@ -21,10 +21,10 @@ const { image, imageAlt, background = 'dark', hiddenTitle } = Astro.props;
 <Section background={background} padding="band" hiddenTitle={hiddenTitle}>
   <Row cols={[20.875, 73.625]}>
     <Col>
-      <Image
+      <Photo
         src={image}
         alt={imageAlt}
-        widths={[183, 366, 480, image.width]}
+        widths={[183, 366, 480, 658]}
         sizes="(min-width: 981px) 183px, 61vw"
         class="portrait"
       />

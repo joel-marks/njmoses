@@ -5,7 +5,7 @@
  * and the card shows its focus. The photo repeats nothing the title does not
  * say, so its alt is empty here.
  */
-import { Image } from 'astro:assets';
+import Photo from '../content/Photo.astro';
 import PostMeta from '../blog/PostMeta.astro';
 import { postHref, type Post } from '../../lib/posts';
 
@@ -18,7 +18,7 @@ const { title, description, heroImage } = post.data;
 ---
 
 <article class="post-card flex h-full flex-col overflow-hidden rounded-card border border-border-card bg-surface">
-  <Image src={heroImage} alt="" widths={[360, 540, 720, 1080]} sizes="(min-width: 1350px) 520px, (min-width: 768px) 40vw, 80vw" class="post-card-photo" />
+  <Photo src={heroImage} alt="" widths={[360, 540, 720, 1080]} sizes="(min-width: 1350px) 520px, (min-width: 768px) 40vw, 80vw" class="post-card-photo" />
   <div class="p-[var(--space-card)]">
     <h2 class="m-0 mb-3 text-xl"><a href={postHref(post)} class="post-card-link text-heading no-underline">{title}</a></h2>
     <PostMeta post={post} class="mb-4" />

@@ -3,7 +3,7 @@
  * Full-width photo with a gradient and one centred title near its bottom edge
  * (docs/design-tokens.md §7). The photo is decorative.
  */
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import Container from '../layout/Container.astro';
 
 interface Props {
@@ -15,13 +15,12 @@ const { title, image } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="page-title">
-  <Image
+  <Photo
     src={image}
     alt=""
-    widths={[768, 980, image.width]}
+    widths={[640, 960, 1280, 1920]}
     sizes="(max-width: 980px) 930px, 100vw"
-    loading="eager"
-    fetchpriority="high"
+    hero
     class="hero-photo"
   />
   <Container class="relative">
