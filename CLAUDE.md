@@ -132,6 +132,7 @@ Joel, 2026-12-22.
   - *Sending:* the spinner is beside the button, which keeps its size.
   - *Turnstile* follows the visitor's system theme. `osf.js` makes its container and passes no theme, and CSS cannot set one.
   - *`npm run verify-form`* checks 18 states at 390 and 1440px, with contrast, against stubbed answers, and saves docs/screens/form-states/. Run it after any change to the form or a new `osf.js` version.
+- **D56. One phone number** *(scoped exception to rule 1; changes D43)*. The client's only current number is +44 7304 019530. It is `footerContact.phone` in `src/data/site.ts`, set nowhere else in the code: the footer shows it as a `tel:` link, and the JSON-LD has it as `+447304019530`. Both old numbers are gone from the site; they remain only in records of the old site (`reference/`, `EXPECTED.removed`, docs). The contact section is about the form only: "Prefer to talk? Call me on …" is removed.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.

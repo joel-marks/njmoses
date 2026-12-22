@@ -13,9 +13,6 @@ const url = (path: string) => new URL(path, import.meta.env.SITE).href;
 const PERSON_ID = url('/#person');
 const SERVICE_ID = url('/#service');
 
-/** "+27 83 256 1104 (ZA - WhatsApp)" without the note. */
-const telephone = footerContact.phones.map((phone) => phone.replace(/\s*\(.*$/, ''));
-
 async function person(): Promise<Node> {
   const portrait = await getImage({ src: images.portrait.src, width: images.portrait.src.width, format: 'jpg' });
   return {
@@ -47,7 +44,7 @@ export async function businessSchema(image: string): Promise<Node> {
         legalName: footerContact.company,
         url: url('/'),
         image,
-        telephone,
+        telephone: footerContact.phone.e164,
         email: footerContact.email,
         founder: { '@id': PERSON_ID },
       },

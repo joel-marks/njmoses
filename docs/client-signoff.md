@@ -196,7 +196,7 @@ The words are new, and put the form before the phone:
 | --- | --- |
 | "Call +27 83 256 1104", "or drop me a line using the contact form", and on the Contact page "Contact" and "Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can." | **Get in touch.** "Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can." Then, after the form: "Prefer to talk? Call me on +27 83 256 1104." |
 
-On a phone, a tap on the number starts the call.
+*The phone number has since been removed from this section (item 32).*
 
 **Why:** Visitors can write to you without leaving the page they are reading.
 
@@ -330,10 +330,26 @@ Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
 
 **Approved / Revert:** ______________________
 
+### 32. One phone number, +44 7304 019530
+
+**What changes:**
+
+| Where | Before | Now |
+| --- | --- | --- |
+| Foot of every page | "+27 83 256 1104 (ZA - WhatsApp)" and "+44 79 4959 6409 (UK)" | "+44 7304 019530". A tap on it starts a call |
+| Beside the contact form | "Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can. Prefer to talk? Call me on +27 83 256 1104." | "Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can." |
+| Details for search engines | both old numbers | the new number |
+
+**Why:** It is your only current number, and that part of the page is now about the form only.
+
+**Please check:** the foot of the page no longer mentions WhatsApp. Is the new number on WhatsApp?
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Spelling and grammar:** 46 suggestions in proofread.md. Please tick the ones you want.
-- **Phone numbers and email in the footer** could be links, so a tap starts a call or an email.
+- **The email address in the footer** could be a link, so a tap starts an email.
 - **The Certified Integral Coach badge** says "through 2020". Is there a newer one?
 - **The photo at the top of the home page** is 1280 pixels wide and looks soft on large screens. A larger original would help.
 - **One link leads to an error page:** health24, on "Useful links".

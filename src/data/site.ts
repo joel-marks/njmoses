@@ -44,10 +44,10 @@ export const navItems: NavItem[] = [
 export const MENU_LABEL = 'Menu';
 export const TOP_LABEL = 'Back to top';
 
-/** Plain text on the live site, not links (ISSUES.md). */
+/** The number is the client's only current one (D56). The email address is plain text, as on the live site. */
 export const footerContact = {
   company: 'Nicolette J Moses Consulting (Pty) Ltd',
-  phones: ['+27 83 256 1104 (ZA - WhatsApp)', '+44 79 4959 6409 (UK)'],
+  phone: { label: '+44 7304 019530', e164: '+447304019530' },
   email: 'njmoses@njmoses.com',
 };
 
