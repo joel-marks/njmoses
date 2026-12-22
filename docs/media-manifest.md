@@ -21,6 +21,7 @@ Measured in the build of 2026-12-21 (CLAUDE.md D49).
 | `nicolette-moses-portrait.jpeg` | 941×940, 233 KB | 320px circle; up to about 600px on the home page below 981px | 941 wide, 32 KB | Right size |
 | `theatre-seats-pexels-35657609.jpg` (from Joel, 2026-12-21; Pexels photo 35657609) | 1280×843, 36 KB | 1080px, heading Unlocking Wellness | 1280 wide, 13 KB | Enough; 2160px would be sharper on high-density screens |
 | `ICF.png` | 1332×450, 481 KB | 450px | 900 wide, 10 KB | **Oversized file**, but only the small versions are served |
+| `icf-mcs-mentor-coach-specialization-acc-level.png` (from Joel, 2026-12-22; a 1600×1600 JPEG, given transparent corners) | 1596×1596, 874 KB | 142px, on `/` | 426 wide, 10 KB | **Oversized file**, but only the small versions are served |
 | `NJMoses-logo.png` | 932×142, 26 KB | 331px | 662 wide, 3 KB | A little larger than needed; harmless |
 
 The hero photo also heads "Useful links" and its card, until it has a photo of its own (D45).

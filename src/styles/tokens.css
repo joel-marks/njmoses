@@ -142,6 +142,13 @@
   /* Contact form: gap between fields. */
   --space-field-y: 20px;
   --width-badges: 450px;
+  /* The fourth badge (D54), in proportion to the strip of three as it is shown:
+   * the badges in that 1332px picture are 420px high, 3px from its top and 11px
+   * from its left edge. */
+  --width-badges-shown: min(var(--width-badges), 100vw - 2 * var(--space-page-x));
+  --width-badge: calc(var(--width-badges-shown) * 420 / 1332);
+  --space-badge-top: calc(var(--width-badges-shown) * 3 / 1332);
+  --space-badge-start: calc(var(--width-badges-shown) * 11 / 1332);
   --width-portrait: 183px;
   --width-portrait-sm: 76%;
   /* Reading measure for post copy, in ch of the 18px body face (D30). */

@@ -110,13 +110,23 @@ const offers = [
   </Section>
 
   <Section hiddenTitle="My credentials and memberships">
-    <Photo
-      src={images.badges.src}
-      alt={images.badges.alt}
-      widths={[320, 450, 900]}
-      sizes="(min-width: 563px) 450px, 80vw"
-      class="w-[var(--width-badges)]"
-    />
+    {/* One row from 768px; on phones the fourth badge starts a second row, at the same size (D54). */}
+    <div class="flex flex-col items-start md:flex-row">
+      <Photo
+        src={images.badges.src}
+        alt={images.badges.alt}
+        widths={[320, 450, 900]}
+        sizes="(min-width: 563px) 450px, 80vw"
+        class="w-[var(--width-badges)]"
+      />
+      <Photo
+        src={images.badgeMcs.src}
+        alt={images.badgeMcs.alt}
+        widths={[142, 284, 426]}
+        sizes="(min-width: 563px) 142px, 26vw"
+        class="mt-[var(--space-badge-top)] w-[var(--width-badge)] max-md:ml-[var(--space-badge-start)]"
+      />
+    </div>
   </Section>
 
   <ContactSection />

@@ -121,6 +121,12 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D53. Use OSF's snippet verbatim** (supersedes D37 and D38, and D18's fields and custom element). Joel, 2026-12-21: the form failed on the live site. It is now OpenSendForm's official snippet, `docs/form-snippet.html`, in `ContactForm.astro`: email and message, both required, the honeypot, "Send", then `osf.js`. The only changes are class attributes and the label "Email" for the snippet's "Your email", as on the live site. No Name field, placeholders, custom element or other script touches the form, and there is one form and one `osf.js` tag on the page. OpenSendForm shows its own confirmation; `/success/` is still built but the form does not open it. `osf.css` keeps the token styling.
 
+### Badge, form theming, UK phone
+
+Joel, 2026-12-22.
+
+- **D54. MCS badge** *(scoped exception to rules 1 and 5)*. `icf-mcs-mentor-coach-specialization-acc-level.png`, supplied by Joel, is the fourth badge on the home page, after the strip of three (`ICF.png`) and at the same height as the badges in it (`--width-badge`). One row from 768px; on phones it starts a second row. The JPEG's corners were flattened onto white: the PNG has a rounded-rectangle alpha mask, 2px inside the edge.
+
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
 - When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.

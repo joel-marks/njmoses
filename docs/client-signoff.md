@@ -304,6 +304,20 @@ The last line of the article read "Image credit, Unspash." It now reads "Image c
 
 **Approved / Revert:** ______________________
 
+## Badge, contact form and phone number
+
+Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
+
+### 30. A fourth badge on the home page
+
+**What changes:** The ICF badge "MCS, Mentor Coach Specialization, ACC Level" joins the three others, last in the row and at the same size. On a phone it sits under them.
+
+**Why:** Joel supplied it.
+
+**Please check:** the description for screen readers, in alt-text-review.md.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Spelling and grammar:** 46 suggestions in proofread.md. Please tick the ones you want.
