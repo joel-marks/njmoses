@@ -318,6 +318,18 @@ Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
 
 **Approved / Revert:** ______________________
 
+### 31. The contact form matches its dark background throughout
+
+**What changes:** After a send, the confirmation takes the form's place in the same dark colours. Before, a white box covered the form. Error messages are light red and appear just above the "Send" button. While a message is on its way, the button turns grey-purple with a small spinner beside it.
+
+**New words:** "Enter a valid email address" and "Enter a message", beside a box that is not filled in correctly.
+
+**Worth knowing:** Cloudflare's "are you human" box is light or dark according to the visitor's own device. We cannot set it. The words of the confirmation ("Message sent", "Thanks — your message has been sent.", "Send another") are OpenSendForm's.
+
+**Why:** The form was made for a white page.
+
+**Approved / Revert:** ______________________
+
 ## Suggestions, nothing changed
 
 - **Spelling and grammar:** 46 suggestions in proofread.md. Please tick the ones you want.

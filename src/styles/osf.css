@@ -1,46 +1,199 @@
 /*
- * Token styling for what OpenSendForm's osf.js renders (CLAUDE.md D18, D53).
+ * Every state of the contact form on its dark band (CLAUDE.md D53, D55): what
+ * the browser does to the fields, and what OpenSendForm's osf.js adds to them.
  *
- * osf.js injects its own unlayered <style> at runtime, after this file. These
- * rules therefore stay out of any @layer and are scoped under `.osf-root` so
- * they win on specificity. The Turnstile widget's insides are a cross-origin
- * iframe and cannot be styled; only its box is placed here.
+ * osf.js wraps the form in `.osf-root` and injects its own unlayered <style> at
+ * runtime, after this file. These rules therefore stay out of any @layer and
+ * win on specificity. Its markup, per state:
+ *   loading  button[aria-busy][disabled] with a .osf-spinner
+ *   error    .osf-form-error (role=alert) first in the form, or
+ *            .osf-invalid on the email field with a .osf-field-error after it
+ *   success  .osf-overlay > .osf-dialog over the form; "OK" then hides the form
+ *            and adds .osf-submitted
+ *   always   .osf-vh (role=status), which announces each of these
  */
 
+.form,
 .osf-root {
+  color-scheme: dark;
+}
+
+.osf-root {
+  max-width: var(--width-form);
   --osf-error: var(--color-error);
   --osf-radius: var(--radius-sm);
   --osf-accent: var(--color-accent);
   --osf-on-accent: var(--color-on-accent);
-  --osf-surface: var(--color-surface-dark);
+  --osf-surface: var(--color-surface-dark-raised);
   --osf-border: var(--color-border-field);
+  --osf-overlay-bg: transparent; /* Its default is the white panel. */
 }
+
+/* --- Fields --- */
+
+.form label {
+  position: relative;
+}
+
+/* Every current browser knows the prefixed name. */
+.form input:-webkit-autofill,
+.form textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-on-accent);
+  caret-color: var(--color-on-accent);
+  box-shadow: var(--shadow-autofill);
+}
+
+.form :is(input, textarea):user-invalid,
+.form .osf-invalid {
+  border-color: var(--color-error);
+  outline: var(--size-focus) solid var(--color-error);
+  outline-offset: 0;
+}
+
+.form :is(input, textarea):user-invalid:focus-visible,
+.form .osf-invalid:focus-visible {
+  outline-color: var(--color-focus-on-dark);
+  outline-offset: var(--size-focus);
+}
+
+/* The message is on the label's own line, so nothing moves when it appears: a
+ * shift between press and release would lose a click on "Send". */
+.form label:has(:user-invalid)::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  line-height: calc(var(--text-field) * var(--text-field--line-height));
+}
+
+.form label:has([type='email']:user-invalid)::after {
+  content: 'Enter a valid email address';
+}
+
+.form label:has(textarea:user-invalid)::after {
+  content: 'Enter a message';
+}
+
+/* --- Button --- */
+
+.form [type='submit'] {
+  position: relative;
+}
+
+.form [type='submit']:disabled {
+  background-color: var(--color-accent-busy);
+  cursor: progress;
+}
+
+/* Beside the button, so the button keeps its width. */
+.osf-root .osf-spinner {
+  position: absolute;
+  top: calc(50% - 0.5em);
+  left: calc(100% + 1em);
+  margin: 0;
+}
+
+/* --- Turnstile ---
+ * A cross-origin iframe, and osf.js passes it no theme: it follows the
+ * visitor's system setting. Only its box can be placed. */
 
 .osf-root .osf-cf {
-  margin: 0 0 var(--space-field-y);
+  min-height: var(--size-turnstile-h);
+  margin: 0;
 }
 
-/* The widget is a fixed 300px, wider than the form below about 375px. Centred,
- * it spills evenly into the page padding instead of off one edge. */
+/* Wider than the form below about 375px. Centred, it spills evenly into the
+ * page padding instead of off one edge. */
 @media (max-width: 374px) {
   .osf-root .osf-cf {
-    display: flex;
-    justify-content: center;
+    align-self: center;
+    width: var(--size-turnstile-w);
+    margin-inline: calc((100% - var(--size-turnstile-w)) / 2);
   }
 }
 
+/* --- Errors from the server --- */
+
 .osf-root .osf-form-error,
 .osf-root .osf-field-error {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--text-field);
   line-height: var(--text-field--line-height);
+}
+
+/* Shown just above the button, where the visitor is looking. */
+.osf-root .osf-form-error,
+.osf-root .form [type='submit'] {
+  order: 1;
 }
 
 .osf-root .osf-form-error {
   margin: 0;
   padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  background-color: var(--color-surface-dark-raised);
 }
 
 .osf-root .osf-field-error {
   margin: calc(var(--spacing) * 2) 0 0;
+}
+
+/* --- Success ---
+ * The confirmation takes the form's place, in the page rather than over it.
+ * The dialog and the panel after it look the same. */
+
+.osf-root:has(> .osf-overlay) > .form {
+  display: none;
+}
+
+.osf-root .osf-overlay {
+  position: static;
+  display: block;
+  padding: 0;
+}
+
+.osf-root .osf-dialog,
+.osf-root .osf-submitted {
+  max-width: none;
+  padding: var(--space-card);
+  border: var(--size-field-border) solid var(--color-border-field);
+  background-color: var(--color-surface-dark-raised);
+  box-shadow: none;
+  color: var(--color-on-accent);
+  text-align: start;
+}
+
+.osf-root :is(.osf-dialog, .osf-submitted) h2 {
+  margin: 0 0 calc(var(--spacing) * 3);
+  color: var(--color-on-accent);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+.osf-root :is(.osf-dialog, .osf-submitted) p {
+  margin: 0 0 var(--space-field-y);
+  line-height: var(--leading-reading);
+}
+
+.osf-root .osf-btn {
+  padding: var(--space-button-y) var(--space-button-x);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  transition: background-color var(--duration-chrome);
+  /* osf.js focuses the button: bring the whole panel into view, clear of the
+   * sticky header. */
+  scroll-margin-top: calc(var(--anchor-offset) + 8lh);
+}
+
+.osf-root .osf-btn:hover {
+  background-color: var(--color-accent-strong);
+}
+
+.osf-root .osf-btn:active {
+  background-color: var(--color-accent-pressed);
+}
+
+.osf-root .osf-btn:focus-visible {
+  outline-color: var(--color-focus-on-dark);
 }

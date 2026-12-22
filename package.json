@@ -22,6 +22,7 @@
     "verify-text": "node scripts/verify-text.mjs",
     "verify-site": "node scripts/verify-site.mjs",
     "list-media": "node scripts/list-media.mjs",
+    "verify-form": "node scripts/verify-form.mjs",
     "verify-arrows": "node scripts/verify-arrows.mjs",
     "make-favicon": "node scripts/make-favicon.mjs"
   },

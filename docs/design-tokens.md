@@ -28,7 +28,10 @@ Token names follow ss_homepage's `src/styles/tokens.css` wherever the role is th
 | `#bbbbbb`, `#ced4da` | form field borders | `--color-border-field` | `#949494` |
 | `#6c757d` | placeholder text | `--color-placeholder` | same (4.69:1) |
 | `#808080` | rule in posts | `--color-rule` | same |
-| none (the live form shows no errors) | contact form error messages | `--color-error` | `#b00020`, the `osf.js` default |
+| none (the live form shows no errors) | contact form error messages, on the dark band (D43) | `--color-error` | `#ff9c9c` |
+| none | focus ring on the dark band (D55) | `--color-focus-on-dark` | `#b3b3f5` |
+| none | placeholder text on the dark band (D55) | `--color-placeholder-on-dark` | `#b8b8b8` |
+| none | the form's buttons while pressed, and while sending (D55) | `--color-accent-pressed`, `--color-accent-busy` | `#4a4ac4`, `#4b4b78` |
 
 ## 2. Contrast (D4)
 
