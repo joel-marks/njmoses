@@ -112,9 +112,8 @@ const EXPECTED = {
     ...['What I offer', 'About me', 'How it works', 'What a client says', 'My credentials and memberships'].map((text) => ({ text, count: 1, pages: ['home'] })),
     // The contact section (D43).
     { text: 'Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can.', count: 1, pages: ['home'] },
-    { text: 'Prefer to talk? Call me on', count: 1, pages: ['home'] },
-    { text: '+27 83 256 1104', count: 1, pages: ['home'] },
-    { text: '.', count: 1, pages: ['home'] },
+    // The footer's phone number (D56).
+    { text: '+44 7304 019530', count: 1 },
     // The keyboard skip link (D10).
     { text: 'Skip to content', count: 1 },
     // Cards: reading time, the short excerpt, and a separator on /articles/,
@@ -145,6 +144,10 @@ const EXPECTED = {
     ...PEOPLE.map(({ name, role, page }) => ({ text: `— ${name}, ${role}`, count: 1, pages: [page] })),
     // The footer's last line as the live site has it (D39, D40).
     { text: `©${YEAR} | Carbon neutral hosting | Cover image ©2024 Nina Swart`, count: 1 },
+    // The footer's old phone numbers, and its paragraph as a whole (D56).
+    { text: 'Nicolette J Moses Consulting (Pty) Ltd +27 83 256 1104 (ZA - WhatsApp) +44 79 4959 6409 (UK) njmoses@njmoses.com', count: 1 },
+    { text: '+27 83 256 1104 (ZA - WhatsApp)', count: 1 },
+    { text: '+44 79 4959 6409 (UK)', count: 1 },
     // Hidden label of Divi's mobile menu (D19).
     { text: 'Select Page', count: 1 },
     // Letters of the icon font above the four steps (D19, D27).
@@ -163,7 +166,7 @@ const EXPECTED = {
     // One contact section (D43): the Contact page's heading. "Get in touch", the
     // live button to the form, is now the section's heading.
     { text: 'Contact', count: 1, pages: ['home'] },
-    // The contact section's new copy, which puts the form before the phone (D43).
+    // The contact section's new copy, which is about the form only (D43, D56).
     { text: 'Call +27 83 256 1104', count: 1, pages: ['home'] },
     { text: 'or drop me a line using the contact form', count: 2, pages: ['home'] },
     { text: 'Please drop me a line using the form below. It will go directly to my email and I’ll respond as soon as I can.', count: 2, pages: ['home'] },

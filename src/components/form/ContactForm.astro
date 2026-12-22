@@ -4,7 +4,7 @@
  * of docs/form-snippet.html, with classes for the dark band it sits on and the
  * site's own "Email" label. Add nothing to it, and no script that touches it.
  * No <style> here: Astro would add an attribute to every element. The key is a
- * public form identifier, not a secret.
+ * public form identifier, not a secret. States are styled in osf.css (D55).
  */
 import '../../styles/osf.css';
 import { OPENSENDFORM_FORM_ID, OPENSENDFORM_URL } from '../../data/site';
@@ -12,7 +12,7 @@ import { OPENSENDFORM_FORM_ID, OPENSENDFORM_URL } from '../../data/site';
 const field = [
   'mt-2 block w-full min-h-[var(--size-tap)] rounded-sm border border-border-field bg-surface-dark-raised px-3 py-2',
   'font-body font-normal text-field text-on-accent',
-  'hover:border-on-accent focus:border-brand focus-visible:outline-brand',
+  'placeholder:text-placeholder-on-dark hover:border-on-accent focus-visible:border-focus-on-dark focus-visible:outline-focus-on-dark',
 ];
 const label = 'block text-field font-semibold';
 ---
@@ -33,7 +33,7 @@ const label = 'block text-field font-semibold';
   <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
   <button
     type="submit"
-    class="cursor-pointer self-start rounded-sm border-0 bg-accent px-[var(--space-button-x)] py-[var(--space-button-y)] font-body text-button font-bold text-on-accent transition-[background-color] duration-[var(--duration-chrome)] hover:bg-accent-strong"
+    class="cursor-pointer self-start rounded-sm border-0 bg-accent px-[var(--space-button-x)] py-[var(--space-button-y)] font-body text-button font-bold text-on-accent transition-[background-color] duration-[var(--duration-chrome)] hover:bg-accent-strong focus-visible:outline-focus-on-dark active:bg-accent-pressed"
   >Send</button>
 </form>
 <script is:inline src={`${OPENSENDFORM_URL}/embed/osf.js?v=0.2.1`} defer></script>

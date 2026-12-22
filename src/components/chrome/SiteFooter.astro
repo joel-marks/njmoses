@@ -1,15 +1,15 @@
 ---
 /**
  * Two bands: the contact block beside the hashtags, then the copyright line.
- * The only link is the web services credit (CLAUDE.md D39): the contact block
- * is plain text, as on the live site. The copyright line is the one piece
+ * The only links are the phone number (CLAUDE.md D56) and the web services
+ * credit (D39): the rest is plain text, as on the live site. The copyright line is the one piece
  * of content the floating back-to-top button can reach, so below 981px the
  * bottom band reserves the button's height (CLAUDE.md D13).
  */
 import Container from '../layout/Container.astro';
 
 interface Props {
-  contact: { company: string; phones: string[]; email: string };
+  contact: { company: string; phone: { label: string; e164: string }; email: string };
   tags: string[];
   copyright: string;
   credit: { name: string; href: string };
@@ -23,7 +23,7 @@ const { contact, tags, copyright, credit } = Astro.props;
     <Container>
       <div class="grid grid-cols-1 gap-x-[var(--space-col-x)] gap-y-[var(--space-row-y)] md:grid-cols-2">
         <p class="m-0 text-base-lg">
-          {contact.company}<br /><br /><strong class="font-bold">{contact.phones.map((phone, i) => <Fragment>{i > 0 && <br />}{phone}</Fragment>)}</strong><br />{contact.email}
+          {contact.company}<br /><br /><strong class="font-bold"><a class="text-on-footer no-underline hover:underline" href={`tel:${contact.phone.e164}`}>{contact.phone.label}</a></strong><br />{contact.email}
         </p>
         <p class="m-0 text-sm">
           {tags.map((tag, i) => <Fragment>{i > 0 && <br />}{tag}</Fragment>)}

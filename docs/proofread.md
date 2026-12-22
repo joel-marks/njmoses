@@ -50,8 +50,8 @@ Tick the ones to apply. For the testimonials, please ask the person who wrote th
 | 42 | `/useful-links/` | https://m.health24.com/Medical/Depression/News/opinion-if-times-are-hard-try-getting-to-know-yourself-a-bit-better-20201109 | Remove, or replace with a working address | consistency: the page no longer exists (ISSUES.md) | |
 | 43 | `/useful-links/` | https://hbr.org/2015/02/how-great-coaches-ask-listen-and-empathize?utm_medium=social | How Great Coaches Ask, Listen, and Empathize, as the text of the link | consistency: the two cards above show titles, not addresses. Check the title | |
 | 44 | Both posts and all lists | Nov 19, 2024 | 19 November 2024 | consistency: British date | |
-| 45 | Footer | (ZA - WhatsApp) | (ZA – WhatsApp) | punctuation: dash, not hyphen | |
-| 46 | Footer | +44 79 4959 6409 | +44 7949 596409 | consistency: usual grouping of a UK mobile number | |
+| 45 | Footer | (ZA - WhatsApp) | (ZA – WhatsApp) | punctuation: dash, not hyphen | No longer applies: number removed 2026-12-22 (D56) |
+| 46 | Footer | +44 79 4959 6409 | +44 7949 596409 | consistency: usual grouping of a UK mobile number | No longer applies: number replaced 2026-12-22 (D56) |
 | 47 | Site name | NJMoses Coaching | One name everywhere | consistency: the logo says "N J Moses Consulting", the footer "Nicolette J Moses Consulting (Pty) Ltd", the browser tab "NJMoses Coaching" (ISSUES.md) | |
 
 ## Not language, but worth a look

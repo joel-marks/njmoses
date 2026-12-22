@@ -15,7 +15,7 @@ Logged during capture, 2026-12-20. Nothing has been fixed.
 - `/useful-links/`: the health24 link redirects to news24.com and returns 404.
 - Both posts: "0 comments" links to `#respond`, which does not exist.
 - `/success/` is linked from nowhere. It is the form's thank-you page, which the broken form cannot reach.
-- Footer phone numbers and email address are plain text, not links.
+- Footer phone numbers and email address are plain text, not links. The phone number is new and a link since 2026-12-22 (D56).
 - No `href="#"` links were found.
 
 ## Wording and typos (keep verbatim)

@@ -86,7 +86,12 @@
   --color-border-card: #d8d8d8;
   --color-border-field: #949494;
   --color-rule: #808080;
-  --color-error: #ff9c9c; /* On the dark contact band (D43). */
+  /* The form on the dark contact band (D43, D55). */
+  --color-error: #ff9c9c;
+  --color-focus-on-dark: #b3b3f5;
+  --color-placeholder-on-dark: #b8b8b8;
+  --color-accent-pressed: #4a4ac4;
+  --color-accent-busy: #4b4b78;
 
   --color-surface: #ffffff;
   --color-surface-subtle: #eaeaea;
@@ -142,6 +147,13 @@
   /* Contact form: gap between fields. */
   --space-field-y: 20px;
   --width-badges: 450px;
+  /* The fourth badge (D54), in proportion to the strip of three as it is shown:
+   * the badges in that 1332px picture are 420px high, 3px from its top and 11px
+   * from its left edge. */
+  --width-badges-shown: min(var(--width-badges), 100vw - 2 * var(--space-page-x));
+  --width-badge: calc(var(--width-badges-shown) * 420 / 1332);
+  --space-badge-top: calc(var(--width-badges-shown) * 3 / 1332);
+  --space-badge-start: calc(var(--width-badges-shown) * 11 / 1332);
   --width-portrait: 183px;
   --width-portrait-sm: 76%;
   /* Reading measure for post copy, in ch of the 18px body face (D30). */
@@ -179,6 +191,11 @@
   --size-nav-panel-border: 3px;
   --size-float: 48px;
   --size-tap: 44px;
+  --size-field-border: 1px;
+  --size-focus: 2px;
+  /* Cloudflare Turnstile's widget, which is not responsive (D55). */
+  --size-turnstile-w: 300px;
+  --size-turnstile-h: 65px;
   --size-burger-w: 24px;
   --size-burger-bar: 2px;
   --space-burger-gap: 5px;
@@ -191,6 +208,8 @@
   --radius-pill: 100px;
 
   /* Shadows */
+  /* Paints over the browser's own autofill colour (D55). */
+  --shadow-autofill: inset 0 0 0 100vmax var(--color-surface-dark-raised);
   --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.1);
   --shadow-nav-scrolled: 0 0 7px rgb(0 0 0 / 0.1);
   --shadow-portrait: 10px 10px 10px rgb(0 0 0 / 0.3);
