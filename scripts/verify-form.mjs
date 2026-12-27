@@ -8,6 +8,7 @@
  * test key.
  *
  * Run: npm run build && npm run verify-form
+ * Without pictures: npm run verify-form -- --no-pictures
  */
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
@@ -17,7 +18,8 @@ import { chromium } from 'playwright';
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const out = path.join(root, 'docs/screens/form-states');
-mkdirSync(out, { recursive: true });
+const pictures = !process.argv.includes('--no-pictures');
+if (pictures) mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
@@ -65,7 +67,7 @@ function contrast() {
   const results = [];
   const add = (what, colour, el, minimum) => results.push({ what, minimum, ratio: ratio(rgba(colour).rgb, ground(el)) });
   for (const el of document.querySelectorAll('#contact *')) {
-    if (!el.checkVisibility() || el.closest('.osf-vh, .osf-cf')) continue;
+    if (!el.checkVisibility() || el.closest('[role=status], .osf-cf')) continue;
     const style = getComputedStyle(el);
     if ([...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) add(`"${el.innerText.trim().slice(0, 40)}"`, style.color, el, 4.5);
     const after = getComputedStyle(el, '::after');
@@ -84,7 +86,7 @@ const browser = await chromium.launch();
 const queue = [];
 for (const width of [390, 1440]) {
   /** One state: load the page, put the form in it, check it, take its picture. */
-  const run = async (name, { answer = SENT, turnstile = false, hold = false, scheme = 'light' } = {}, act) => {
+  const run = async (name, { answer = SENT, turnstile = false, hold = false, blocked = false, scheme = 'light' } = {}, act) => {
     const where = `${name} at ${width}px`;
     const expect = (ok, what) => ok || problems.push(`${where}: ${what}`);
     const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
@@ -94,7 +96,11 @@ for (const width of [390, 1440]) {
     page.on('pageerror', (error) => problems.push(`${where}: ${error.message}`));
     await page.route('https://app.opensendform.com/**', async (route) => {
       const url = route.request().url();
-      if (url.includes('/embed/osf.js')) return route.continue();
+      if (url.includes('/embed/osf.js')) {
+        if (!blocked) return route.continue();
+        if (hold) await held;
+        return route.abort();
+      }
       const headers = { 'access-control-allow-origin': '*' };
       if (url.endsWith('/token')) return route.fulfill({ headers, json: { ok: true, token: 'test', ...(turnstile && { turnstile: { sitekey: TEST_KEY } }) } });
       posts += 1;
@@ -102,14 +108,16 @@ for (const width of [390, 1440]) {
       if (answer === 'offline') return route.abort();
       return route.fulfill({ headers, ...answer });
     });
-    await page.goto(base, { waitUntil: 'load' });
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('.osf-root').waitFor();
+    // The form connects once it is near the screen.
+    await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    if (!blocked) await page.locator('.osf-root').waitFor();
     if (turnstile) await page.locator('.osf-cf input[name="cf-turnstile-response"][value]').waitFor({ state: 'attached' });
     await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
 
-    const form = page.locator('.osf-root form');
-    const send = form.getByRole('button');
+    const form = page.locator('#contact form');
+    const send = form.locator('[type=submit]');
     const box = () => send.boundingBox();
     const fill = async (email = 'visitor@example.com') => {
       await form.locator('[name=email]').fill(email);
@@ -119,7 +127,7 @@ for (const width of [390, 1440]) {
       await fill();
       await send.click();
     };
-    await act?.({ page, form, send, box, fill, submit, expect, posts: () => posts });
+    await act?.({ page, form, send, box, fill, submit, expect, release, posts: () => posts });
 
     await page.waitForTimeout(turnstile ? 2500 : 300);
     for (const { what, minimum, ratio } of await page.evaluate(contrast)) {
@@ -133,8 +141,10 @@ for (const width of [390, 1440]) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow <= 0, `scrolls sideways by ${overflow}px`);
     // Taller than the section, or its foot is left out of the picture.
-    await page.setViewportSize({ width, height: 1200 });
-    await page.locator('#contact').screenshot({ path: path.join(out, `${name}-${width}.png`), animations: 'disabled' });
+    if (pictures) {
+      await page.setViewportSize({ width, height: 1200 });
+      await page.locator('#contact').screenshot({ path: path.join(out, `${name}-${width}.png`), animations: 'disabled' });
+    }
     release();
     await page.close();
   };
@@ -175,30 +185,40 @@ for (const width of [390, 1440]) {
     await send.click();
     await form.locator('[aria-busy=true] .osf-spinner').waitFor();
     expect(JSON.stringify(await box()) === JSON.stringify(before), 'the button moved or changed size');
-    expect((await page.locator('.osf-root [role=status]').textContent()) === 'Sending…', 'sending is not announced');
+    expect((await page.locator('.osf-root + [role=status]').textContent()) === 'Sending…', 'sending is not announced');
   });
 
   const failed = (selector, message) => async ({ page, submit, send, expect }) => {
     await submit();
     await page.locator(selector).waitFor();
     expect((await page.locator(selector).textContent()) === message, 'the message is not shown');
-    expect((await page.locator('.osf-root [role=status]').textContent()) === message, 'the message is not announced');
+    expect((await page.locator('.osf-root + [role=status]').textContent()) === message, 'the message is not announced');
+    expect(await send.isEnabled(), 'the form cannot be sent again');
+    expect((await page.locator(selector).boundingBox()).y < (await send.boundingBox()).y, 'the message is below the button');
+  };
+  /** No answer came back: a panel by the button, and the text is still there. */
+  const lost = async ({ page, form, submit, send, expect }) => {
+    await submit();
+    const panel = page.locator('.osf-panel');
+    await panel.waitFor();
+    expect((await panel.locator('strong').textContent()) === 'We could not confirm that your message was sent', 'the message is not shown');
+    expect((await panel.boundingBox()).y > (await send.boundingBox()).y, 'the panel is above the button');
+    expect((await form.locator('[name=message]').inputValue()) !== '', 'the text is gone');
     expect(await send.isEnabled(), 'the form cannot be sent again');
   };
   const field = 'Please enter a valid email address.';
   const limit = 'Too many messages. Please try again later.';
-  const server500 = 'Something went wrong. Please try again.';
   state('11-error-email-422', { answer: FAILED(422, 'invalid_email', field) }, failed('.osf-field-error', field));
   state('12-error-429', { answer: FAILED(429, 'rate_limited', limit) }, failed('.osf-form-error[role=alert]', limit));
-  state('13-error-500', { answer: { status: 500, body: 'Internal Server Error' }, turnstile: true }, failed('.osf-form-error[role=alert]', server500));
-  state('14-error-offline', { answer: 'offline' }, failed('.osf-form-error[role=alert]', 'Could not reach the server. Please check your connection and try again.'));
+  state('13-error-500', { answer: { status: 500, body: 'Internal Server Error' }, turnstile: true }, lost);
+  state('14-error-offline', { answer: 'offline' }, lost);
 
   const sent = async ({ page, form, submit, expect }) => {
     await submit();
     const dialog = page.getByRole('dialog', { name: 'Message sent' });
     await dialog.waitFor();
     expect(!(await form.isVisible()), 'the form is still behind the confirmation');
-    expect((await page.locator('.osf-root [role=status]').textContent()) === 'Message sent.', 'the confirmation is not announced');
+    expect((await page.locator('.osf-root + [role=status]').textContent()) === 'Message sent.', 'the confirmation is not announced');
     const visible = await dialog.evaluate((el) => {
       const { top, bottom } = el.getBoundingClientRect();
       return top >= document.querySelector('header').getBoundingClientRect().bottom && bottom <= innerHeight;
@@ -237,6 +257,17 @@ for (const width of [390, 1440]) {
     const shadow = await page.locator('.form [name=email]').evaluate((el) => getComputedStyle(el).boxShadow);
     expect(shadow.includes('inset') && shadow.startsWith('rgb(56, 56, 56)'), `autofill is painted ${shadow}`);
   });
+  state('19-blocked-empty', { blocked: true }, async ({ page, form, expect }) => {
+    await page.locator('.osf-panel strong', { hasText: 'This form is not available right now' }).waitFor();
+    expect(!(await form.isVisible()), 'the empty form is still there');
+  });
+  state('20-blocked-typed', { blocked: true, hold: true }, async ({ page, form, submit, release, expect, posts }) => {
+    await submit();
+    release();
+    await page.locator('.osf-panel strong', { hasText: 'Your message has not been sent' }).waitFor();
+    expect((await form.locator('[name=message]').inputValue()) !== '', 'the text is gone');
+    expect(posts() === 0, 'a message was sent');
+  });
 }
 // Each state has a browser context of its own, so five run at a time.
 await Promise.all(
@@ -248,5 +279,5 @@ await browser.close();
 server.close();
 
 for (const problem of problems) console.log(`✗ ${problem}`);
-console.log(problems.length ? `\n${problems.length} problem(s).` : `✓ 18 states at 2 widths, ${pairs} colour pairs: all in order. Pictures in docs/screens/form-states/.`);
+console.log(problems.length ? `\n${problems.length} problem(s).` : `✓ 20 states at 2 widths, ${pairs} colour pairs: all in order.${pictures ? ' Pictures in docs/screens/form-states/.' : ''}`);
 process.exit(problems.length ? 1 : 0);

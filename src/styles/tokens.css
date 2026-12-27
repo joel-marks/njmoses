@@ -193,9 +193,6 @@
   --size-tap: 44px;
   --size-field-border: 1px;
   --size-focus: 2px;
-  /* Cloudflare Turnstile's widget, which is not responsive (D55). */
-  --size-turnstile-w: 300px;
-  --size-turnstile-h: 65px;
   --size-burger-w: 24px;
   --size-burger-bar: 2px;
   --space-burger-gap: 5px;
