@@ -1,25 +1,22 @@
 /*
- * Every state of the contact form on its dark band (CLAUDE.md D53, D55): what
- * the browser does to the fields, and what OpenSendForm's osf.js adds to them.
+ * Every state of the contact form on its dark band (CLAUDE.md D55, D57): what
+ * the browser does to the fields, and what OpenSendForm adds to them.
  *
- * osf.js wraps the form in `.osf-root` and injects its own unlayered <style> at
- * runtime, after this file. These rules therefore stay out of any @layer and
- * win on specificity. Its markup, per state:
+ * The starter in the page loads osf.js, which wraps the form in `.osf-root` and
+ * injects its own unlayered <style> at runtime, after this file. These rules
+ * therefore stay out of any @layer and win on specificity. The markup:
+ *   row      .osf-row around .osf-cf (Turnstile) and the button
  *   loading  button[aria-busy][disabled] with a .osf-spinner
  *   error    .osf-form-error (role=alert) first in the form, or
  *            .osf-invalid on the email field with a .osf-field-error after it
+ *   no connection  .osf-panel after the button, or in place of an empty form;
+ *            .osf-line after the button once it is back
  *   success  .osf-overlay > .osf-dialog over the form; "OK" then hides the form
  *            and adds .osf-submitted
- *   always   .osf-vh (role=status), which announces each of these
  */
 
-.form,
-.osf-root {
-  color-scheme: dark;
-}
-
-.osf-root {
-  max-width: var(--width-form);
+/* On :root, because .osf-panel can appear before .osf-root exists. */
+:root {
   --osf-error: var(--color-error);
   --osf-radius: var(--radius-sm);
   --osf-accent: var(--color-accent);
@@ -27,6 +24,16 @@
   --osf-surface: var(--color-surface-dark-raised);
   --osf-border: var(--color-border-field);
   --osf-overlay-bg: transparent; /* Its default is the white panel. */
+}
+
+.form,
+.osf-root {
+  color-scheme: dark;
+}
+
+.osf-root {
+  width: 100%;
+  max-width: var(--width-form);
 }
 
 /* --- Fields --- */
@@ -83,34 +90,74 @@
 
 .form [type='submit']:disabled {
   background-color: var(--color-accent-busy);
+  cursor: default;
+}
+
+.form [type='submit'][aria-busy] {
   cursor: progress;
 }
 
-/* Beside the button, so the button keeps its width. */
+/* In the button's own padding, so the button keeps its width and nothing
+ * sticks out of the row. */
 .osf-root .osf-spinner {
   position: absolute;
-  top: calc(50% - 0.5em);
-  left: calc(100% + 1em);
+  top: calc(50% - 0.375em);
+  left: calc((var(--space-button-x) - 0.75em) / 2);
+  width: 0.75em;
+  height: 0.75em;
   margin: 0;
 }
 
 /* --- Turnstile ---
  * A cross-origin iframe, and osf.js passes it no theme: it follows the
- * visitor's system setting. Only its box can be placed. */
+ * visitor's system setting. osf.js puts it in a row with the button, or above
+ * it where they do not fit; the button keeps its own width in both. */
 
-.osf-root .osf-cf {
-  min-height: var(--size-turnstile-h);
-  margin: 0;
+.osf-root .osf-row {
+  gap: var(--space-field-y);
 }
 
-/* Wider than the form below about 375px. Centred, it spills evenly into the
- * page padding instead of off one edge. */
-@media (max-width: 374px) {
-  .osf-root .osf-cf {
-    align-self: center;
-    width: var(--size-turnstile-w);
-    margin-inline: calc((100% - var(--size-turnstile-w)) / 2);
-  }
+.osf-root .osf-row > [type='submit'] {
+  flex: 0 0 auto;
+}
+
+/* --- No connection --- */
+
+div.osf-panel {
+  max-width: var(--width-form);
+  margin: 0;
+  padding: var(--space-card);
+  background-color: var(--color-surface-dark-raised);
+  color: var(--color-on-accent);
+  line-height: var(--leading-reading);
+}
+
+div.osf-panel p {
+  margin: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 3);
+}
+
+div.osf-panel :is(button, a) {
+  margin: 0 calc(var(--spacing) * 2) calc(var(--spacing) * 2) 0;
+  padding: var(--space-button-y) var(--space-button-x);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-chrome);
+}
+
+div.osf-panel :is(button, a):hover {
+  background-color: var(--color-accent);
+}
+
+div.osf-panel :is(button, a):focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.form .osf-line {
+  margin: 0;
 }
 
 /* --- Errors from the server --- */
@@ -124,7 +171,9 @@
 
 /* Shown just above the button, where the visitor is looking. */
 .osf-root .osf-form-error,
-.osf-root .form [type='submit'] {
+.form > [type='submit'],
+.form > div:has(> [type='submit']),
+.form > :is(.osf-panel, .osf-line) {
   order: 1;
 }
 

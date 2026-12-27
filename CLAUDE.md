@@ -23,6 +23,7 @@
 3. Keep every existing URL slug and in-page anchor.
 4. Match the look and feel as closely as possible with Tailwind. Mobile first and fully responsive.
 5. Images use the original full-size files from wp-content/uploads, stored in src/assets/images/ with their original filenames.
+6. read https://opensendform.com/osf-integration.md before touching the form
 
 ## Decisions
 
@@ -119,20 +120,22 @@ Joel, 2026-12-21. The site is live, and these decisions change it on purpose. Fo
 
 - **D52. Unlocking Wellness photo** *(scoped exception to rule 5)*. Joel, 2026-12-21: `theatre-seats-pexels-35657609.jpg`, from Pexels, heads the post, its card and its link preview. Kept whole; the crops are made by CSS and `astro:assets`. The credit line reads "Image credit: Yunuen Zempoaltecatl, Pexels." instead of "Image credit, Unspash.", approved by Joel the same day.
 
-- **D53. Use OSF's snippet verbatim** (supersedes D37 and D38, and D18's fields and custom element). Joel, 2026-12-21: the form failed on the live site. It is now OpenSendForm's official snippet, `docs/form-snippet.html`, in `ContactForm.astro`: email and message, both required, the honeypot, "Send", then `osf.js`. The only changes are class attributes and the label "Email" for the snippet's "Your email", as on the live site. No Name field, placeholders, custom element or other script touches the form, and there is one form and one `osf.js` tag on the page. OpenSendForm shows its own confirmation; `/success/` is still built but the form does not open it. `osf.css` keeps the token styling.
+- **D53. Use OSF's snippet verbatim** *(snippet and loading replaced by D57)* (supersedes D37 and D38, and D18's fields and custom element). Joel, 2026-12-21: the form failed on the live site. It is now OpenSendForm's official snippet, `docs/form-snippet.html`, in `ContactForm.astro`: email and message, both required, the honeypot, "Send", then `osf.js`. The only changes are class attributes and the label "Email" for the snippet's "Your email", as on the live site. No Name field, placeholders, custom element or other script touches the form, and there is one form and one `osf.js` tag on the page. OpenSendForm shows its own confirmation; `/success/` is still built but the form does not open it. `osf.css` keeps the token styling.
 
 ### Badge, form theming, UK phone
 
 Joel, 2026-12-22.
 
 - **D54. MCS badge** *(scoped exception to rules 1 and 5)*. `icf-mcs-mentor-coach-specialization-acc-level.png`, supplied by Joel, is the fourth badge on the home page, after the strip of three (`ICF.png`) and at the same height as the badges in it (`--width-badge`). One row from 768px; on phones it starts a second row. The JPEG's corners were flattened onto white: the PNG has a rounded-rectangle alpha mask, 2px inside the edge.
-- **D55. Every form state is themed for the dark band** (extends D53, whose snippet is unchanged). `osf.css` styles all that `osf.js` 0.2.1 adds, and its header lists it; nothing but CSS is involved.
+- **D55. Every form state is themed for the dark band** *(updated by D57)* (extends D53, whose snippet is unchanged). `osf.css` styles all that `osf.js` 0.2.1 adds, and its header lists it; nothing but CSS is involved.
   - *Success:* the confirmation takes the form's place, in the page. The white panel was the default of `--osf-overlay-bg`.
   - *Errors:* the server's message shows just above the button. `:user-invalid` fields get a thicker red outline and a message on the label's line, as generated content, so nothing moves.
   - *Sending:* the spinner is beside the button, which keeps its size.
   - *Turnstile* follows the visitor's system theme. `osf.js` makes its container and passes no theme, and CSS cannot set one.
-  - *`npm run verify-form`* checks 18 states at 390 and 1440px, with contrast, against stubbed answers, and saves docs/screens/form-states/. Run it after any change to the form or a new `osf.js` version.
+  - *`npm run verify-form`* checks 20 states at 390 and 1440px, with contrast, against stubbed answers, and saves docs/screens/form-states/. Run it after any change to the form or a new `osf.js` version.
 - **D56. One phone number** *(scoped exception to rule 1; changes D43)*. The client's only current number is +44 7304 019530. It is `footerContact.phone` in `src/data/site.ts`, set nowhere else in the code: the footer shows it as a `tel:` link, and the JSON-LD has it as `+447304019530`. Both old numbers are gone from the site; they remain only in records of the old site (`reference/`, `EXPECTED.removed`, docs). The contact section is about the form only: "Prefer to talk? Call me on …" is removed.
+
+- **D57. New OSF embed code** (updates D53 and D55). Joel, 2026-12-27: `docs/form-snippet.html` is the embed code from the OSF admin panel, with an inline starter script that loads `osf.js` when the form comes near the screen. `ContactForm.astro` holds a byte-for-byte copy of the script: replace it by command, never edit or format it. There is no `action`, no `osf.js` tag and no script of our own. Without JavaScript the form shows "This form needs JavaScript." and cannot send. `data-osf-load="focus"` is not set, because the site has no privacy page that promises it. In `osf.css`: Turnstile shares a row with the button where both fit, the spinner is inside the button's padding, and the "no connection" panel matches the band. `npm run verify-form -- --no-pictures` runs the checks without saving pictures.
 
 ## Git workflow
 - All changes are made on a descriptively named branch, never directly on main.
