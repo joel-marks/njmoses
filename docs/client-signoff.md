@@ -14,7 +14,7 @@ A plain-English list of where the new website will look or behave differently fr
 
 **Why:** The form on the current site was never connected, so no message sent through it has reached you.
 
-**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The site has no privacy notice, and we recommend adding one that mentions both. A visitor with JavaScript switched off can still send a message, but sees OpenSendForm's own confirmation page instead of yours.
+**Worth knowing:** Messages pass through OpenSendForm, Joel's form service, and Cloudflare checks that the sender is human. The new privacy page mentions both: see item 35. A visitor with JavaScript switched off can still send a message, but sees OpenSendForm's own confirmation page instead of yours.
 
 **Approved / Revert:** ______________________
 
@@ -365,6 +365,18 @@ Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
 **What changes:** The empty message box shows this hint in light grey. It goes away when someone clicks in the box.
 
 **Why:** It asks visitors not to send private details.
+
+**Approved / Revert:** ______________________
+
+### 35. Privacy page
+
+**What changes:** The site has a short privacy page at /privacy/. The line at the bottom of every page now ends "| Privacy", which links to it. The page is not in the menu.
+
+**What it says:** Who owns the site and is responsible for personal details, that the site sets no cookies and does not track visitors, what happens to a message sent with the contact form, and how to ask about personal details or complain.
+
+**Why:** The contact form collects personal details, so visitors should be able to read what happens to them.
+
+**Please check:** The policy is in your name, and you are responsible for it. Please read the whole page.
 
 **Approved / Revert:** ______________________
 

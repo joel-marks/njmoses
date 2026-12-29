@@ -2,7 +2,8 @@
  * Site-wide content: the chrome's copy and links.
  *
  * Every visible string here is verbatim from reference/html/ (CLAUDE.md rule
- * 1). The one change is the site's own copyright year (D14).
+ * 1). The changes are the site's own copyright year (D14) and the end of the
+ * copyright line (D39, D60).
  */
 import type { NavItem } from '../components/chrome/PrimaryNav.astro';
 
@@ -23,6 +24,8 @@ export const OPENSENDFORM_URL = 'https://app.opensendform.com';
 export const CONTACT_ID = 'contact';
 export const CONTACT_PATH = `/#${CONTACT_ID}`;
 export const SUCCESS_PATH = '/success/';
+/** Linked only in the footer (D60). */
+export const PRIVACY_PATH = '/privacy/';
 export const PROFILE_PATH = '/profile/';
 export const ARTICLES_PATH = '/articles/';
 export const AUTHOR_PATH = '/author/njmoses/';
@@ -62,7 +65,7 @@ export const footerTags = [
 /**
  * The first year is derived at build time (D14). The photo credit is fixed
  * text. The line ends with the web services credit (D39), whose name is the
- * link below; the live site's hosting claim is gone (D40).
+ * link below, and the privacy page (D60); the live site's hosting claim is gone (D40).
  */
 export const copyright = `©${new Date().getFullYear()} | Cover image ©2024 Nina Swart | web services `;
 
@@ -70,3 +73,5 @@ export const webCredit = {
   name: 'Joel Marks',
   href: 'https://www.linkedin.com/in/joelbmarks/',
 };
+
+export const privacyLink = { name: 'Privacy', href: PRIVACY_PATH };
