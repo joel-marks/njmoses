@@ -108,6 +108,9 @@ const EXPECTED = {
     // services credit, whose name is a link and so its own text node (D39).
     { text: `©${YEAR} | Cover image ©2024 Nina Swart | web services`, count: 1 },
     { text: 'Joel Marks', count: 1 },
+    // The link to the privacy page, and the separator before it (D60).
+    { text: '|', count: 1 },
+    { text: 'Privacy', count: 1 },
     // Headings for screen readers over the sections without a visible title (D48).
     ...['What I offer', 'About me', 'How it works', 'What a client says', 'My credentials and memberships'].map((text) => ({ text, count: 1, pages: ['home'] })),
     // The contact section (D43).
@@ -127,7 +130,7 @@ const EXPECTED = {
     { text: '1 min read', count: 1, pages: [...LISTS, POSTS[1]] },
     { text: 'The entertainment industry, known for its creativity and artistry, also comes with unique challenges.', count: 1, pages: LISTS },
     { text: 'Some useful links to resources from around the internet.', count: 1, pages: ARCHIVES },
-    { text: '|', count: 2, pages: ['articles'] },
+    { text: '|', count: 3, pages: ['articles'] },
     // The credit line without nxtwell (D46), crediting the new photo (D52).
     { text: 'Author: Nicolette Moses | Image credit: Yunuen Zempoaltecatl, Pexels.', count: 1, pages: [POSTS[0]] },
     // Under each post: author box, neighbouring post, contact band (D45). The

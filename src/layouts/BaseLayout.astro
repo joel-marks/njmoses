@@ -26,6 +26,7 @@ import {
   footerTags,
   copyright,
   webCredit,
+  privacyLink,
   MENU_LABEL,
   TOP_LABEL,
 } from '../data/site';
@@ -107,7 +108,7 @@ const jsonLd = schema && JSON.stringify(await schema(share)).replace(/</g, '\\u0
       <slot />
     </main>
 
-    <SiteFooter contact={footerContact} tags={footerTags} copyright={copyright} credit={webCredit} />
+    <SiteFooter contact={footerContact} tags={footerTags} copyright={copyright} credit={webCredit} privacy={privacyLink} />
 
     <BackToTop label={TOP_LABEL} />
   </body>
