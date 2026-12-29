@@ -117,8 +117,10 @@ const expected = [...pages.keys()].filter((route) => !route.startsWith('/404')).
 if (sitemap.toSorted().join() !== expected.toSorted().join()) fail('sitemap.xml', `lists ${sitemap.length} pages, expected ${expected.length}`);
 if (!readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt', 'does not point to the sitemap');
 
+// openSendForm's inline script must stay exactly as they wrote it, colours included (D58).
+const ours = (text) => text.replace(/<script is:inline>\n\/\/ openSendForm starter:[\s\S]*?<\/script>/g, '');
 for (const file of files(path.join(root, 'src')).filter((f) => /\.(astro|css|ts|mjs)$/.test(f) && !f.endsWith('tokens.css')))
-  if (/#[0-9a-f]{3,8}\b(?![\w-])/i.test(readFileSync(file, 'utf8').replace(/&#\w+;/g, ''))) fail(path.relative(root, file), 'raw hex colour');
+  if (/#[0-9a-f]{3,8}\b(?![\w-])/i.test(ours(readFileSync(file, 'utf8')).replace(/&#\w+;/g, ''))) fail(path.relative(root, file), 'raw hex colour');
 
 // --- In a browser.
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };

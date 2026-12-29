@@ -112,6 +112,8 @@ const EXPECTED = {
     ...['What I offer', 'About me', 'How it works', 'What a client says', 'My credentials and memberships'].map((text) => ({ text, count: 1, pages: ['home'] })),
     // The contact section (D43).
     { text: 'Tell me a little about what you’re looking for. Your message comes straight to me, and I’ll reply as soon as I can.', count: 1, pages: ['home'] },
+    // The embed code's notice about personal details (D58).
+    { text: 'We will use your details to respond to your message. Our form system normally deletes its copy once the message has been delivered.', count: 1, pages: ['home'] },
     // The embed code's line for visitors without JavaScript (D57).
     { text: 'This form needs JavaScript.', count: 1, pages: ['home'] },
     // The footer's phone number (D56).
