@@ -298,6 +298,8 @@ The last line of the article read "Image credit, Unspash." It now reads "Image c
 
 ### 29. The form asks for email and message only
 
+*The message box has a new hint since item 34.*
+
 **What changes:** The "Name" box and the grey hints inside the boxes go. "Email" and "Message" must both be filled in. After a send, the visitor sees OpenSendForm's own confirmation and is not taken to your "Success" page, for now. This replaces those parts of item 1.
 
 **Why:** The form failed on the new site, so it now uses OpenSendForm's standard version with nothing added.
@@ -324,7 +326,7 @@ Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
 
 **New words:** "Enter a valid email address" and "Enter a message", beside a box that is not filled in correctly.
 
-**Worth knowing:** Cloudflare's "are you human" box is light or dark according to the visitor's own device. We cannot set it. The words of the confirmation ("Message sent", "Thanks — your message has been sent.", "Send another") are OpenSendForm's.
+**Worth knowing:** Cloudflare's "are you human" box is now always dark (item 33). The words of the confirmation ("Message sent", "Thanks — your message has been sent.", "Send another") are OpenSendForm's.
 
 **Why:** The form was made for a white page.
 
@@ -343,6 +345,26 @@ Agreed by Joel on 2026-12-22, for Nicolette to accept or revert.
 **Why:** It is your only current number, and that part of the page is now about the form only.
 
 **Please check:** the foot of the page no longer mentions WhatsApp. Is the new number on WhatsApp?
+
+**Approved / Revert:** ______________________
+
+### 33. Text about personal details under the form
+
+**New words:** "We will use your details to respond to your message. Our form system normally deletes its copy once the message has been delivered."
+
+**What changes:** This text stands under the message box. The human check has its own box under it, always in dark colours, and starts only when someone uses the form. The "Send" button is at the right.
+
+**Why:** It comes with the newest version of the form service, and tells visitors what happens to their details.
+
+**Approved / Revert:** ______________________
+
+### 34. A hint in the message box
+
+**New words:** "Please use this form to request contact, don’t disclose personal details."
+
+**What changes:** The empty message box shows this hint in light grey. It goes away when someone clicks in the box.
+
+**Why:** It asks visitors not to send private details.
 
 **Approved / Revert:** ______________________
 

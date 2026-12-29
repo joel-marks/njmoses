@@ -1,10 +1,10 @@
 /*
  * Dev-only. Puts the contact form through every state of OpenSendForm's osf.js
- * (CLAUDE.md D55) at 390 and 1440px, checks each one, and saves a picture of it
+ * (CLAUDE.md D55, D58) at 390 and 1440px, checks each one, and saves a picture of it
  * in docs/screens/form-states/.
  *
  * The real osf.js is loaded, but its token and submit calls are answered here:
- * nothing reaches the live service. Turnstile runs with Cloudflare's public
+ * nothing reaches the live service. The form connects only when it is used. Turnstile runs with Cloudflare's public
  * test key.
  *
  * Run: npm run build && npm run verify-form
@@ -74,7 +74,8 @@ function contrast() {
     if (!['none', 'normal'].includes(after.content)) add(after.content, after.color, el, 4.5);
     if (el.matches('input, textarea')) {
       add(`${el.name} value`, style.webkitTextFillColor, el, 4.5);
-      add(`${el.name} placeholder`, getComputedStyle(el, '::placeholder').color, el, 4.5);
+      // Gone on focus (D59).
+      if (el.placeholder && el !== document.activeElement) add(`${el.name} placeholder`, getComputedStyle(el, '::placeholder').color, el, 4.5);
       add(`${el.name} border`, style.borderTopColor, el.parentElement, 3);
     }
     if (el === document.activeElement && el.matches(':focus-visible')) add(`${el.name || el.innerText} focus ring`, style.outlineColor, el.parentElement, 3);
@@ -86,13 +87,15 @@ const browser = await chromium.launch();
 const queue = [];
 for (const width of [390, 1440]) {
   /** One state: load the page, put the form in it, check it, take its picture. */
-  const run = async (name, { answer = SENT, turnstile = false, hold = false, blocked = false, scheme = 'light' } = {}, act) => {
+  const run = async (name, { answer = SENT, turnstile = false, hold = false, blocked = false, use = !blocked, scheme = 'light' } = {}, act) => {
     const where = `${name} at ${width}px`;
     const expect = (ok, what) => ok || problems.push(`${where}: ${what}`);
     const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
     let release;
     const held = new Promise((done) => (release = done));
     let posts = 0;
+    const outside = [];
+    page.on('request', (request) => /opensendform|cloudflare/.test(new URL(request.url()).host) && outside.push(request.url()));
     page.on('pageerror', (error) => problems.push(`${where}: ${error.message}`));
     await page.route('https://app.opensendform.com/**', async (route) => {
       const url = route.request().url();
@@ -110,15 +113,32 @@ for (const width of [390, 1440]) {
     });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
-    // The form connects once it is near the screen.
     await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-    if (!blocked) await page.locator('.osf-root').waitFor();
+    await page.waitForTimeout(300);
+    expect(outside.length === 0, `requested before the form is used: ${outside}`);
+    const start = await page.locator('#contact form').evaluate((el) => ({
+      ready: !el.querySelector('[data-osf-note]') && !el.querySelector('[type=submit]').disabled,
+      box: !!el.querySelector('.osf-bar .osf-cf')?.offsetHeight,
+      theme: el.dataset.osfTheme,
+    }));
+    expect(start.ready && start.box && start.theme === 'dark', `not ready for use: ${JSON.stringify(start)}`);
+    // The form connects once it is used.
+    if (use) {
+      const ready = page.evaluate(() => new Promise((done) => addEventListener('osf:ready', () => done(), { once: true })));
+      await page.locator('#contact [name=email]').focus();
+      await ready;
+      await page.locator('#contact [name=email]').blur();
+    }
     if (turnstile) await page.locator('.osf-cf input[name="cf-turnstile-response"][value]').waitFor({ state: 'attached' });
     await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
 
     const form = page.locator('#contact form');
     const send = form.locator('[type=submit]');
-    const box = () => send.boundingBox();
+    // Its place on the page, so that scrolling to it does not count as a move.
+    const box = () => send.evaluate((el) => {
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { x, y: y + scrollY, width, height };
+    });
     const fill = async (email = 'visitor@example.com') => {
       await form.locator('[name=email]').fill(email);
       await form.locator('[name=message]').fill('I would like to know more about coaching.');
@@ -150,7 +170,7 @@ for (const width of [390, 1440]) {
   };
   const state = (...args) => queue.push(() => run(...args));
 
-  state('01-idle');
+  state('01-idle', { use: false });
   state('02-idle-turnstile-light-system', { turnstile: true });
   state('03-idle-turnstile-dark-system', { turnstile: true, scheme: 'dark' });
   state('04-focus-field', {}, ({ form }) => form.locator('[name=email]').focus());
@@ -199,12 +219,11 @@ for (const width of [390, 1440]) {
   /** No answer came back: a panel by the button, and the text is still there. */
   const lost = async ({ page, form, submit, send, expect }) => {
     await submit();
-    const panel = page.locator('.osf-panel');
+    const panel = page.locator('.osf-over');
     await panel.waitFor();
     expect((await panel.locator('strong').textContent()) === 'We could not confirm that your message was sent', 'the message is not shown');
-    expect((await panel.boundingBox()).y > (await send.boundingBox()).y, 'the panel is above the button');
     expect((await form.locator('[name=message]').inputValue()) !== '', 'the text is gone');
-    expect(await send.isEnabled(), 'the form cannot be sent again');
+    expect(await send.evaluate((el) => !!el.closest('[inert]')), 'the form under the message can still be used');
   };
   const field = 'Please enter a valid email address.';
   const limit = 'Too many messages. Please try again later.';
@@ -215,27 +234,29 @@ for (const width of [390, 1440]) {
 
   const sent = async ({ page, form, submit, expect }) => {
     await submit();
-    const dialog = page.getByRole('dialog', { name: 'Message sent' });
-    await dialog.waitFor();
-    expect(!(await form.isVisible()), 'the form is still behind the confirmation');
-    expect((await page.locator('.osf-root + [role=status]').textContent()) === 'Message sent.', 'the confirmation is not announced');
-    const visible = await dialog.evaluate((el) => {
+    const message = page.getByRole('group', { name: 'Message sent' });
+    await message.waitFor();
+    expect(!(await form.locator('[name=email]').isVisible()), 'the form is still behind the confirmation');
+    // Read out because it has the focus.
+    expect(await message.evaluate((el) => el === document.activeElement), 'the confirmation does not have the focus');
+    const visible = await message.locator('> div').evaluate((el) => {
       const { top, bottom } = el.getBoundingClientRect();
       return top >= document.querySelector('header').getBoundingClientRect().bottom && bottom <= innerHeight;
     });
     expect(visible, 'the confirmation is not wholly in view');
   };
   state('15-success', {}, sent);
-  state('16-success-closed', {}, async (tools) => {
-    await sent(tools);
-    await tools.page.keyboard.press('Enter');
-    await tools.page.locator('.osf-submitted').waitFor();
+  state('16-back-to-form', { answer: 'offline' }, async (tools) => {
+    await lost(tools);
+    await tools.page.getByRole('button', { name: 'Back to form' }).click();
+    await tools.page.locator('.osf-over').waitFor({ state: 'detached' });
+    tools.expect((await tools.form.locator('[name=message]').inputValue()) !== '', 'the text is gone');
+    tools.expect(await tools.send.isEnabled(), 'the form cannot be sent again');
   });
   state('17-send-another', {}, async (tools) => {
     await sent(tools);
-    await tools.page.keyboard.press('Escape');
     await tools.page.getByRole('button', { name: 'Send another' }).click();
-    tools.expect(await tools.form.isVisible(), 'the form does not come back');
+    tools.expect(await tools.form.locator('[name=email]').isVisible(), 'the form does not come back');
     tools.expect((await tools.form.locator('[name=email]').inputValue()) === '', 'the form is not empty');
     tools.expect((await tools.form.locator(':user-invalid').count()) === 0, 'the empty form is marked as wrong');
   });
@@ -258,13 +279,14 @@ for (const width of [390, 1440]) {
     expect(shadow.includes('inset') && shadow.startsWith('rgb(56, 56, 56)'), `autofill is painted ${shadow}`);
   });
   state('19-blocked-empty', { blocked: true }, async ({ page, form, expect }) => {
-    await page.locator('.osf-panel strong', { hasText: 'This form is not available right now' }).waitFor();
-    expect(!(await form.isVisible()), 'the empty form is still there');
+    await form.locator('[name=email]').click();
+    await page.locator('.osf-over strong', { hasText: 'This form is not available right now' }).waitFor();
+    expect(await form.locator('[name=email]').evaluate((el) => !!el.closest('[inert]')), 'the empty form can still be used');
   });
   state('20-blocked-typed', { blocked: true, hold: true }, async ({ page, form, submit, release, expect, posts }) => {
     await submit();
     release();
-    await page.locator('.osf-panel strong', { hasText: 'Your message has not been sent' }).waitFor();
+    await page.locator('.osf-over strong', { hasText: 'Your message has not been sent' }).waitFor();
     expect((await form.locator('[name=message]').inputValue()) !== '', 'the text is gone');
     expect(posts() === 0, 'a message was sent');
   });
